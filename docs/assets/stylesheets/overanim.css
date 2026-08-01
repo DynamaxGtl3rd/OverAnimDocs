@@ -1,0 +1,22 @@
+:root {
+  --md-primary-fg-color: #4057b5;
+  --md-accent-fg-color: #7155d9;
+}
+
+.md-header__title {
+  font-weight: 700;
+}
+
+.md-typeset h1 {
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.35rem;
+}
+
+.md-typeset code {
+  border-radius: 0.18rem;
+}

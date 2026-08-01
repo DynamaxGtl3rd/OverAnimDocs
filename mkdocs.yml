@@ -1,0 +1,132 @@
+site_name: OverAnim 사용자 문서
+site_description: Unreal Engine용 OverAnim 플러그인 사용자 매뉴얼 및 API 레퍼런스
+site_author: OverAnim
+copyright: Copyright &copy; 2026 OverAnim
+
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  language: ko
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep-purple
+      toggle:
+        icon: material/brightness-7
+        name: 다크 모드로 전환
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep-purple
+      toggle:
+        icon: material/brightness-4
+        name: 라이트 모드로 전환
+
+plugins:
+  - search:
+      lang:
+        - ko
+  - i18n:
+      docs_structure: folder
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: ko
+          name: 한국어
+          default: true
+          build: true
+        # 영어 번역본이 준비되면 docs/en/에 동일한 구조로 추가하고 build를 true로 바꾼다.
+        - locale: en
+          name: English
+          build: false
+
+extra:
+  version:
+    provider: mike
+  social: []
+
+extra_css:
+  - assets/stylesheets/overanim.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Manual:
+      - 개요: index.md
+      - 시작하기:
+          - 소개: getting-started/overview.md
+          - 요구 사항: getting-started/requirements.md
+          - 활성화: getting-started/enable-plugin.md
+      - 에셋 저작:
+          - Asset Editor: authoring/asset-editor.md
+          - Asset Setup: authoring/asset-setup.md
+          - Bone Group과 Region: authoring/bone-groups.md
+          - Module Stack: authoring/module-stack.md
+          - Response Rules: authoring/response-rules.md
+          - Motion Analyzer: authoring/motion-analyzer.md
+          - Preview와 Validation: authoring/preview-validation.md
+      - 런타임 연동:
+          - Over Anim Component: runtime/component.md
+          - Signal: runtime/signals.md
+          - Animation Notify: runtime/animation-notifies.md
+          - Hit · Collision · Damage: runtime/impact-inputs.md
+          - Slow Motion · Pause: runtime/time-control.md
+          - Camera Safety · Readability: runtime/camera.md
+      - 품질과 문제 해결:
+          - Bounds · 조명 · 성능: quality/performance.md
+          - 대표 오류와 제한 사항: quality/troubleshooting.md
+  - Blueprint / C++ API Reference:
+      - 범위와 빠른 찾기: api/index.md
+      - Asset · Region · Response:
+          - UOverAnimMeshDeformer: api/mesh-deformer.md
+          - Bone Group · Region: api/bone-groups.md
+          - Response Types: api/response-types.md
+      - Effect Modules:
+          - 개요: api/modules/index.md
+          - Transform Spring: api/modules/transform-spring.md
+          - Follow Through: api/modules/follow-through.md
+          - Mesh Bulge: api/modules/mesh-bulge.md
+          - Squash & Stretch: api/modules/squash-stretch.md
+          - Contact Dent + Ring Bulge: api/modules/contact-dent-ring-bulge.md
+          - Joint Volume Corrective: api/modules/joint-volume-corrective.md
+          - Smear: api/modules/smear.md
+          - Impact Ripple: api/modules/impact-ripple.md
+          - Bone Scaler: api/modules/bone-scaler.md
+      - UOverAnimComponent:
+          - 개요: api/component/index.md
+          - 설치와 런타임 상태: api/component/lifecycle-setup.md
+          - Signal과 Impact Signal: api/component/signals.md
+          - Slow Motion과 Pause: api/component/time-pause.md
+          - Camera Safety와 Readability: api/component/camera.md
+          - Automatic Motion과 Pose Snapshot: api/component/automatic-motion-pose-snapshot.md
+      - Animation Notifies: api/notifies.md
+      - Signal · Impact Types: api/signal-types.md
+      - Motion · Simulation Types: api/motion-simulation.md
+      - Region · Calibration Types: api/region-calibration.md
+      - Camera · Time Types: api/camera-time.md
