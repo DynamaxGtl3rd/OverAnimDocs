@@ -6,13 +6,23 @@ OverAnim은 Animation Timeline에서 사용할 네 가지 Notify를 제공합니
 
 `Preview Animation`이 지정된 상태에서 Asset Editor의 `Preview` 탭 하단 Timeline을 사용합니다. **빈 Notify Track 영역**을 우클릭하면 `Notify` 컨텍스트 메뉴가 열리고, 클릭한 시간에 다음 항목을 만들 수 있습니다. 기존 Notify 블록을 우클릭하면 생성 항목이 아니라 해당 Notify의 시간·길이·삭제 메뉴가 열립니다.
 
+![빈 Notify Track 영역 우클릭](../../assets/images/notify-step-01-right-click-empty-track.png)
+
 | 컨텍스트 메뉴 항목 | 생성되는 Notify | 생성 직후 상태 |
 | --- | --- | --- |
 | `Add Bone Group Window` | `AnimNotifyState_OverAnimBoneGroupControl` | 현재 Asset Editor가 열고 있는 에셋이 `Target Deformer Asset`에 지정된 상태로 구간 Notify를 만듭니다. |
 | `Add Activation Window` | `AnimNotifyState_OverAnimActivationWindow` | 현재 에셋을 대상으로 하는 구간 Notify를 만듭니다. |
 | `Add Signal Event` | `AnimNotify_OverAnimSignal` | 현재 에셋을 대상으로 하는 단일 시점 Notify를 만듭니다. |
 
+![OverAnim Notify 생성 컨텍스트 메뉴](../../assets/images/notify-step-02-overanim-context-menu.png)
+
+![생성된 Bone Group Window Notify State](../../assets/images/notify-step-03-bone-group-window-created.png)
+
 `Bone Group`을 연결할 수 있는 대상은 `Add Bone Group Window`가 만든 `AnimNotifyState_OverAnimBoneGroupControl`뿐입니다. Asset Editor의 `Bone Groups` 목록에서 행을 Timeline의 해당 Notify 블록 위로 드래그해 놓으면 Group의 `FGuid`가 `Bone Group Ids`에 추가됩니다. 이미 포함된 Group을 다시 놓아도 중복 ID는 추가되지 않습니다.
+
+![Bone Group 행을 Notify 블록으로 드래그](../../assets/images/notify-step-04-drag-bone-group-to-window.png)
+
+![Bone Group Ids에 연결된 결과](../../assets/images/notify-step-05-bone-group-id-connected.png)
 
 `Add Activation Window`와 `Add Signal Event`는 Bone Group drop을 수락하지 않습니다. 이 두 Notify는 선택한 뒤 Details에서 각각 `Activation Channel` 또는 Signal 설정을 편집합니다. `Preview Animation`이 없으면 Preview Timeline과 이 생성 메뉴가 표시되지 않습니다.
 
@@ -20,12 +30,16 @@ OverAnim은 Animation Timeline에서 사용할 네 가지 Notify를 제공합니
 
 `OverAnim Motion Stage Marker`는 현재 OverAnim Asset Editor의 위 전용 생성 메뉴에는 없습니다. Animation Sequence 또는 Montage를 일반 Animation Editor에서 열고 빈 Notify Track을 우클릭한 뒤 `Add Notify`에서 `OverAnim Motion Stage Marker`를 선택합니다.
 
+![일반 Animation Editor에서 Motion Stage Marker 추가](../../assets/images/notify-step-06-add-motion-stage-marker.png)
+
 생성 후 Details에서 다음 값을 지정합니다.
 
 - `Target Deformer Asset`
 - `Source Region Name`
 - `Stage`
 - `Stage Progress`
+
+![Motion Stage Marker의 Details 설정](../../assets/images/notify-step-07-motion-stage-marker-details.png)
 
 이 Marker는 Bone Group drag & drop을 수락하지 않습니다. `Source Region Name`에 대상 Bone Group의 `Group Name`을 지정합니다. 같은 Region에 `Authored Stage Curve`가 설정되어 있으면 curve가 Marker보다 우선합니다.
 
