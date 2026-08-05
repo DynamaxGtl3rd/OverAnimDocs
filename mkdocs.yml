@@ -10,10 +10,11 @@ use_directory_urls: true
 
 theme:
   name: material
+  custom_dir: overrides
   language: ko
   features:
     - navigation.tabs
-    - navigation.sections
+    - navigation.path
     - navigation.indexes
     - navigation.top
     - search.suggest

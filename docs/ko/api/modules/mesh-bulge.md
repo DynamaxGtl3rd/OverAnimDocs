@@ -107,7 +107,7 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 변경 영향과 상호작용 |
 | --- | --- | --- | --- |
-| `Driver Mode` | `DriverMode` | `Motion and Signal (Maximum)` | motion/Signal 입력의 사용 여부와 결합 방식을 정합니다. `Runtime Signal Only`이면 `OverAnim | Motion` 및 `OverAnim | Collision Trigger` 카테고리가 숨겨집니다. `Animation / Guide Motion Only`는 Signal Response를 받지 않습니다. |
+| `Driver Mode` | `DriverMode` | `Motion and Signal (Maximum)` | motion/Signal 입력의 사용 여부와 결합 방식을 정합니다. `Runtime Signal Only`이면 <code>OverAnim&#124;Motion</code> 및 <code>OverAnim&#124;Collision Trigger</code> 카테고리가 숨겨집니다. `Animation / Guide Motion Only`는 Signal Response를 받지 않습니다. |
 
 ### `OverAnim | Motion`
 

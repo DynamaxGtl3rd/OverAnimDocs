@@ -154,7 +154,7 @@
 Response Rule의 `Module Response at 100%`에는 `FOverAnimFollowThroughResponseParameters`가 사용됩니다.
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 적용 조건 | 연동 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | History Strength at Full Response | `HistoryStrengthAtMax` | `1.0`; `0`–`1` | response가 최대일 때 노출할 authored pose history의 비율입니다. | `Driver Mode`가 `Automatic Motion`이 아님 | resolved magnitude × `Master Effect Intensity` × 이 값을 `0`–`1`로 clamp한 weight가 됩니다. chain, history curve, safety guard 자체를 대체하지 않습니다. |
 
 Response request는 다음 조건을 모두 충족해야 합니다.
