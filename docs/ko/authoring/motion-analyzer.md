@@ -47,8 +47,6 @@ CharacterMovement가 있으면 Grounded 판정에 우선 사용됩니다. 없으
 
 연속 Stage Curve 또는 `OverAnim Motion Stage Marker`를 사용하면 authored timing이 automatic 분석보다 우선합니다. 최종 우선순위는 `Authored Stage Curve > Motion Stage Marker > automatic analysis`입니다.
 
-![Bone Group의 Region Motion routing 설정](../../assets/images/motion-analyzer-step-02-region-routing.png)
-
 ## Response와 연결하기
 
 Motion Analyzer 값을 바꾼다고 기존 Rule이 자동으로 모션 Signal을 향하도록 변경되지는 않습니다. `Response Rules`에서 원하는 Signal과 `Motion Only` 또는 Automatic Six-Stage Motion 설정을 명시해야 합니다.

@@ -2,71 +2,11 @@
 
 `UOverAnimFollowThroughModule`은 Anchor에서 Falloff까지의 parent-to-child bone chain에 pose history 기반 지연을 적용하는 Dynamics Phase 모듈입니다. 설정은 `OverAnimation/Asset/OverAnimModule.h`에 선언되어 있으며, 이 페이지는 OverAnim `0.1.0 Beta` / UE 5.8 기준입니다.
 
-## 목적
+## **목적**
 
 현재 chain pose와 이전에 보관한 pose 사이의 차이를 이용해, Anchor에서 Falloff 방향으로 지연된 transform을 만듭니다. 이 모듈은 명시적인 bone chain, pose history buffer, bend·pose-cut·direction-change safety layer를 함께 사용합니다.
 
-## 실행·Response 호환성
-
-| 항목 | 동작 |
-| --- | --- |
-| Module Phase | `Dynamics` |
-| Signal 지원 | `Driver Mode`가 `Automatic Motion`이 아닐 때만 지원합니다. |
-| Response Mode | `Pulse`, `Sustained`를 지원합니다. |
-| Automatic Six-Stage Motion | `Sustained` response를 사용합니다. 기본 stage coverage는 Anticipation 비활성, Action `0.55`, Overshoot `1.0`, Recoil `0.45`, Settle `0.15`이며 timing role은 `Dynamics`입니다. |
-| Response parameter type | `FOverAnimFollowThroughResponseParameters` |
-
-`Automatic Motion`은 response를 받지 않고 authored history weight만 사용합니다. `Signal Gated Motion`은 response weight가 있을 때만 history를 노출하고, `Automatic + Signal Boost`는 기존 history weight를 유지한 뒤 response weight만큼 강화합니다.
-
-## 공개 Enum
-
-### `EOverAnimProceduralMotionDriverMode`
-
-`DriverMode`가 사용하는 `BlueprintType` enum입니다. Follow Through의 pose-history 출력과 Response Rule weight를 결합하는 방식을 정합니다.
-
-| C++ 값 | Editor UI | 의미 |
-| --- | --- | --- |
-| `MotionOnly` | `Automatic Motion` | authored pose history만 사용합니다. `SupportsSignals()`가 거짓이므로 Response 요청을 수락하지 않습니다. |
-| `SignalGatedMotion` | `Signal Gated Motion` | authored history weight에 active response weight를 곱합니다. response가 없으면 출력 weight는 0입니다. |
-| `MotionWithSignalBoost` | `Automatic + Signal Boost` | authored history를 유지하고 response weight만큼 history weight를 강화합니다. 최종 weight는 1을 넘지 않습니다. |
-
-### `EOverAnimTransformBufferSpace`
-
-`TransformBufferSpace`가 사용하는 `BlueprintType` enum입니다. transform history의 저장·재기준화 좌표를 정합니다.
-
-| C++ 값 | Editor UI | 의미 |
-| --- | --- | --- |
-| `Local` | `Component Space` | parent-relative animation pose를 지연 재생합니다. |
-| `World` | `World Space` | 과거 world motion을 현재 component 기준으로 rebase하여 visible trailing inertia를 보존합니다. |
-
-### `EOverAnimTransformHistorySource`
-
-`HistorySource`가 사용하는 `BlueprintType` enum입니다.
-
-| C++ 값 | Editor UI | 의미 |
-| --- | --- | --- |
-| `SourceAnimationPose` | `Source Animation Pose` | source animation pose를 history 입력으로 사용합니다. |
-| `SimulatedGuide` | `Simulated Guide` | 앞 단계 procedural guide transform을 history 입력으로 사용합니다. |
-
-### `EOverAnimFollowThroughSafetyMode`
-
-`SafetyMode`가 사용하는 `BlueprintType` enum입니다.
-
-| C++ 값 | Editor UI | 의미 |
-| --- | --- | --- |
-| `SegmentGuardOnly` | `Segment Guard Only` | 각 joint의 bend guard만 적용합니다. chain 전체의 누적 bend budget은 사용하지 않습니다. |
-| `SegmentGuardAndChainBudget` | `Segment Guard + Chain Budget` | joint별 bend guard와 primary chain 전체의 누적 bend budget을 함께 적용합니다. `Maximum Cumulative Chain Bend`가 표시됩니다. |
-
-### `EOverAnimFollowThroughSingleSegmentMode`
-
-`SingleSegmentMode`가 사용하는 `BlueprintType` enum입니다. Anchor와 Falloff가 단일 segment를 만들 때의 solve 방식을 선택합니다.
-
-| C++ 값 | Editor UI | 의미 |
-| --- | --- | --- |
-| `RigidSwing` | `Rigid Swing` | 현재 leaf-local transform을 보존한 채 Anchor 주위로 짧은 branch를 회전시킵니다. `Maximum Single Segment Swing`이 적용됩니다. |
-| `FullTransformDelay` | `Full Transform Delay` | 지연된 leaf transform을 직접 재생합니다. `Maximum Single Segment Swing`은 사용하지 않습니다. |
-
-## Details 레이아웃
+## **Details 레이아웃**
 
 `Simple`은 `SimpleLag`, `SimpleLooseness`, `SimpleSnap`, 필수 `Anchor Bone`·`Falloff Bone`, 자산 공통 `Master Effect Intensity`를 표시합니다. Anchor와 Falloff는 두 레이아웃이 공유하지만 Simple knob는 Detailed 값을 변경하지 않습니다. 아래 나머지 표는 `Details`의 실제 category 순서입니다.
 
@@ -149,7 +89,67 @@
 | History Attenuation Time | `DirectionChangeAttenuationTime` | `0.025 s`; 최소 `0` | stale history까지 낮아지는 시간입니다. | `Use Direction Change Guard`가 켜짐, Advanced | short non-zero 시간은 guard 자체의 one-frame pose jump를 완화합니다. `Snap`이 높을수록 짧아집니다. |
 | History Recovery Time | `DirectionChangeRecoveryTime` | `0.12 s`; 최소 `0` | direction reversal 이후 full Follow Through strength로 돌아가는 시간입니다. | `Use Direction Change Guard`가 켜짐, Advanced | `Snap`이 높을수록 짧아집니다. |
 
-## Response Rule 파라미터와 입력 조건
+## **실행·Response 호환성**
+
+| 항목 | 동작 |
+| --- | --- |
+| Module Phase | `Dynamics` |
+| Signal 지원 | `Driver Mode`가 `Automatic Motion`이 아닐 때만 지원합니다. |
+| Response Mode | `Pulse`, `Sustained`를 지원합니다. |
+| Automatic Six-Stage Motion | `Sustained` response를 사용합니다. 기본 stage coverage는 Anticipation 비활성, Action `0.55`, Overshoot `1.0`, Recoil `0.45`, Settle `0.15`이며 timing role은 `Dynamics`입니다. |
+| Response parameter type | `FOverAnimFollowThroughResponseParameters` |
+
+`Automatic Motion`은 response를 받지 않고 authored history weight만 사용합니다. `Signal Gated Motion`은 response weight가 있을 때만 history를 노출하고, `Automatic + Signal Boost`는 기존 history weight를 유지한 뒤 response weight만큼 강화합니다.
+
+## **공개 Enum**
+
+### `EOverAnimProceduralMotionDriverMode`
+
+`DriverMode`가 사용하는 `BlueprintType` enum입니다. Follow Through의 pose-history 출력과 Response Rule weight를 결합하는 방식을 정합니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `MotionOnly` | `Automatic Motion` | authored pose history만 사용합니다. `SupportsSignals()`가 거짓이므로 Response 요청을 수락하지 않습니다. |
+| `SignalGatedMotion` | `Signal Gated Motion` | authored history weight에 active response weight를 곱합니다. response가 없으면 출력 weight는 0입니다. |
+| `MotionWithSignalBoost` | `Automatic + Signal Boost` | authored history를 유지하고 response weight만큼 history weight를 강화합니다. 최종 weight는 1을 넘지 않습니다. |
+
+### `EOverAnimTransformBufferSpace`
+
+`TransformBufferSpace`가 사용하는 `BlueprintType` enum입니다. transform history의 저장·재기준화 좌표를 정합니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `Local` | `Component Space` | parent-relative animation pose를 지연 재생합니다. |
+| `World` | `World Space` | 과거 world motion을 현재 component 기준으로 rebase하여 visible trailing inertia를 보존합니다. |
+
+### `EOverAnimTransformHistorySource`
+
+`HistorySource`가 사용하는 `BlueprintType` enum입니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `SourceAnimationPose` | `Source Animation Pose` | source animation pose를 history 입력으로 사용합니다. |
+| `SimulatedGuide` | `Simulated Guide` | 앞 단계 procedural guide transform을 history 입력으로 사용합니다. |
+
+### `EOverAnimFollowThroughSafetyMode`
+
+`SafetyMode`가 사용하는 `BlueprintType` enum입니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `SegmentGuardOnly` | `Segment Guard Only` | 각 joint의 bend guard만 적용합니다. chain 전체의 누적 bend budget은 사용하지 않습니다. |
+| `SegmentGuardAndChainBudget` | `Segment Guard + Chain Budget` | joint별 bend guard와 primary chain 전체의 누적 bend budget을 함께 적용합니다. `Maximum Cumulative Chain Bend`가 표시됩니다. |
+
+### `EOverAnimFollowThroughSingleSegmentMode`
+
+`SingleSegmentMode`가 사용하는 `BlueprintType` enum입니다. Anchor와 Falloff가 단일 segment를 만들 때의 solve 방식을 선택합니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `RigidSwing` | `Rigid Swing` | 현재 leaf-local transform을 보존한 채 Anchor 주위로 짧은 branch를 회전시킵니다. `Maximum Single Segment Swing`이 적용됩니다. |
+| `FullTransformDelay` | `Full Transform Delay` | 지연된 leaf transform을 직접 재생합니다. `Maximum Single Segment Swing`은 사용하지 않습니다. |
+
+## **Response Rule 파라미터와 입력 조건**
 
 Response Rule의 `Module Response at 100%`에는 `FOverAnimFollowThroughResponseParameters`가 사용됩니다.
 
@@ -166,7 +166,7 @@ Response request는 다음 조건을 모두 충족해야 합니다.
 
 Automatic Six-Stage Motion response를 만들려면 Module이 활성 상태이고 이름이 있으며, `Driver Mode`가 Signal을 허용하고 `Buffer Size >= 2`, 서로 다른 Anchor/Falloff bone이 지정되어야 합니다.
 
-## 제한·성능·Validation
+## **제한·성능·Validation**
 
 ### 안전 제한
 

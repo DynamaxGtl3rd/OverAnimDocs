@@ -12,8 +12,6 @@
 
 3. 플러그인을 활성화하고 Editor를 재시작합니다.
 
-    ![OverAnim 활성화 후 Editor 재시작](../../assets/images/enable-plugin-step-03-enable-and-restart.png)
-
 프로젝트에 플러그인을 직접 포함하는 경우에는 `Plugins/OverAnim/OverAnim.uplugin`이 프로젝트의 플러그인 검색 경로 아래에 있어야 합니다.
 
 ## 활성화 확인

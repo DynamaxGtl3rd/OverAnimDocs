@@ -4,20 +4,11 @@
 > **헤더:** `OverAnimation/Asset/OverAnimModule.h`  
 > **실행 Phase:** `Shape`
 
-## 목적
+## **목적**
 
 `Contact Dent + Ring Bulge`는 gameplay contact point와 contact normal을 기준으로 표면 중심을 안쪽으로 누르고, 그 주변에 바깥쪽 ring을 만드는 signal-driven Shape 모듈입니다. contact shape의 길이값은 모두 Region-relative `Effect Radius`에서 파생됩니다.
 
-## 실행·Signal·Response 범위
-
-| 항목 | 동작 |
-| --- | --- |
-| Phase | `Shape` |
-| Signal | 지원합니다. 그러나 valid contact point와 contact normal을 가진 Signal만 effect request를 수락합니다. |
-| Response Mode | `Pulse` 전용입니다. `Sustained`는 지원하지 않습니다. |
-| Automatic Six-Stage Motion | 호환되지 않습니다. 이 모듈은 gameplay contact point와 normal이 필요한 contact shape이므로 Automatic Six-Stage Motion Response를 만들 수 없습니다. |
-
-## Details 속성
+## **Details 속성**
 
 `Module ID`, `Module Name`, `Enabled`, `Order Within Module Phase`는 Details customization에서 숨겨집니다. `Input Composition`은 상속된 Details 노출 속성입니다.
 
@@ -53,7 +44,16 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 | --- | --- | --- | --- |
 | `Input Composition` | `CompositionMode` | `Re-Skinning` | 이 모듈 constructor가 설정하는 기본값입니다. `Re-Skinning`은 현재 control-point transform을 기준으로 module을 평가합니다. |
 
-## Response Rule 전용 파라미터
+## **실행·Signal·Response 범위**
+
+| 항목 | 동작 |
+| --- | --- |
+| Phase | `Shape` |
+| Signal | 지원합니다. 그러나 valid contact point와 contact normal을 가진 Signal만 effect request를 수락합니다. |
+| Response Mode | `Pulse` 전용입니다. `Sustained`는 지원하지 않습니다. |
+| Automatic Six-Stage Motion | 호환되지 않습니다. 이 모듈은 gameplay contact point와 normal이 필요한 contact shape이므로 Automatic Six-Stage Motion Response를 만들 수 없습니다. |
+
+## **Response Rule 전용 파라미터**
 
 `UOverAnimContactDentBulgeModule`의 Module Response struct는 `FOverAnimContactDentBulgeResponseParameters`입니다.
 
@@ -63,7 +63,7 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 | `Ring Bulge Strength` | `BulgeStrengthAtMax` | `1.0`, `0–2.0` | full response strength에서 `Maximum Ring Height`에 곱합니다. `0`이면 ring만 제거되고 dent는 계속 처리됩니다. |
 | `Contact Radius` | `RadiusScale` | `1.0`, `0.25–2.0` | module의 Region-relative `Effect Radius`에 적용하는 response별 배율입니다. |
 
-## Signal 입력 규칙
+## **Signal 입력 규칙**
 
 요청은 `Pulse`여야 하며, 유효한 Mesh Component, 양수·finite resolved magnitude 및 blend weight, 유효 범위의 위 Response 파라미터를 필요로 합니다. contact frame 초기화는 다음 값을 모두 검사합니다.
 
@@ -75,7 +75,7 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 
 `Slot Name`이 비어 있지 않고 기존 active contact과 같으면 해당 contact의 weight state를 갱신합니다. 비어 있으면 매 요청을 독립 contact로 취급합니다.
 
-## 안전·성능·검증
+## **안전·성능·검증**
 
 - effect radius가 0에 가깝거나 contact가 Region center에서 `RegionBoundsRadius + EffectRadius`보다 멀면 proxy에 추가하지 않습니다.
 - analytic contact shape는 `Dent Radius <= Effect Radius`, `Ring Start >= 0`, `Ring End > Ring Start`, `Ring End <= Effect Radius`, 양수 normal depth와 finite falloff exponent를 요구합니다. 이 조건을 만족하지 않는 shape는 sample을 만들지 않습니다.
