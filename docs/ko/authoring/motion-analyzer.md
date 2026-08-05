@@ -21,6 +21,8 @@ Motion Analyzer는 Animation Pose에서 의미 있는 모션 신호를 만들고
 - 흔들림이나 노이즈에 반응하면 `Conservative`로 낮춥니다.
 - 프로젝트의 입력 모션 특성이 분명할 때만 `Custom` 임계값을 사용합니다.
 
+![Motion Analyzer의 Sensitivity 선택](../../assets/images/motion-analyzer-step-01-sensitivity.png)
+
 ## Grounding과 액션 경계
 
 CharacterMovement가 있으면 Grounded 판정에 우선 사용됩니다. 없으면 ground probe와 수직 속도를 함께 사용합니다. Montage 시작/끝과 Section 전환은 새 액션의 경계로 활용할 수 있습니다.
@@ -44,6 +46,8 @@ CharacterMovement가 있으면 Grounded 판정에 우선 사용됩니다. 없으
 각 Bone Group의 `Action Group`, `Analyze Animations`, `Allowed Animations`, `Analysis Method`가 어느 Region이 automatic stage를 받을지 결정합니다. 자세한 저작 규칙은 [Bone Group과 Region](bone-groups.md#region-motion-automatic-stage)을 참조합니다.
 
 연속 Stage Curve 또는 `OverAnim Motion Stage Marker`를 사용하면 authored timing이 automatic 분석보다 우선합니다. 최종 우선순위는 `Authored Stage Curve > Motion Stage Marker > automatic analysis`입니다.
+
+![Bone Group의 Region Motion routing 설정](../../assets/images/motion-analyzer-step-02-region-routing.png)
 
 ## Response와 연결하기
 

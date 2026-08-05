@@ -10,6 +10,8 @@
 | `Preview Mesh` | Asset Editor에서 변형 결과를 확인할 Skeletal Mesh입니다. `Validate`의 전체 검증에도 필요합니다. |
 | `Preview Animation` | Preview에서 재생할 Animation Asset입니다. 선택하지 않아도 에셋 저작은 가능하지만 모션 기반 효과 확인은 제한됩니다. |
 
+![Asset Setup의 필수 Skeleton과 Preview 에셋](../../assets/images/asset-setup-step-01-required-assets.png)
+
 ![Preview Mesh가 없을 때의 상태](../../assets/images/asset-editor-preview-mesh-missing.png)
 
 *Viewport 상단에 `Result Blocked: Preview Mesh is not assigned`가 보이면 `Preview Mesh`를 먼저 설정해야 합니다.*

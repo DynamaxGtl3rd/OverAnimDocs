@@ -13,6 +13,8 @@ Response Rule(응답 규칙)은 Signal을 특정 Bone Group과 Module로 라우�
 | `Priority`, `Slot Name` | 동시에 실행되는 Response의 우선순위와 슬롯을 조절합니다. |
 | `Blend Weight` | 최종 응답 강도에 곱해지는 Rule 가중치입니다. |
 
+![Response Rule 생성과 Signal·Region·Module 연결](../../assets/images/response-rule-step-01-add-and-route-rule.png)
+
 Rule 이름과 활성 Response Rule 이름은 고유해야 합니다. Rule이 가리키는 Signal, Bone Group, Module 이름 중 하나라도 비어 있으면 계약 검증에서 오류가 납니다.
 
 ## Activation Policy
@@ -27,6 +29,8 @@ Rule 이름과 활성 Response Rule 이름은 고유해야 합니다. Rule이 �
 - `Anim Notify Only`
 - `Gameplay Event Only`
 
+![Response Rule의 Activation Policy 설정](../../assets/images/response-rule-step-02-activation-policy.png)
+
 ## Pulse와 Sustained
 
 - `Pulse`: Attack → Hold → Release Envelope를 한 번 재생합니다.
@@ -39,6 +43,8 @@ Rule 이름과 활성 Response Rule 이름은 고유해야 합니다. Rule이 �
 `Timing Driver`를 `Automatic Six-Stage Motion`으로 두면 다음 여섯 단계에 맞춰 Response를 재생합니다.
 
 `Starting Pose → Anticipation → Action → Overshoot → Recoil → Settle Pose`
+
+![Automatic Six-Stage Motion의 단계별 설정](../../assets/images/response-rule-step-03-six-stage-settings.png)
 
 `Action Build`는 검출된 Action stroke 안에서 Rule의 `Action Amount`에 도달하는 시점을 정합니다.
 

@@ -2,6 +2,8 @@
 
 `OverAnim Mesh Deformer` 에셋을 열면 전용 Asset Editor가 표시됩니다. 저작 흐름은 `Asset Setup → Bone Groups → Module Stack → Response Rules → Preview/Validate` 순서로 이해하면 됩니다.
 
+![OverAnim Asset Editor 전체 화면](../../assets/images/asset-editor-step-01-overview.png)
+
 ![Panels 메뉴에 표시되는 전용 패널](../../assets/images/asset-editor-panels-menu.png)
 
 *`Panels` 메뉴는 닫힌 전용 패널을 다시 열거나 포커스할 때 사용합니다. `Simple` 레이아웃에서는 일부 고급 패널이 닫혀 있을 수 있습니다.*
@@ -26,6 +28,8 @@
 - `Original` / `Result` / `Split`: 원본, 변형 결과, 좌우 비교 모드입니다.
 - `Panels`: 전용 패널을 열거나 포커스합니다.
 - `Simple` / `Details`: 빠른 knob·Response 저작 레이아웃과 전체 속성 저작 레이아웃을 전환합니다. 두 화면의 module 값은 같은 속성의 축약 표시가 아니라 별도의 저작 세트입니다.
+
+![Asset Editor Toolbar의 주요 기능](../../assets/images/asset-editor-step-02-toolbar.png)
 
 ## 작업 순서와 저장
 
