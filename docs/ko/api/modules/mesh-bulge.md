@@ -90,18 +90,18 @@
 
 `Module ID`, `Module Name`, `Enabled`, `Order Within Module Phase`는 Module Stack에서 관리하거나 Details customization에서 숨겨지므로 아래 표에는 포함하지 않습니다. `Input Composition`은 상속된 Details 노출 속성입니다.
 
-### `Macro`
+### `Simple`
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 변경 영향과 상호작용 |
 | --- | --- | --- | --- |
-| `Strength` | `Strength` | `1.0`, 단위 없음, `0.1–5.0` | 편집 확정 시 현재 `BulgeScale`에 knob 이동 비율을 곱합니다. `Bulge Scale`의 하한은 `0.0`입니다. |
-| `Sensitivity` | `Sensitivity` | `1.0`, 단위 없음, `0.1–5.0` | 현재 `Motion Driver`에 따라 threshold 쌍과 `Motion Intensity Dead Zone`을 변경합니다. `Speed`에서는 `Min Speed`에 역비율, `Max Speed`에 비율을 적용하고 `Max Speed >= Min Speed + 1`을 유지합니다. `Acceleration`에서는 현재 구현상 `Acceleration Min Threshold`에 비율, `Acceleration Max Threshold`에 역비율을 적용하고 `Max >= Min + 1`을 유지합니다. Dead Zone에는 역비율을 적용해 `0–1`로 clamp합니다. |
-| `Snap` | `Snap` | `1.0`, 단위 없음, `0.1–5.0` | `Intensity Attack Rate`에 knob 비율을, `Motion Smoothing Rate`에 같은 비율의 `0.7925`승을 적용합니다. 둘 다 `0.0` 아래로 내려가지 않습니다. |
-| `Settle` | `Settle` | `1.0`, 단위 없음, `0.1–5.0` | `Intensity Release Rate`에 knob 역비율을 적용합니다. 값이 `0.0` 아래로 내려가지는 않습니다. |
-| `Focus` | `Focus` | `1.0`, 단위 없음, `0.1–5.0` | `Distribution Mode`에 따라 적용 대상이 달라집니다. `Uniform`에서는 아무 Details 속성도 변경하지 않습니다. `Terminal Taper`에서는 `Distribution Exponent`를 비율로 높이고 `Root Influence`를 이동량만큼 낮춥니다. `Focal`에서는 `Distribution Exponent`를 높이고 `Focal Radius` 및 `Focal Radius Ratio`에 역비율을 적용합니다. |
-| `Directionality` | `Directionality` | `1.0`, 단위 없음, `0.1–5.0` | `Directional Bias`를 knob span 이동량으로 조정하고 `0–1`에 clamp합니다. |
+| `Strength` | `SimpleStrength` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Bulge Scale`을 비율 해석합니다. |
+| `Sensitivity` | `SimpleSensitivity` | `0.5`, 단위 없음, `0–1` | 속도·가속도 최소/최대 threshold와 `Motion Intensity Dead Zone`을 모두 낮추는 방향으로 해석합니다. 올릴수록 작은 motion에도 반응합니다. |
+| `Snap` | `SimpleSnap` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Motion Smoothing Rate`와 `Intensity Attack Rate`를 높여 더 즉시 반응하도록 해석합니다. |
+| `Settle` | `SimpleSettle` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Intensity Release Rate`를 낮춰 bulge가 더 오래 남도록 해석합니다. |
+| `Focus` | `SimpleFocus` | `0.5`, 단위 없음, `0–1` | `Distribution Mode`에 따라 root influence, distribution exponent 또는 focal radius를 해석합니다. `Uniform`에서는 공간 집중도에 영향이 없습니다. |
+| `Directionality` | `SimpleDirectionality` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Directional Bias`를 radial expansion과 motion axis 수직 평면 사이에서 이동합니다. |
 
-`PreviousStrength` 등 `Previous*` 값은 knob delta 계산을 위한 직전 커밋 상태이며 `Details`에 노출되지 않습니다.
+Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple tuning을 평가할 때 클래스 기본값으로부터 위 필드를 해석하고 각 Detailed 안전 범위로 제한합니다.
 
 ### `OverAnim | Driver`
 
@@ -118,9 +118,9 @@
 | `Mesh Bulge Velocity Type` | `MeshBulgeVelocityType` | `LinearVelocity` | 같은 표시 조건입니다. `LinearVelocity`는 선형 단위, `AngularVelocity`는 각도 단위를 선택합니다. `Min/Max Speed`와 acceleration threshold의 단위 해석이 함께 바뀝니다. |
 | `Motion Driver` | `MotionDriver` | `Speed` | 같은 표시 조건입니다. `Speed`는 `Min/Max Speed`를, `Acceleration`은 `Acceleration Min/Max Threshold`를 사용합니다. |
 | `Min Speed` | `MinSpeed` | `50.0 cm/s`, `>= 0` | motion-only 표시 조건 및 `Motion Driver = Speed`일 때 표시됩니다. 이 값 아래의 motion은 procedural bulge를 만들지 않습니다. `AngularVelocity`에서는 `deg/s`로 해석됩니다. |
-| `Max Speed` | `MaxSpeed` | `500.0 cm/s`, `>= 1` | 위와 같은 조건입니다. 이 값에서 procedural bulge가 최대치에 도달합니다. 런타임과 Macro 모두 `Min Speed + 1` 이상이 되도록 보정합니다. |
+| `Max Speed` | `MaxSpeed` | `500.0 cm/s`, `>= 1` | 위와 같은 조건입니다. 이 값에서 procedural bulge가 최대치에 도달합니다. 런타임은 `Min Speed + 1` 이상이 되도록 보정합니다. Simple에서는 `SimpleSensitivity`가 threshold 쌍을 별도 해석합니다. |
 | `Acceleration Min Threshold` | `AccelerationMinThreshold` | `400.0`, `>= 0` | motion-only 및 `Motion Driver = Acceleration`일 때 표시됩니다. 이 값 아래의 가속도는 procedural bulge를 만들지 않습니다. 선형은 `cm/s²`, 각도는 `deg/s²`입니다. |
-| `Acceleration Max Threshold` | `AccelerationMaxThreshold` | `4000.0`, `>= 1` | 위와 같은 조건입니다. 이 값에서 procedural bulge가 최대치에 도달합니다. Macro 적용 때 `Min + 1` 이상이 보장됩니다. |
+| `Acceleration Max Threshold` | `AccelerationMaxThreshold` | `4000.0`, `>= 1` | 위와 같은 조건입니다. 이 값에서 procedural bulge가 최대치에 도달합니다. 런타임은 `Min + 1` 이상이 되도록 보정합니다. Simple에서는 `SimpleSensitivity`가 threshold 쌍을 별도 해석합니다. |
 | `Motion Smoothing Rate` | `MotionSmoothingRate` | `12.0 s⁻¹`, `>= 0` | motion-only일 때 표시됩니다. threshold mapping 전에 적용되는 low-pass filter 비율입니다. `0`이면 즉시 반영됩니다. `Snap`이 이 값도 변경합니다. |
 | `Motion Intensity Dead Zone` | `MotionIntensityDeadZone` | `0.01`, `0–1` | motion-only일 때 표시됩니다. 정규화 강도가 이 값보다 낮으면 `0`으로 만듭니다. `Sensitivity`가 이 값에 역비율로 작용합니다. |
 | `Measurement Basis` | `MeasurementBasis` | `Auto` | motion-only일 때 표시됩니다. Region motion의 scale 기준을 선택합니다. `Auto`, character/locomotion height, region span/bounds/chain, average bone length, absolute unit을 선택할 수 있습니다. |
@@ -129,22 +129,22 @@
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 표시 조건·변경 영향 |
 | --- | --- | --- | --- |
-| `Root Influence` | `DistanceWeight` | `0.0`, `0–1` | Region root에서의 bulge influence입니다. Motion Sample Bone에서 full strength가 되며 그 자손은 full strength입니다. `Terminal Taper`에서 `Focus` Macro가 이 값을 변경합니다. |
-| `Distribution Exponent` | `DistributionExponent` | `1.5`, `>= 0.1` | `Distribution Mode != Uniform`일 때 표시됩니다. terminal/focal distribution의 공간 falloff 모양을 정합니다. 값은 motion intensity가 아니라 spatial profile에만 영향을 줍니다. `Focus` Macro가 이 값을 변경합니다. |
+| `Root Influence` | `DistanceWeight` | `0.0`, `0–1` | Region root에서의 bulge influence입니다. Fixed Analysis Bone 또는 자동 분석 기준에서 full strength가 되며 그 자손은 full strength입니다. `Terminal Taper`의 Simple tuning에서는 `SimpleFocus`가 별도 해석합니다. |
+| `Distribution Exponent` | `DistributionExponent` | `1.5`, `>= 0.1` | `Distribution Mode != Uniform`일 때 표시됩니다. terminal/focal distribution의 공간 falloff 모양을 정합니다. 값은 motion intensity가 아니라 spatial profile에만 영향을 줍니다. Simple에서는 `SimpleFocus`가 별도 해석합니다. |
 
 ### `OverAnim | Shape`
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 표시 조건·변경 영향 |
 | --- | --- | --- | --- |
-| `Bulge Scale` | `BulgeScale` | `1.0`, `>= 0` | Region mask와 Response intensity 뒤에 적용되는 기하 팽창량입니다. `Strength` Macro가 이 값에 곱셈으로 작용합니다. |
+| `Bulge Scale` | `BulgeScale` | `1.0`, `>= 0` | Region mask와 Response intensity 뒤에 적용되는 기하 팽창량입니다. Simple에서는 `SimpleStrength`가 클래스 기본값으로부터 별도 해석합니다. |
 | `Distribution Mode` | `DistributionMode` | `Terminal Taper` | `Uniform`은 Region 전체에 같은 shape strength를, `Terminal Taper`는 focus bone 방향 skeleton chain을 따라 증가하는 profile을, `Focal`은 focus bone에서의 component-space 거리 기반 peak를 사용합니다. `Uniform` 외 모드는 유효한 focus bone을 해석하지 못하면 effect가 비활성화됩니다. |
-| `Focus Bone` | `FocusBoneName` | `None` | `Distribution Mode != Uniform`일 때 표시됩니다. `None`이면 Bone Group의 Motion Sample Bone을 사용합니다. 지정한 bone 또는 대체 Motion Sample Bone이 control point에서 해석되지 않으면 해당 effect는 실행되지 않습니다. |
+| `Focus Bone` | `FocusBoneName` | `None` | `Distribution Mode != Uniform`일 때 표시됩니다. `None`이면 Bone Group에서 해석한 Region motion sample bone을 사용합니다. 지정한 bone 또는 fallback bone이 control point에서 해석되지 않으면 해당 effect는 실행되지 않습니다. |
 | `Focal Radius Calibration Mode` | `FocalRadiusCalibrationMode` | `Character Relative` | `Distribution Mode = Focal`일 때 표시됩니다. `Character Relative`, `Region Relative`, `Absolute` 중 focal radius의 보정 기준을 정합니다. 다음 두 radius 필드의 표시 조건을 결정합니다. |
-| `Focal Radius` | `FocalRadius` | `30.0 cm`, `>= 0.1` | `Focal`이며 calibration mode가 `Region Relative`가 아닐 때 표시됩니다. `Absolute`에서는 raw distance, `Character Relative`에서는 character scale을 곱한 authored distance입니다. `Focus` Macro는 이 값에 역비율을 적용합니다. |
-| `Focal Radius Ratio` | `FocalRadiusRatio` | `0.5`, `>= 0.01`, UI 최대 `2.0` | `Focal`이며 calibration mode가 `Region Relative`일 때 표시됩니다. focal reference radius에 대한 비율이며, reference size가 유효하지 않으면 runtime은 `Focal Radius × Character Scale`로 fallback합니다. `Focus` Macro는 이 값에 역비율을 적용합니다. |
-| `Intensity Attack Rate` | `IntensityAttackRate` | `24.0 s⁻¹`, `>= 0` | 상승 bulge intensity의 smoothing rate입니다. `0`이면 상승 motion을 즉시 적용합니다. `Snap` Macro가 이 값을 변경합니다. |
-| `Intensity Release Rate` | `IntensityReleaseRate` | `8.0 s⁻¹`, `>= 0` | 하강 bulge intensity의 smoothing rate입니다. `Settle` Macro가 역비율로 변경합니다. |
-| `Directional Bias` | `DirectionalBias` | `0.65`, `0–1` | `0`은 radial expansion을, `1`은 motion axis에 수직인 평면 방향만의 expansion을 뜻합니다. `Directionality` Macro가 이 값을 변경합니다. |
+| `Focal Radius` | `FocalRadius` | `30.0 cm`, `>= 0.1` | `Focal`이며 calibration mode가 `Region Relative`가 아닐 때 표시됩니다. Simple에서는 `SimpleFocus`가 클래스 기본값으로부터 역비율 해석합니다. |
+| `Focal Radius Ratio` | `FocalRadiusRatio` | `0.5`, `>= 0.01`, UI 최대 `2.0` | `Focal`이며 calibration mode가 `Region Relative`일 때 표시됩니다. Simple에서는 `SimpleFocus`가 클래스 기본값으로부터 역비율 해석합니다. |
+| `Intensity Attack Rate` | `IntensityAttackRate` | `24.0 s⁻¹`, `>= 0` | 상승 bulge intensity의 smoothing rate입니다. `0`이면 상승 motion을 즉시 적용합니다. Simple에서는 `SimpleSnap`이 별도 해석합니다. |
+| `Intensity Release Rate` | `IntensityReleaseRate` | `8.0 s⁻¹`, `>= 0` | 하강 bulge intensity의 smoothing rate입니다. Simple에서는 `SimpleSettle`이 별도 해석합니다. |
+| `Directional Bias` | `DirectionalBias` | `0.65`, `0–1` | `0`은 radial expansion을, `1`은 motion axis에 수직인 평면 방향만의 expansion을 뜻합니다. Simple에서는 `SimpleDirectionality`가 별도 해석합니다. |
 | `Response` | `Response` | `SmoothStep` | spatial response curve입니다. `Linear` 또는 `SmoothStep`을 선택합니다. |
 
 ### `OverAnim | Mask`
@@ -187,6 +187,6 @@ Signal 요청은 유효한 Mesh Component, 양수이고 finite인 resolved magni
 
 - `Signal Gated Motion`은 signal gate용 motion history를 control point 수와 pre-roll 길이에 따라 유지합니다. 자동 motion phase 기반 sustained response일 때 motion phase tempo에서 pre-roll 시간을 계산합니다.
 - `Simulated Guide Motion`은 sequential geometry input을 요구합니다. 이 조건을 충족하지 않으면 Shape source의 upstream procedural 결과를 일관되게 사용하지 못합니다.
-- `Distribution Mode != Uniform`에서 `Focus Bone` 또는 대체 Motion Sample Bone을 해석하지 못하면 warning을 기록하고 effect가 비활성화됩니다.
+- `Distribution Mode != Uniform`에서 `Focus Bone` 또는 fallback Region motion sample bone을 해석하지 못하면 warning을 기록하고 effect가 비활성화됩니다.
 - Collision trigger는 매 fixed step에서 trigger control point의 motion dead zone 통과 여부를 검사하고 sphere overlap을 수행합니다. `Sphere Radius`와 channel이 collision 비용에 직접 영향을 줍니다.
 - `Bulge Scale`은 `0`, `Focal Radius`는 `0.1 cm`, `Focal Radius Ratio`는 `0.01`, `Distribution Exponent`는 `0.1`보다 작게 runtime에서 사용되지 않습니다.

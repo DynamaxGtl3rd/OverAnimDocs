@@ -99,7 +99,16 @@
 
 `Module ID`, `Module Name`, `Enabled`, `Order Within Module Phase`는 Details customization에서 숨겨집니다. `Input Composition`은 상속된 Details 노출 속성입니다.
 
-### `OverAnim | Span`
+### `Optional Span` (`OverAnim | Span`)
+
+Details customization은 속성 위에 다음 저작 도구와 상태를 표시합니다. 이 둘은 직렬화된 C++ 속성이 아닙니다.
+
+| UI | 동작 |
+| --- | --- |
+| `Auto Configure` | 선택한 Bone Group의 명시적 `Affected Bones`에서 연결된 primary chain을 찾아 `Span Start`, `Span End`를 채우고, 두 endpoint에서 분기하는 기존 Region을 `Attachment Targets`에 추가합니다. 새 Bone Group을 만들거나 이름을 바꾸지 않습니다. 기존 span 또는 attachment가 있으면 덮어쓰기 전 확인합니다. |
+| `Shape Scope` | 두 endpoint가 모두 있으면 `Anatomical Span`, 하나만 있으면 `Incomplete Span`, 둘 다 없으면 `Local Region`을 표시합니다. |
+
+`Auto Configure`에는 `Target Skeleton`과 같은 parent-child chain에 연결된 명시적 `Affected Bones`가 최소 2개 필요합니다. 계층 확장으로만 포함된 bone은 primary span 후보가 아닙니다.
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 표시 조건·변경 영향 |
 | --- | --- | --- | --- |
@@ -111,6 +120,8 @@
 | `Silhouette Balance` | `SilhouetteBalance` | `Balanced` | Span을 사용할 때 표시됩니다. span 단면 강조를 `Balanced`, `Emphasize Span Start`, `Emphasize Span End`로 배치합니다. |
 | `Balance Strength` | `SilhouetteBalanceStrength` | `0.4`, `0–0.8` | `Silhouette Balance != Balanced`일 때 표시됩니다. Start/End 쪽의 profile 치우침량입니다. |
 | `Attachment Targets` | `AttachmentTargets` | 빈 배열 | Span을 사용할 때 표시됩니다. endpoint의 translation을 다른 Region으로 전파하는 참조 목록입니다. 이 목록은 source module의 shape mask에 target Region을 추가하지 않습니다. |
+
+두 endpoint 중 하나만 설정한 `Incomplete Span`은 validation error입니다. `Local Region`에서는 저장된 `Attachment Targets`가 비활성 상태라는 warning이 표시됩니다.
 
 `Attachment Targets` 배열의 각 `FOverAnimSquashAttachmentTarget` 항목은 다음 순서로 표시됩니다.
 

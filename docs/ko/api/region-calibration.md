@@ -37,6 +37,15 @@
 
 ## FOverAnimProportionCalibrationSettings
 
+`OverAnimProportion` namespace는 긴 구조체 이름을 사용하는 C++ 통합을 위해 다음 alias를 제공합니다.
+
+| Alias | 원래 타입 |
+| --- | --- |
+| `OverAnimProportion::FCalibration` | `FOverAnimProportionCalibrationSettings` |
+| `OverAnimProportion::FCharacter` | `FOverAnimResolvedCharacterProportions` |
+| `OverAnimProportion::FRegion` | `FOverAnimResolvedRegionProportions` |
+| `OverAnimProportion::FMotionScales` | `FOverAnimMotionMeasurementScales` |
+
 | Details UI 이름 | C++ 속성명 | 기본값 · 범위 | 영향 |
 | --- | --- | --- | --- |
 | Enable Automatic Calibration | `bEnableAutomaticCalibration` | `true` | linear distance, speed, acceleration을 측정된 비율로 보정합니다. angular/time 값은 바꾸지 않습니다. |

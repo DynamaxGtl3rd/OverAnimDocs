@@ -18,7 +18,13 @@
 | Region Mask | `MaskPolicy` | 아래 구조체 기본값 | vertex weight falloff와 0/1 구간을 정의합니다. |
 | LOD Policy | `LodPolicy` | `WarnIfInactive` | Region 영향 bone이 현재 LOD에 없을 때 허용·경고·필수 coverage를 결정합니다. |
 | `Region Camera Readability` | `ViewStylization` | enabled, importance `1` | Region 단위의 Camera Readability 허가와 강도입니다. Component의 master correction과 함께 사용됩니다. |
-| `Motion Sample Bone` | `MotionSampleBone` | `None` | Region speed/acceleration/automatic stage의 기준 bone입니다. `None`이면 가장 깊은 resolved Region bone을 선택합니다. |
+| `Action Group` | `AutomaticActionGroup` | `None` | `Analyze Any Active Animation`에서는 같은 이름의 Region 중 하나를 선택합니다. `Only Selected Animations`에서는 하나의 검출 Stage를 일치하는 Region들에 공유합니다. 비어 있으면 독립 Region입니다. |
+| `Analyze Animations` | `AutomaticPhaseAnimationRouting` | `Analyze Any Active Animation` | Automatic Stage의 Animation routing을 선택합니다. 값별 계약은 아래 enum 표를 참조합니다. |
+| `Allowed Animations` | `AutomaticPhaseAnimations` | 빈 배열 | `Only Selected Animations`일 때만 표시됩니다. 각 Animation은 Asset의 `AppliedAnimations`에도 있어야 합니다. |
+| `Authored Stage Curve` | `AuthoredMotionPhaseCurveName` | `None` | 선택적인 six-stage curve입니다. 정수는 Stage, 소수는 Stage progress입니다. Marker와 automatic analysis보다 우선합니다. |
+| `Authored Curve Blend Weight` | `AuthoredMotionPhaseCurveWeightName` | `None` | Stage Curve의 animation blend-weight attenuation을 제거할 companion curve입니다. Stage Curve가 없으면 validation error입니다. |
+| `Analysis Method` | `AutomaticActionMotionAnalysis` | `Primary Chain (Recommended)` | Fixed Analysis Bone이 비어 있을 때 사용할 automatic Region motion 분석 범위입니다. |
+| `Fixed Analysis Bone` | `MotionSampleBone` | `None` | 선택적인 고정 기준 bone입니다. `None`이면 `Analysis Method`가 분석 bone 또는 weighted chain을 해석합니다. |
 | Module Stack | `Modules` | 빈 배열 | instanced `UOverAnimDeformerModule` 배열입니다. [Effect Modules](modules/index.md)을 참조합니다. |
 
 ## FOverAnimRegionMaskPolicy
@@ -42,6 +48,18 @@
 |  | `RequireCoverage` | coverage가 없으면 계약상 불완전합니다. attachment dependency는 이 정책과 무관하게 coverage가 필요합니다. |
 | `EOverAnimRegionCompositionPolicy` | `AdditiveClamped` (`Additive Delta`) | 겹치는 Region delta를 더한 뒤 안전 범위에서 제한합니다. |
 |  | `StrongestDelta` (`Strongest Delta`) | 겹치는 위치마다 가장 강한 delta 하나를 선택합니다. |
+
+### Automatic Region Motion Enum
+
+| Enum | C++ 값 | Editor UI | 의미 · 호환성 |
+| --- | --- | --- | --- |
+| `EOverAnimAutomaticActionMotionAnalysis` | `PrimaryGuideChain` | `Primary Chain (Recommended)` | 연결된 명시적 Affected Bone chain을 분석하고 helper branch는 제외합니다. 사용 가능한 chain에는 최소 2개 bone이 필요합니다. |
+|  | `AllAffectedBones` | `All Affected Bones` | 여러 branch를 포함한 모든 affected motion을 분석합니다. 특수한 multi-branch 동작용입니다. |
+| `EOverAnimAutomaticPhaseAnimationRouting` | `Automatic` | `Analyze Any Active Animation` | 활성 Animation을 제한하지 않고 같은 Action Group의 Region들이 경쟁합니다. |
+|  | `SelectedAppliedAnimations` | `Only Selected Animations` | 현재 Animation이 `Allowed Animations`와 일치할 때 검출 Stage를 같은 route의 Region들에 공유합니다. |
+|  | `Disabled` | `Do Not Analyze Automatic Stages` | 이 Region의 automatic stage analysis를 수행하지 않습니다. Gameplay Signal과 Notify는 별도 계약입니다. |
+
+Stage timing 우선순위는 `Authored Stage Curve > OverAnim Motion Stage Marker > Animation routing/automatic analysis`입니다. Details customization의 `Resolved Analysis`와 `Phase Timing Priority`는 이 해석 결과를 표시하는 Editor 전용 행이며 직렬화 속성이 아닙니다.
 
 ## FOverAnimRegionViewStylizationSettings
 

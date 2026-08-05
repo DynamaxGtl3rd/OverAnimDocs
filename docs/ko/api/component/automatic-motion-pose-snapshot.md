@@ -2,7 +2,7 @@
 
 **헤더:** `OverAnimation/Runtime/OverAnimComponent.h`
 
-Automatic Motion API는 non-Montage state-machine action의 경계를 motion analyzer에 전달합니다. Pose Snapshot API는 Component가 자동 수집하는 bone transform 대신 외부 component-space pose를 넣는 C++/Blueprint 통합 경로입니다.
+Automatic Motion API는 gameplay이 명시적으로 여는 non-Montage action 경계를 motion analyzer에 전달합니다. 일반 Anim Blueprint state transition은 `Rebase On Anim State Transitions`가 켜져 있으면 Component가 자동 감지해 derivative를 재기준화합니다. Pose Snapshot API는 Component가 자동 수집하는 bone transform 대신 외부 component-space pose를 넣는 C++/Blueprint 통합 경로입니다.
 
 ## Automatic Six-Stage Motion API
 
@@ -12,6 +12,8 @@ Automatic Motion API는 non-Montage state-machine action의 경계를 motion ana
 | Cancel Automatic Motion Action | `void CancelAutomaticMotionAction(FName ActionContext = NAME_None)` | 선택적인 action context | 없음 | 현재 cycle의 cancel boundary를 대기열에 넣습니다. 다음 motion analysis에서 active state를 종료하고 cancelled-action baseline으로 reset합니다. 호출 즉시 Response를 생성하지 않습니다. |
 
 두 함수는 return 값을 갖지 않으며, 모션 분석 설정이 꺼져 있거나 runtime manager가 준비되지 않은 상태에서는 나중 분석 단계가 없는 한 boundary가 effect로 전개되지 않습니다.
+
+`Analyze Automatic Stages = Only During Montage or Explicit Action`에서는 `Start New Automatic Motion Action`이 explicit action window를 엽니다. Montage boundary가 동시에 활성 상태이면 한 source가 닫혀도 다른 action window가 남아 있는 동안 analyzer는 유지됩니다. 정상 Montage blend-out은 Montage 종료까지 유지되고, 중단된 Montage만 blend-out에서 즉시 닫힙니다.
 
 ## Pose Snapshot API
 

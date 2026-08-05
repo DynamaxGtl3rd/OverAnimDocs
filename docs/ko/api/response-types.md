@@ -21,6 +21,12 @@ Response는 Signal을 특정 Bone Group과 Module의 시각적 결과로 바꾸�
 | `EOverAnimMotionPhaseResponseProfile` | `ModuleDefault`, `FullCycle`, `ActionOnly`, `AnticipationAndAction`, `RecoveryOnly`, `Custom` | automatic stage coverage를 선택합니다. `Custom`은 아래 six-stage bool/amount를 사용합니다. Starting Pose는 항상 source pose로 release됩니다. |
 | `EOverAnimMotionPhaseAmountMode` | `AuthoredModuleAmount` | module response의 authored peak을 stage amount로 선택합니다. |
 |  | `ScaleByDetectedMotion` | authored stage amount에 analyzer `Strength`를 추가 곱합니다. |
+| `EOverAnimMotionPhaseActionBuildMode` | `FollowDetectedStroke` | 검출된 Action stroke 끝에서 authored peak에 도달합니다. build ratio는 `1.0`입니다. |
+|  | `EarlyAccent` | stroke 절반에서 peak에 도달합니다. build ratio는 `0.5`입니다. |
+|  | `Immediate` | Action 진입 즉시 peak를 사용합니다. build ratio는 `0`입니다. |
+|  | `Custom` | `CustomActionPeakTiming`의 `0.05–1.0` 값을 build ratio로 사용합니다. |
+| `EOverAnimMotionPhaseAnticipationDirection` | `CounterToAction` | Anticipation amount를 Action 반대 방향의 음수 polarity로 해석합니다. |
+|  | `SameAsAction` | Anticipation amount를 Action과 같은 방향의 양수 polarity로 해석합니다. |
 
 ### `EOverAnimMotionPhaseContributionResult` (C++ 전용)
 
@@ -29,7 +35,7 @@ Response는 Signal을 특정 Bone Group과 Module의 시각적 결과로 바꾸�
 | 값 | Resolver 상태 변화 | 출력값 계약 |
 | --- | --- | --- |
 | `Ignore` | 이번 Signal은 요청을 만들거나 갱신하지 않습니다. 기존 지속 Response도 이 값만으로 release되지 않습니다. | `OutMagnitudeScale`은 `0`, `OutPolarity`는 `1`로 초기화된 상태를 사용합니다. Motion Phase가 없거나 유효하지 않음, confidence 미달, Pulse가 trigger stage가 아님 등이 이 결과를 만듭니다. |
-| `Contribute` | 현재 단계의 Response 요청을 생성하거나 갱신합니다. | `OutMagnitudeScale`은 0 이상 stage amount이고, `OutPolarity`는 `1` 또는 `-1`입니다. Anticipation/Recoil의 counter-motion은 음의 polarity로 전달됩니다. |
+| `Contribute` | 현재 단계의 Response 요청을 생성하거나 갱신합니다. | `OutMagnitudeScale`은 0 이상 stage amount이고, `OutPolarity`는 `1` 또는 `-1`입니다. Recoil은 음수이고 Anticipation은 `AnticipationDirection`에 따라 음수 또는 양수입니다. |
 | `Release` | 지속(`Sustained`) Response의 목표를 source pose 쪽으로 release합니다. 새 시각적 기여는 만들지 않습니다. | magnitude/polarity는 release 판단에 사용되지 않습니다. `Stable` 단계 또는 활성화되지 않은 단계로 넘어간 경우에 반환될 수 있습니다. |
 
 ## FOverAnimResponseRule
@@ -86,9 +92,12 @@ Response는 Signal을 특정 Bone Group과 Module의 시각적 결과로 바꾸�
 | Stage Coverage | `Profile` | `ModuleDefault` | automatic stage 조합을 선택합니다. `Pulse`는 `One-Shot Trigger Stage`만 사용합니다. |
 | Minimum Stage Confidence | `MinimumConfidence` | `0.15`, `0..1` | 이 값보다 불확실한 snapshot은 module에 전달하지 않습니다. |
 | Stage Amount Source | `AmountMode` | `AuthoredModuleAmount` | detected motion을 peak amount에 곱할지 결정합니다. |
+| Action Build | `ActionBuildMode` | `FollowDetectedStroke` | Sustained Automatic Motion의 Action peak 도달 시점을 선택합니다. |
+| Custom Action Peak Timing | `CustomActionPeakTiming` | `1.0`, `0.05..1` | `ActionBuildMode == Custom`일 때만 표시됩니다. detected Action stroke에서 peak에 도달할 비율입니다. |
 | Blend Recovery Stage Changes | `bBlendStageAmountChanges` | `true` | non-Action recovery stage amount 전환을 blend합니다. |
 | Recovery Stage Blend Ratio | `StageAmountBlendTimeRatio` | `0.35`, `0..1` | 이전 bool이 true일 때만 표시됩니다. detected Action stroke duration의 비율입니다. |
-| Anticipation / Amount | `bEnableAnticipation`, `AnticipationCounterStrength` | `true`, `0.25` · `0..2` | enabled일 때 counter-shape를 사용합니다. amount는 bool이 true일 때 표시됩니다. |
+| Anticipation / Amount | `bEnableAnticipation`, `AnticipationCounterStrength` | `true`, `0.25` · `0..2` | enabled일 때 anticipation shape를 사용합니다. amount는 bool이 true일 때 표시됩니다. |
+| Anticipation Direction | `AnticipationDirection` | `CounterToAction` | Anticipation이 Action 반대 방향인지 같은 방향인지 선택합니다. |
 | Action / Amount | `bEnableAction`, `ActionStrength` | `true`, `1` · `0..2` | Action peak의 response 비율입니다. |
 | Overshoot / Amount | `bEnableOvershoot`, `OvershootStrength` | `true`, `0.35` · `0..2` | Action 뒤 continuation의 response 비율입니다. |
 | Recoil / Amount | `bEnableRecoil`, `RecoilCounterStrength` | `true`, `0.20` · `0..2` | Overshoot 뒤의 counter-motion 비율입니다. |
@@ -106,12 +115,14 @@ Response는 Signal을 특정 Bone Group과 Module의 시각적 결과로 바꾸�
 | `ResolveContribution(const FOverAnimSignal&, EOverAnimResponseMode, float&, float&) const` | Signal과 Response mode를 받고 `OutMagnitudeScale`, `OutPolarity`를 씁니다. 반환은 `EOverAnimMotionPhaseContributionResult`입니다. | 유효한 `MotionPhase` snapshot과 `IsValid()`가 필요합니다. 조건을 충족하지 못하면 `Ignore`를 반환합니다. 이 함수는 설정을 바꾸지 않습니다. 반환 enum의 resolver 의미는 이 페이지의 `EOverAnimMotionPhaseContributionResult` 표를 따릅니다. |
 | `ApplyProfile(EOverAnimMotionPhaseResponseProfile)` | Profile을 받고 반환값은 없습니다. | `FullCycle`, `ActionOnly`, `AnticipationAndAction`, `RecoveryOnly`는 해당 stage enable flag와 강도를 profile 값으로 덮어씁니다. `ModuleDefault`와 `Custom`은 `Profile`만 바꾸며 기존 stage flag/강도를 보존합니다. |
 | `IsPhaseEnabled(EOverAnimMotionPhase) const` | Phase를 받아 bool을 반환합니다. | `Anticipation`, `Action`, `Overshoot`, `Recoil`, `Settle`은 각각의 `bEnable*` 값을 반환합니다. `Stable`은 항상 false입니다. |
-| `GetSignedPhaseStrength(EOverAnimMotionPhase) const` | Phase를 받아 signed strength를 반환합니다. | enable flag는 검사하지 않습니다. `Anticipation`과 `Recoil`은 음수 counter strength, `Action`·`Overshoot`·`Settle`은 양수 strength, `Stable`은 `0`입니다. |
-| `ResolveSignedPhaseStrength(const FOverAnimMotionPhaseSnapshot&) const` | Motion Phase snapshot을 받아 현재 시점의 signed strength를 반환합니다. | `Action`은 이전 단계에서 `ActionStrength`까지 detected Action duration에 따라 smooth ramp합니다. 나머지 동적 stage는 detected stage strength를 적용하며, `bBlendStageAmountChanges`가 true면 이전 stage와의 blend를 적용합니다. snapshot 유효성은 호출자가 보장해야 합니다. |
+| `GetSignedPhaseStrength(EOverAnimMotionPhase) const` | Phase를 받아 signed strength를 반환합니다. | enable flag는 검사하지 않습니다. `Anticipation`은 `AnticipationDirection`에 따라 양수 또는 음수, `Recoil`은 음수, `Action`·`Overshoot`·`Settle`은 양수, `Stable`은 `0`입니다. |
+| `ResolveActionBuildRatio() const` | 입력 없이 Action build ratio를 반환합니다. | `FollowDetectedStroke=1`, `EarlyAccent=0.5`, `Immediate=0`, `Custom=clamp(CustomActionPeakTiming, 0.05, 1)`입니다. 상태를 바꾸지 않습니다. |
+| `ResolveActionStrength(const FOverAnimMotionPhaseSnapshot& Phase, float ElapsedSeconds, EOverAnimMotionPhase EntryPhase) const` | snapshot, Action 경과 시간, 진입 전 stage를 받아 signed Action strength를 반환합니다. | authored stage progress가 있으면 해당 `0–1` progress를 우선 사용합니다. 아니면 `ActionTempoSeconds × ResolveActionBuildRatio()` 동안 진입 strength에서 `ActionStrength`까지 smooth-step 보간합니다. Immediate는 바로 peak입니다. |
+| `ResolveSignedPhaseStrength(const FOverAnimMotionPhaseSnapshot&) const` | Motion Phase snapshot을 받아 현재 시점의 signed strength를 반환합니다. | Action은 `ResolveActionStrength()`를 사용합니다. 다른 stage 전환은 `bBlendStageAmountChanges`와 이전 Action의 실제 종료 strength를 사용해 recovery blend를 계산합니다. snapshot 유효성은 호출자가 보장해야 합니다. |
 | `ResolveDetectedMotionScale(const FOverAnimSignal&) const` | Signal을 받아 `0..1` motion scale을 반환합니다. | `AuthoredModuleAmount`이면 항상 `1`입니다. `ScaleByDetectedMotion`은 유효한 Motion Phase의 `Strength`를 clamp해 반환하고, 없거나 유효하지 않으면 `0`입니다. |
 | `ResolveTargetRegionDelay(float ActionTimingScale = 1.0f) const` | timing scale을 받아 실제 delay(초)를 반환합니다. | `bOverrideResponseSetTiming`이 false이거나 scale이 음수/비유한 값이면 `0`입니다. 그 외에는 `TargetRegionDelay × scale`을 `0..0.5 s`로 clamp합니다. |
 | `ResolveMaximumTargetRegionDelay(float MaximumActionTimingScale = 1.0f) const` | 최대 timing scale을 받아 최대 delay(초)를 반환합니다. | `ResolveTargetRegionDelay()`와 같은 검증 및 clamp를 적용합니다. 이름과 달리 별도의 상태를 읽거나 바꾸지 않습니다. |
-| `IsValid() const` | 반환: bool | `MinimumConfidence`가 `0..1`, `TargetRegionDelay`가 `0..0.5`, `StageAmountBlendTimeRatio`가 `0..1`, 각 stage strength가 `0..2`이고 모두 유한할 때만 true입니다. |
+| `IsValid() const` | 반환: bool | `MinimumConfidence`가 `0..1`, `CustomActionPeakTiming`이 `0.05..1`, `TargetRegionDelay`가 `0..0.5`, `StageAmountBlendTimeRatio`가 `0..1`, 각 stage strength가 `0..2`이고 모두 유한할 때만 true입니다. |
 
 ### FOverAnimResponseMagnitudeSettings
 

@@ -20,7 +20,7 @@ OverAnim은 Skeletal Mesh에 **저작 가능한 과장 변형**을 추가하는 
 - `UOverAnimMeshDeformer` 에셋과 Asset Editor
 - Bone Group, Response Rule, Motion Analyzer, Preview/Validation
 - `UOverAnimComponent` 및 공개 Blueprint 노드
-- 세 가지 Animation Notify와 아홉 개 효과 모듈
+- 네 가지 Animation Notify와 아홉 개 효과 모듈
 - 공개 Signal, Response, Region, Simulation 설정 타입
 
 렌더 프록시, 셰이더, 내부 인스턴스 관리자, Editor 위젯 구현은 API Reference 범위에서 제외합니다.

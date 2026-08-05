@@ -13,6 +13,7 @@
 | `Applied Animations` | `AppliedAnimations` | 빈 배열 | 비어 있으면 모든 Animation이 허용됩니다. 항목이 있으면 지정 Animation에만 전체 길이 Activation Window가 주입됩니다. |
 | `Scope Activation Channel` | `ScopeActivationChannel` | `None` | `AppliedAnimations`가 만든 Window가 전달하는 선택적 채널입니다. Rule의 `Notify Activation Channel` 필터와만 연결됩니다. |
 | `Master Effect Intensity` | `MasterEffectIntensity` | `1.0`, `0+` · UI 최대 `3` | 에셋의 모든 Module authored strength에 곱해집니다. 모듈의 개별 safety limit은 유지됩니다. |
+| C++ runtime tuning source | `TuningSource` | `Detailed` | `EOverAnimModuleTuningSource::Detailed` 또는 `Simple` 중 모든 module이 평가할 저작 세트를 선택하는 직렬화 필드입니다. Details/Blueprint에는 직접 노출되지 않습니다. 현재 0.1.0 Beta 툴바는 이 값을 갱신하지 않으므로 Simple runtime 사용 전 빌드 동작을 확인해야 합니다. |
 | `Simulation Settings` | `SimulationSettings` | 구조체 기본값 | Fixed update, substep, discontinuity/history reset을 제어합니다. [Motion · Simulation](motion-simulation.md)을 참조합니다. |
 | `Motion Signal Settings` | `MotionSignalSettings` | 구조체 기본값 | Automatic Six-Stage Motion의 분석·신호 설정입니다. [Motion · Simulation](motion-simulation.md)을 참조합니다. |
 | `Proportion Calibration` | `ProportionCalibration` | 자동 보정 켜짐 | 캐릭터/Region 크기에 따라 선형 거리·속도·가속도 기준을 보정합니다. [Region · Calibration](region-calibration.md)을 참조합니다. |
@@ -23,6 +24,12 @@
 | `Bone Group Descs` | `BoneGroupDescs` | 빈 배열 | [Bone Group · Region](bone-groups.md)의 저작 데이터입니다. |
 | `Response Sets` | `ResponseSets` | 빈 배열 | Rule이 선택하는 named set입니다. [Response Types](response-types.md)를 참조합니다. |
 | `Response Rules` | `ResponseRules` | 빈 배열 | Signal을 특정 Region/Module Response로 라우팅합니다. |
+
+## Blueprint / Call In Editor authoring
+
+| Blueprint 표시명 | C++ 선언 | 입력 · 반환 | 전제조건 · 실패/상태 변화 |
+| --- | --- | --- | --- |
+| Add or Update Automatic Six-Stage Response | `int32 AddOrUpdateAutomaticMotionPhaseRule(FName BoneGroupName, FName ModuleName)` | Region 이름과 Module 이름을 받고 Rule index를 반환합니다. | Group, Module, Region Motion Phase Signal 이름이 유효하고 Module이 automatic response를 지원해야 합니다. 실패하면 `INDEX_NONE`입니다. 성공하면 motion/Region/phase signal을 켜고 activation scope를 `AuthoredActionWindow`로 설정합니다. 기존 Rule은 authored stage 설정을 보존하고, 새 Rule은 module 기본 response parameter와 automatic Response Set을 만듭니다. |
 
 ## C++ public functions
 
@@ -67,7 +74,12 @@
 | `bool SetBoneGroupAffectedBone(FGuid GroupId, FName BoneName, bool bAffected)` | 한 bone을 mask에 추가/제거합니다. | Group과 bone이 유효해야 합니다. |
 | `bool SetBoneGroupAffectedBones(FGuid GroupId, TConstArrayView<FName> BoneNames, bool bAffected)` | 여러 bone의 mask 상태를 바꿉니다. | Group ID와 각 bone 이름이 유효해야 합니다. |
 | `bool SetBoneGroupHierarchyExpansion(FGuid GroupId, int32 ExpandTowardsRoot, int32 ExpandTowardsLeaf)` | root/leaf expansion을 변경합니다. | root는 `0+`, leaf는 `-1` 또는 `0+`여야 합니다. |
-| `bool SetBoneGroupMotionSampleBone(FGuid GroupId, FName MotionSampleBone)` | `Motion Sample Bone`을 변경합니다. | Group ID가 없으면 `false`입니다. `None`은 자동 선택입니다. |
+| `bool SetBoneGroupMotionSampleBone(FGuid GroupId, FName MotionSampleBone)` | `Fixed Analysis Bone`을 변경합니다. | Group ID가 없으면 `false`입니다. `None`은 `Analysis Method`를 사용하는 자동 해석입니다. |
+| `bool SetBoneGroupAutomaticActionGroup(FGuid GroupId, FName AutomaticActionGroup)` | `Action Group`을 변경합니다. | Group ID가 없거나 현재 값과 같으면 `false`입니다. `None`은 독립 Region입니다. |
+| `bool SetBoneGroupAutomaticActionMotionAnalysis(FGuid GroupId, OverAnimMotionPhase::EMotionAnalysis MotionAnalysis)` | `Analysis Method`를 변경합니다. | Group ID가 없거나 현재 값과 같으면 `false`입니다. 함수 자체는 전달된 enum 값을 별도로 sanitize하지 않습니다. |
+| `bool SetBoneGroupAutomaticPhaseAnimationRouting(FGuid GroupId, OverAnimMotionPhase::EAnimationRouting AnimationRouting)` | `Analyze Animations` route를 변경합니다. | Group ID가 없거나 현재 값과 같으면 `false`입니다. Saved Allowed Animations는 지우지 않으며 다른 route에서는 validation warning과 함께 무시될 수 있습니다. |
+| `bool SetBoneGroupAutomaticPhaseAnimations(FGuid GroupId, TConstArrayView<TSoftObjectPtr<UAnimSequenceBase>> Animations)` | `Allowed Animations`를 교체합니다. | Group ID가 없으면 `false`입니다. null, `AppliedAnimations`에 없는 항목과 중복 경로를 제거한 배열을 저장하며, 정리된 결과가 현재 값과 같아도 `false`입니다. |
+| `bool SetBoneGroupAuthoredMotionPhaseCurves(FGuid GroupId, FName CurveName, FName CurveWeightName)` | Stage Curve와 companion weight curve를 함께 설정합니다. | Group ID가 없거나 두 값이 모두 현재 값과 같으면 `false`입니다. 함수는 weight-only 조합도 저장하므로 호출 후 validation을 수행해야 합니다. Weight curve만 있으면 계약 오류입니다. |
 | `bool SetBoneGroupMaskPolicy(FGuid GroupId, const FOverAnimRegionMaskPolicy& MaskPolicy)` | mask falloff를 변경합니다. | `ZeroWeight < FullWeight`여야 합니다. |
 | `bool SetBoneGroupLodPolicy(FGuid GroupId, EOverAnimRegionLodPolicy LodPolicy)` | LOD 계약을 변경합니다. | Group ID가 없으면 `false`입니다. |
 | `bool SetBoneGroupViewStylization(FGuid GroupId, const FOverAnimRegionViewStylizationSettings& ViewStylization)` | Region Camera Readability 권한/강도를 변경합니다. | Component의 Camera Readability master switch가 별도로 켜져야 실제 correction이 적용됩니다. |
@@ -91,6 +103,8 @@
 | --- | --- | --- |
 | `int32 FindBoneGroupIndex(FGuid GroupId) const` | `BoneGroupDescs`에서 `GroupId`가 일치하는 첫 항목의 배열 index를 반환합니다. 에셋을 변경하지 않습니다. | 일치하는 ID가 없으면 `INDEX_NONE`입니다. invalid GUID도 일치 항목이 없으면 같은 값을 반환합니다. |
 | `int32 FindModuleIndex(const FOverAnimBoneGroupDesc& BoneGroupDesc, FGuid ModuleId) const` | 전달된 `BoneGroupDesc.Modules`에서 null이 아니고 `ModuleId`가 일치하는 첫 Module의 배열 index를 반환합니다. 에셋을 변경하지 않습니다. | `BoneGroupDesc`는 호출자가 이미 확보한 값이며, 함수는 Group ID를 다시 찾지 않습니다. 일치 Module이 없거나 null 항목뿐이면 `INDEX_NONE`입니다. |
+| `int32 FindAutomaticMotionPhaseRuleIndex(FName BoneGroupName, FName ModuleName) const` | Region Motion Phase Signal, source/target Region, Module, `AutomaticMotionPhase` timing이 모두 일치하는 첫 Rule index를 반환합니다. | 일치 Rule이 없으면 `INDEX_NONE`이며 에셋을 변경하지 않습니다. |
+| `static FName MakeAutomaticMotionPhaseResponseSetName(FName BoneGroupName)` | `Motion.ActionPhrase.<sanitized group>` 형식의 automatic Response Set 이름을 반환합니다. | 이름을 생성할 뿐 Response Set을 추가하지 않습니다. |
 
 ### Static resolution helpers
 
@@ -98,7 +112,10 @@
 | --- | --- | --- |
 | `static bool BuildExplicitBoneChain(const USkeleton* Skeleton, FName StartBoneName, FName EndBoneName, TArray<FName>& OutBoneChain)` | 부모-자식으로 연결된 chain을 `OutBoneChain`에 기록합니다. | Skeleton과 두 bone이 유효하고 Start가 End의 조상 경로에 있어야 `true`입니다. |
 | `static void BuildResolvedAffectedBones(const FReferenceSkeleton& RefSkeleton, const FOverAnimBoneGroupDesc& BoneGroupDesc, TArray<FName>& OutBoneNames)` | 명시 mask와 hierarchy expansion을 적용한 bone 목록을 출력합니다. | 반환 목록은 입력 skeleton에 존재하는 bone만 의미가 있습니다. |
-| `static FName ResolveMotionSampleBone(const FReferenceSkeleton& RefSkeleton, const FOverAnimBoneGroupDesc& BoneGroupDesc)` | 명시된 sample bone 또는 가장 깊은 resolved Region bone을 반환합니다. | 해석할 bone이 없으면 `None`입니다. |
+| `static OverAnimMotionPhase::FActionChain ResolveAutomaticActionMotionChain(const FReferenceSkeleton& RefSkeleton, const FOverAnimBoneGroupDesc& BoneGroupDesc)` | `PrimaryGuideChain`용 bone 이름, 유효·무시된 명시적 bone 수를 반환합니다. | 연결된 명시적 Affected Bone이 최소 2개일 때 `IsUsable()`이 true입니다. helper branch와 연결되지 않은 명시 bone은 분석 chain에서 제외될 수 있습니다. |
+| `static FName ResolveMotionSampleBone(const FReferenceSkeleton& RefSkeleton, const FOverAnimBoneGroupDesc& BoneGroupDesc)` | `Fixed Analysis Bone` 또는 legacy fallback으로 가장 깊은 resolved Region bone을 반환합니다. | Automatic Action 분석 전체가 이 bone 하나만 사용한다는 의미는 아닙니다. Fixed bone이 비어 있으면 `Analysis Method`와 `ResolveAutomaticActionMotionChain()` 결과가 우선될 수 있습니다. 해석할 bone이 없으면 `None`입니다. |
+
+`FOverAnimAutomaticActionMotionChain`은 `BoneNames`, `ValidExplicitBoneCount`, `IgnoredExplicitBoneCount`를 공개합니다. `IsUsable()`은 `BoneNames.Num() >= 2`일 때 true입니다.
 
 ## UOverAnimDeformerInstanceSettings
 

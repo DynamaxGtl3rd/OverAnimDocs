@@ -2,6 +2,8 @@
 
 Camera Safety와 Camera Readability는 화면에서 과도한 변형을 제어하는 보조 정책입니다. 원본 애니메이션 Pose, Collision, 이미 저작한 OverAnim 강도를 직접 바꾸는 기능이 아닙니다.
 
+Actor Details에서는 관련 속성이 `OverAnim Camera` category에 정리됩니다. 먼저 `Enable Camera Readability Correction`과 `Enable Camera Safety Limit` switch가 표시되고, 아래 `Camera Readability Settings`와 `Camera Safety Limit Settings` group에서 세부 값을 편집합니다. Readability는 보정 변형을 추가할 수 있지만 Safety는 현재 변형을 줄이기만 합니다.
+
 ## Camera Safety Limit
 
 `Set/Get Camera Safety Limit Enabled`는 화면상 변위가 과도해지는 경우만 줄이는 안전 제한입니다. 새 스타일 변형을 만들지 않고, 이미 만들어진 결과가 카메라에서 너무 멀리 튀는 것을 완화합니다.

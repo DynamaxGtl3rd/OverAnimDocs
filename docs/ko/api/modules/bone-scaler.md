@@ -41,7 +41,7 @@
 
 ## Details 레이아웃
 
-Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master Effect Intensity`만 표시합니다. 아래 표는 Layout을 `Details`로 전환했을 때 표시되는 속성의 실제 category 순서입니다. Module Stack이 관리하는 `ModuleId`, `ModuleName`, 활성화 상태, phase 순서는 Details에서 숨겨집니다. `PreviousStrength`, `PreviousRange`은 Macro 변경량을 보관하는 내부 상태이며 표시되지 않습니다.
+`Simple`은 `SimpleStrength`, `SimpleRange`와 자산 공통 `Master Effect Intensity`를 표시합니다. 아래 나머지 표는 `Details`의 실제 category 순서입니다. Simple knob는 Detailed 값을 변경하지 않습니다.
 
 ### 공통 및 자산 강도
 
@@ -50,19 +50,19 @@ Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master
 | Input Composition | `CompositionMode` | `Additive Offset`; `Additive Offset` / `Re-Skinning` | `Additive Offset`은 이 module의 displacement를 현재 합성 결과에 더하고, `Re-Skinning`은 현재 control-point transform 기준으로 평가합니다. | `Details` 레이아웃 | 모든 Module에 공통입니다. 같은 Phase 안에서의 실행 순서는 Module Stack이 관리합니다. |
 | Master Effect Intensity | `UOverAnimMeshDeformer::MasterEffectIntensity` | `1.0`; 최소 `0`, UI 상한 `3` | velocity-to-scale gain에 곱해지는 asset 공통 강도입니다. | Simple·Details 모두, <code>OverAnim&#124;Intensity</code> row | response request weight에는 직접 곱하지 않고, 매 tick의 `ScalePerVelocity`에 곱해집니다. |
 
-### Macro
+### Simple
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Strength | `Strength` | `1.0`; `0.1`–`5.0` | velocity를 scale로 바꾸는 gain을 비율 조정합니다. | 항상 | `Axis Mask`는 바꾸지 않습니다. 동일한 곱에 Axis Mask까지 함께 바꾸면 gain이 두 번 적용되므로 Macro 대상에서 제외됩니다. |
-| Range | `Range` | `1.0`; `0.1`–`5.0` | final bone scale cap을 additive 이동합니다. | 항상 | Macro 적용 시 `Max Scale`은 `1.0` 아래로 내려가지 않습니다. 직접 Details 입력의 허용 최소값은 별도로 `0`입니다. |
+| Strength | `SimpleStrength` | `0.5`; `0–1` | 클래스 기본 `Scale Per Velocity`를 비율 해석합니다. | `Simple` | `Axis Mask`는 바꾸지 않습니다. |
+| Range | `SimpleRange` | `0.5`; `0–1` | 클래스 기본 `Max Scale`을 해석합니다. | `Simple` | 최솟값은 cap을 `1.0`으로 만들어 성장을 막고, 최댓값은 더 큰 scaling을 허용합니다. |
 
-#### Macro가 실제로 바꾸는 값
+#### 런타임에서 해석하는 Detailed 기본값
 
-| Macro | 변경 대상 | 변경 방식 | 적용 전제 |
-| --- | --- | --- | --- |
-| `Strength` | `ScalePerVelocity` | `NudgeRatio`, 가중치 `1.0`; Macro 경로의 최소값은 `0.00001` | 항상 |
-| `Range` | `MaxScale` | `NudgeSpan`, span `2.0`; Macro 경로의 최소값은 `1.0` | 항상 |
+| Simple knob | 해석 대상 | 처리 |
+| --- | --- | --- |
+| `SimpleStrength` | `ScalePerVelocity` | 클래스 기본값에 비율을 적용합니다. |
+| `SimpleRange` | `MaxScale` | 클래스 기본 cap에 span을 적용하고 최소 `1.0`으로 제한합니다. |
 
 ### OverAnim | Activation
 
@@ -90,9 +90,9 @@ Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
 | Axis Mask | `AxisMask` | `(1, 1, 1)`; 각 성분 최소 `0` | velocity-derived scale을 적용할 local X/Y/Z 축별 weight입니다. | 항상 | runtime은 음수 성분을 `0`으로 정리합니다. `Uniform Scale`이 켜져도 mask가 `0`인 축은 변경하지 않습니다. |
-| Scale Per Velocity | `ScalePerVelocity` | `0.01`; 최소 `0` | bone-space absolute velocity를 skeletal scale delta로 환산하는 gain입니다. | 항상 | 실제 delta는 `abs(VelocityBS) × AxisMask × ScalePerVelocity × Master Effect Intensity × MotionScaleMultiplier`입니다. `Strength` Macro가 비율 변경합니다. |
+| Scale Per Velocity | `ScalePerVelocity` | `0.01`; 최소 `0` | bone-space absolute velocity를 skeletal scale delta로 환산하는 gain입니다. | 항상 | 실제 delta는 `abs(VelocityBS) × AxisMask × ScalePerVelocity × Master Effect Intensity × MotionScaleMultiplier`입니다. Simple에서는 `SimpleStrength`가 클래스 기본값으로부터 별도 해석합니다. |
 | Uniform Scale | `bUnifyAxis` | `false` | mask가 켜진 축들의 scale delta를 그중 가장 큰 delta로 통일합니다. | 항상 | `Axis Mask`가 axis별 값을 먼저 만든 뒤 이 옵션이 통일합니다. mask가 `0`인 축에는 delta를 넣지 않습니다. |
-| Max Scale | `MaxScale` | `3.0`; 최소 `0` | final current bone scale의 각 성분 upper cap입니다. | 항상 | runtime은 각 축을 `min(current scale + delta, Max Scale)`로 제한합니다. `Range` Macro는 이 값을 `1.0` 이상 범위에서 additive 변경합니다. |
+| Max Scale | `MaxScale` | `3.0`; 최소 `0` | final current bone scale의 각 성분 upper cap입니다. | 항상 | runtime은 각 축을 `min(current scale + delta, Max Scale)`로 제한합니다. Simple에서는 `SimpleRange`가 클래스 기본값으로부터 별도 해석합니다. |
 
 ## Response Rule 파라미터와 입력 조건
 
@@ -116,7 +116,7 @@ Automatic Six-Stage Motion response를 만들려면 Module이 활성 상태이�
 ### 안전 제한
 
 - 이 module은 skeletal transform을 직접 바꾸므로 `Overwrite Bone Transform`이 켜지면 descendant transform뿐 아니라 socket과 attachment 위치도 바뀝니다.
-- `Max Scale`은 upper cap입니다. `0`으로 직접 입력하면 runtime의 upper cap도 `0`이 됩니다. 반면 `Range` Macro는 `Max Scale`을 `1.0` 아래로 내리지 않습니다.
+- `Max Scale`은 upper cap입니다. Detailed에 `0`을 직접 입력하면 runtime의 upper cap도 `0`이 됩니다. Simple의 `SimpleRange`는 해석된 cap을 `1.0` 아래로 내리지 않습니다.
 - `Axis Mask`와 `Scale Per Velocity`는 음수 scale delta를 만들지 않습니다. runtime은 velocity의 absolute value를 사용하고 Axis Mask와 gain을 최소 `0`으로 정리합니다.
 
 ### 성능 특성

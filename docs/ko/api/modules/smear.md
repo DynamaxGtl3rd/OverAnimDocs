@@ -16,12 +16,12 @@
 | Signal | `Driver Mode`가 `Automatic Motion`이 아닐 때만 지원합니다. |
 | Response Mode | `Pulse`, `Sustained` |
 | Response Parameters | `FOverAnimSmearResponseParameters` |
-| Automatic Six-Stage Motion | 조건부 지원합니다. 모듈이 활성화되어 이름을 가지며, Signal을 받는 `Driver Mode`, `Buffer Size >= 2`, `Sampling Interval >= 1`이 필요합니다. 기본 자동 단계 설정은 `Anticipation`, `Recoil`, `Settle`을 끄고 `Overshoot Strength`를 `0.45`로 둡니다. |
+| Automatic Six-Stage Motion | 조건부 지원합니다. 모듈이 활성화되어 이름을 가지며, Signal을 받는 `Driver Mode`, `Buffer Size >= 2`가 필요합니다. 기본 자동 단계 설정은 `Anticipation`, `Recoil`, `Settle`을 끄고 `Overshoot Strength`를 `0.45`로 둡니다. |
 | Pulse / Sustained 타이밍 | `Driver Mode`가 Signal을 허용하면 둘 다 허용합니다. |
 
 `Automatic Motion`은 Signal 요청을 받지 않습니다. 이 모드에서는 Response Rule이 모듈 인스턴스에 도달해도 거부됩니다.
 
-## Details: 공통 및 Macro
+## Simple과 Details 공통
 
 `Module Id`, `Module Name`, 활성 상태 및 `Order Within Module Phase`는 Module Stack에서 관리되므로 이 Details 레퍼런스에는 포함하지 않습니다. `Input Composition`은 Details에 노출되는 공통 모듈 속성입니다.
 
@@ -32,26 +32,23 @@
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 영향 |
 | --- | --- | --- | --- |
 | Input Composition | `CompositionMode` | `Re-Skinning` | 현재 control-point transform을 기준으로 다시 skinning합니다. Smear 생성자는 이 값을 `Re-Skinning`으로 설정합니다. |
-| Length | `Length` | `1.0` / `0.1–5.0` | 저장하는 pose 수와 pose 간격을 함께 조정하는 Macro입니다. 길이를 올리면 더 오래된 pose까지 사용하며 pose-history 메모리와 시간 간격이 커집니다. |
-| Density | `Density` | `1.0` / `0.1–5.0` | Noise break-up의 **주파수**만 조절하는 Macro입니다. 깊이·변위량은 바꾸지 않습니다. `Use Noise`가 꺼져 있으면 하위 속성을 변경하지 않습니다. |
+| Length | `SimpleLength` | `0.5` / `0–1` | 클래스 기본 `Buffer Size`를 절대 해석합니다. 올릴수록 더 많은 pose를 보관하여 더 긴 trailing surface를 만듭니다. `Simple`에서만 표시됩니다. |
+| Density | `SimpleDensity` | `0.5` / `0–1` | 클래스 기본 `Noise Density`를 절대 해석합니다. break-up의 주파수만 바꾸며 깊이·변위량은 바꾸지 않습니다. `Use Noise`가 꺼져 있으면 영향이 없습니다. |
 
-### Macro가 실제로 바꾸는 값
+### Simple knob의 런타임 해석
 
-Macro는 값 자체를 절대값으로 덮어쓰지 않고, 마지막 확정 편집 이후의 이동 비율을 현재 하위 값에 적용합니다.
+Simple knob는 Detailed 값을 수정하지 않습니다. 런타임이 Simple tuning을 평가할 때 클래스 기본값으로부터 다음 값을 해석합니다.
 
-| Macro | 갱신되는 속성 | 정확한 처리 |
+| Simple knob | 해석되는 속성 | 처리 |
 | --- | --- | --- |
-| Length | `NumFrames`, `SamplingStride` | 편집 직전에 Details에서 직접 입력한 값을 읽어 내부 연속값과 동기화합니다. `LengthFrames`에는 가중치 `1.0`, `LengthStride`에는 `0.6309`를 적용해 비율 이동시킨 뒤 각각 최소 `2`, `1`로 제한하고 반올림합니다. 결과가 `Buffer Size`와 `Sampling Interval`에 기록됩니다. |
-| Density | `NoiseDensity` | `bUseNoise == true`일 때만 가중치 `1.0`으로 비율 이동시킵니다. 결과는 최소 `1.0`으로 제한됩니다. `Use Noise`가 꺼져 있으면 Macro 이동은 하위 값에 반영되지 않습니다. |
-
-`LengthFrames`, `LengthStride`, `PreviousLength`, `PreviousDensity`는 Macro 이동을 누적하기 위한 직렬화 내부 상태이며 Details에 노출되지 않습니다.
+| `SimpleLength` | `NumFrames` | 클래스 기본 frame 수에 비율을 적용하고 최소 `2`로 반올림합니다. pose 간격용 별도 속성은 없습니다. |
+| `SimpleDensity` | `NoiseDensity` | 클래스 기본 density에 비율을 적용합니다. `bUseNoise == true`일 때만 결과에 사용됩니다. |
 
 ## Details: Buffer
 
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 영향과 관계 |
 | --- | --- | --- | --- |
 | Buffer Size | `NumFrames` | `2` / 최소 `2` | 저장할 pose 표본 수입니다. 클수록 더 긴 pose history를 보관하며 control point 수에 비례해 메모리를 사용합니다. `Automatic Six-Stage Motion`에도 최소 2가 필요합니다. |
-| Sampling Interval | `SamplingStride` | `2` / 최소 `1` | history에서 pose를 취하는 표본 간격입니다. 값이 클수록 더 먼 시간차를 읽지만, 간격이 너무 크면 시간적 연결이 계단처럼 보일 수 있습니다. `Automatic Six-Stage Motion`에는 양수 값이 필요합니다. |
 | Transform Buffer Space | `TransformBufferSpace` | `Component Space` (`Local`) | `Component Space`는 부모에 상대적인 지연 애니메이션 pose를 재생합니다. `World Space`는 과거 world motion을 현재 component 기준으로 다시 맞춰 관성적인 trailing을 보존합니다. |
 | History Source | `HistorySource` | `Source Animation Pose` | `Source Animation Pose`는 원본 애니메이션 pose·속도에서 history와 속도를 읽습니다. `Simulated Guide`는 앞선 procedural guide 결과를 읽습니다. Angular Velocity를 켠 경우에도 이 선택이 위치와 각속도 원본을 결정합니다. |
 
@@ -82,7 +79,7 @@ Macro는 값 자체를 절대값으로 덮어쓰지 않고, 마지막 확정 편
 | Use Velocity Threshold | `bUseVelocityThreshold` | `false` | 항상 | 최종 표면 속도가 임계값을 넘기 전에는 Smear를 억제합니다. |
 | Velocity Threshold | `VelocityThreshold` | `0.0 cm/s` / 최소 `0.0` | `Use Velocity Threshold`가 켜진 경우 | 선형 및 회전 성분을 합친 **최종 표면 속도**의 최소값입니다. 각속도 단독 임계값이 아닙니다. |
 | Use Noise | `bUseNoise` | `true` | 항상 | Perlin field 기반 break-up을 사용할지 결정합니다. |
-| Noise Density | `NoiseDensity` | `50.0` / 최소 `0.0` | `Use Noise`가 켜진 경우 | UV 공간 Perlin field의 주파수입니다. 값이 높을수록 break-up이 촘촘해집니다. Details에서 직접 `0`을 넣을 수 있지만, 이후 `Density` Macro를 움직이면 최소 `1.0`으로 올라갑니다. |
+| Noise Density | `NoiseDensity` | `50.0` / 최소 `0.0` | `Use Noise`가 켜진 경우 | UV 공간 Perlin field의 주파수입니다. 값이 높을수록 break-up이 촘촘해집니다. Simple에서는 `SimpleDensity`가 클래스 기본값으로부터 별도 해석합니다. |
 
 ### `EOverAnimSmearDriverMode`
 
@@ -105,6 +102,6 @@ runtime은 이 파라미터가 유한수이고 `0.0–1.0` 범위인지 확인�
 ## 제한 사항과 성능
 
 - `Driver Mode == Automatic Motion`이면 `SupportsSignals()`가 거짓이므로 Signal/Response 요청을 거부합니다.
-- Automatic Six-Stage Response는 모듈 활성화, Module Name, Signal 수신 Driver Mode, `Buffer Size >= 2`, `Sampling Interval >= 1`을 모두 만족해야 생성됩니다.
-- pose-history 메모리는 `Buffer Size`와 control point 수에 따라 증가합니다. `Sampling Interval`은 메모리 표본 수가 아니라 표본 간 시간 간격을 늘립니다.
+- Automatic Six-Stage Response는 모듈 활성화, Module Name, Signal 수신 Driver Mode, `Buffer Size >= 2`를 모두 만족해야 생성됩니다.
+- pose-history 메모리는 `Buffer Size`와 control point 수에 따라 증가합니다.
 - `Use Angular Velocity`가 켜진 경우에만 각속도와 위치 데이터가 runtime proxy로 전달됩니다. `Use Noise`가 꺼져 있으면 noise field는 사용되지 않습니다.

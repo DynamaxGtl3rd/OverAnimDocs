@@ -68,7 +68,7 @@
 
 ## Details 레이아웃
 
-Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master Effect Intensity`만 표시합니다. 아래 표는 Layout을 `Details`로 전환했을 때 표시되는 속성의 실제 category 순서입니다. Module Stack이 관리하는 `ModuleId`, `ModuleName`, 활성화 상태, phase 순서는 Details에서 숨겨집니다. `PreviousLag`, `PreviousLooseness`, `PreviousSnap`, `LagFrames`, `LagStride`는 Macro 변경량을 보관하는 내부 상태이며 표시되지 않습니다.
+`Simple`은 `SimpleLag`, `SimpleLooseness`, `SimpleSnap`, 필수 `Anchor Bone`·`Falloff Bone`, 자산 공통 `Master Effect Intensity`를 표시합니다. Anchor와 Falloff는 두 레이아웃이 공유하지만 Simple knob는 Detailed 값을 변경하지 않습니다. 아래 나머지 표는 `Details`의 실제 category 순서입니다.
 
 ### 공통 및 자산 강도
 
@@ -77,27 +77,21 @@ Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master
 | Input Composition | `CompositionMode` | `Additive Offset`; `Additive Offset` / `Re-Skinning` | `Additive Offset`은 이 module의 displacement를 현재 합성 결과에 더하고, `Re-Skinning`은 현재 control-point transform 기준으로 평가합니다. | `Details` 레이아웃 | 모든 Module에 공통입니다. 같은 Phase 안에서의 실행 순서는 Module Stack이 관리합니다. |
 | Master Effect Intensity | `UOverAnimMeshDeformer::MasterEffectIntensity` | `1.0`; 최소 `0`, UI 상한 `3` | 이 asset의 authored effect strength를 모두 배율 조정합니다. | Simple·Details 모두, <code>OverAnim&#124;Intensity</code> row | Follow Through response weight도 이 값을 곱한 뒤 `0`–`1`로 제한합니다. asset 전역 속성입니다. |
 
-### Macro
+### Simple
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Lag | `Lag` | `1.0`; `0.1`–`5.0` | history의 frame 수와 frame 간격을 함께 변경합니다. 값이 클수록 더 오래된 pose를 참조합니다. | 항상 | `Buffer Size`, `Sampling Interval`을 실제 현재 값에서 변경하고 history memory 사용량에도 영향을 줍니다. |
-| Looseness | `Looseness` | `1.0`; `0.1`–`5.0` | bend guard가 허용하는 stylized bend 범위를 변경합니다. | 항상 | chain budget 또는 rigid single segment safety가 선택되었을 때 해당 maximum도 함께 변경합니다. |
-| Snap | `Snap` | `1.0`; `0.1`–`5.0` | direction change 때 stale history를 얼마나 빠르게 버릴지 조정합니다. 값이 클수록 더 작은 방향 전환에서도 guard가 동작하고 history를 덜·짧게 유지합니다. | 항상 | `Use Direction Change Guard`가 꺼져 있으면 하위 값을 바꾸지 않습니다. |
+| Lag | `SimpleLag` | `0.5`; `0–1` | 클래스 기본 `Buffer Size`를 절대 해석합니다. 올릴수록 더 많은 pose history를 보관하여 긴 지연을 만듭니다. | `Simple` | frame 수만 해석하며 pose 간격을 별도로 바꾸지 않습니다. |
+| Looseness | `SimpleLooseness` | `0.5`; `0–1` | bend guard, 누적 chain bend와 single-segment swing의 허용 각도를 함께 해석합니다. | `Simple` | 실제 사용값은 Safety와 Single Segment mode에 따라 달라집니다. |
+| Snap | `SimpleSnap` | `0.5`; `0–1` | 방향 반전 guard가 더 작은 회전에도 반응하고, 더 적은 history를 유지하며, 더 빠르게 해소되도록 해석합니다. | `Simple` | `Use Direction Change Guard`가 꺼져 있으면 영향이 없습니다. `0`은 guard 비활성 방향입니다. |
 
-#### Macro가 실제로 바꾸는 값
+#### 런타임에서 해석하는 Detailed 기본값
 
-| Macro | 변경 대상 | 변경 방식 | 적용 전제 |
-| --- | --- | --- | --- |
-| `Lag` | `NumFrames` (`Buffer Size`) | 내부 연속 값에 `NudgeRatio`, 가중치 `1.0`을 적용한 뒤 반올림; 최소 `2` | 항상 |
-| `Lag` | `SamplingStride` (`Sampling Interval`) | 내부 연속 값에 `NudgeRatio`, 가중치 `0.6309`를 적용한 뒤 반올림; 최소 `1` | 항상 |
-| `Looseness` | `BendGuardStartAngleDegrees` | `NudgeSpan`, span `30°`; `0`–`180°` | 항상 |
-| `Looseness` | `BendGuardLimitAngleDegrees` | `NudgeSpan`, span `20°`; 현재 Start 이상 `180°` 이하 | 항상 |
-| `Looseness` | `MaximumCumulativeChainBendDegrees` | `NudgeRatio`, 가중치 `1.0`; `1`–`720°` | `Chain Safety Mode = Segment Guard + Chain Budget` |
-| `Looseness` | `MaximumSingleSegmentSwingAngleDegrees` | `NudgeRatio`, 가중치 `1.0`; `1`–`179°` | `Single Segment Mode = Rigid Swing` |
-| `Snap` | `DirectionChangeGuardStartAngleDegrees` | `NudgeSpan`의 역방향, span `60°`; 값이 높을수록 guard start angle이 낮아짐 | `Use Direction Change Guard`가 켜짐 |
-| `Snap` | `FullReversalHistoryRetention` | `NudgeSpan`의 역방향, span `0.5`; 값이 높을수록 180° reversal에서 retention이 낮아짐 | `Use Direction Change Guard`가 켜짐 |
-| `Snap` | `DirectionChangeAttenuationTime`, `DirectionChangeRecoveryTime` | `NudgeInverseRatio`, 가중치 `1.0`; 값이 높을수록 시간이 짧아짐 | `Use Direction Change Guard`가 켜짐; `0`인 시간은 `0`으로 유지 |
+| Simple knob | 해석 대상 | 처리 |
+| --- | --- | --- |
+| `SimpleLag` | `NumFrames` (`Buffer Size`) | 클래스 기본 frame 수에 비율을 적용하고 최소 `2`로 반올림합니다. |
+| `SimpleLooseness` | `BendGuardStartAngleDegrees`, `BendGuardLimitAngleDegrees`, `MaximumCumulativeChainBendDegrees`, `MaximumSingleSegmentSwingAngleDegrees` | 클래스 기본 각도들을 넓히는 방향으로 해석하고 각 안전 범위로 제한합니다. |
+| `SimpleSnap` | `DirectionChangeGuardStartAngleDegrees`, `FullReversalHistoryRetention`, `DirectionChangeAttenuationTime`, `DirectionChangeRecoveryTime` | 각도·보존 history·처리 시간을 더 민감하고 빠른 방향으로 해석합니다. |
 
 ### OverAnim | Activation
 
@@ -109,15 +103,14 @@ Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Anchor Bone | `AnchorBone` | `None` | Follow Through chain의 시작 bone입니다. | `Details` 레이아웃 | `Falloff Bone`과 달라야 하며 Target Skeleton의 단일 parent-to-child chain으로 연결되어야 합니다. |
-| Falloff Bone | `FalloffBone` | `None` | Follow Through chain의 끝 bone입니다. | `Details` 레이아웃 | chain의 tip 역할을 하며 direction-change guard도 이 bone의 최근 이동 방향을 사용합니다. |
+| Anchor Bone | `AnchorBone` | `None` | Follow Through chain의 시작 bone입니다. | `Simple`·`Details` | `Falloff Bone`과 달라야 하며 Target Skeleton의 단일 parent-to-child chain으로 연결되어야 합니다. |
+| Falloff Bone | `FalloffBone` | `None` | Follow Through chain의 끝 bone입니다. | `Simple`·`Details` | chain의 tip 역할을 하며 direction-change guard도 이 bone의 최근 이동 방향을 사용합니다. |
 
 ### OverAnim | Buffer
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Buffer Size | `NumFrames` | `2 frames`; 최소 `2` | 보관하는 transform history frame 수입니다. | 항상 | `Lag` Macro가 이 값을 변경합니다. frame 수는 transform buffer memory와 history depth에 직접 영향을 줍니다. |
-| Sampling Interval | `SamplingStride` | `2`; 최소 `1` | history에서 frame을 샘플링하는 간격입니다. | 항상 | `Lag` Macro가 이 값을 변경합니다. 값이 커지면 보관된 pose 사이의 시간 간격이 넓어집니다. |
+| Buffer Size | `NumFrames` | `2 frames`; 최소 `2` | 보관하는 transform history frame 수입니다. | 항상 | Simple에서는 `SimpleLag`가 클래스 기본값으로부터 별도 해석합니다. frame 수는 transform buffer memory와 history depth에 직접 영향을 줍니다. |
 | Transform Buffer Space | `TransformBufferSpace` | `World Space` | delayed pose를 저장·재기준화하는 좌표 기준입니다. `Component Space`는 parent-relative animation pose를 재생하고, `World Space`는 과거 world motion을 현재 component 기준으로 rebase합니다. | 항상 | Follow Through constructor가 base class의 기본값을 `World Space`로 바꿉니다. |
 | History Source | `HistorySource` | `Source Animation Pose` | history를 source animation pose에서 읽을지, simulated guide에서 읽을지 선택합니다. | 항상 | `Source Animation Pose`는 source pose의 delayed local delta를 guide pose에 합성합니다. |
 
@@ -133,10 +126,10 @@ Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master
 | --- | --- | --- | --- | --- | --- |
 | Bend Guard Start Angle | `BendGuardStartAngleDegrees` | `150°`; `0`–`180°` | 이 angle보다 작은 bend는 감쇠하지 않습니다. guard는 거의 역방향이 된 joint에서 시작합니다. | 항상 | `Bend Guard Limit Angle`보다 클 수 없습니다. `Looseness`가 additive 변경합니다. |
 | Bend Guard Limit Angle | `BendGuardLimitAngleDegrees` | `175°`; `0`–`180°` | 거의 reversal인 joint에서의 final safety limit입니다. `180°`이면 이 guard는 사실상 비활성입니다. | 항상 | Start 이상이어야 합니다. `Looseness`가 additive 변경합니다. |
-| Chain Safety Mode | `SafetyMode` | `Segment Guard + Chain Budget` | `Segment Guard Only`는 joint별 guard만, `Segment Guard + Chain Budget`은 primary chain의 누적 bend도 제한합니다. | 항상 | 후자일 때 `Maximum Cumulative Chain Bend`가 표시되고 `Looseness` Macro가 그것을 변경합니다. |
+| Chain Safety Mode | `SafetyMode` | `Segment Guard + Chain Budget` | `Segment Guard Only`는 joint별 guard만, `Segment Guard + Chain Budget`은 primary chain의 누적 bend도 제한합니다. | 항상 | 후자일 때 `Maximum Cumulative Chain Bend`가 표시됩니다. Simple에서는 `SimpleLooseness`가 클래스 기본값으로부터 별도 해석합니다. |
 | Maximum Cumulative Chain Bend | `MaximumCumulativeChainBendDegrees` | `240°`; `1`–`720°` | primary chain 전체의 positional bend 또는 local rotation deviation 합계 상한입니다. | `Chain Safety Mode = Segment Guard + Chain Budget` | Single joint limit과 별도로 누적 exaggeration을 제한합니다. |
 | Single Segment Mode | `SingleSegmentMode` | `Rigid Swing` | Anchor와 Falloff가 하나의 segment만 만들 때의 solve 방식을 선택합니다. `Rigid Swing`은 leaf-local transform을 보존하면서 Anchor 주위로 회전하고, `Full Transform Delay`는 delayed leaf transform을 직접 재생합니다. | 항상 | `Full Transform Delay`는 큰 rotation에서 linear skinning geometry를 얇게 만들 수 있다는 validation warning 대상입니다. |
-| Maximum Single Segment Swing | `MaximumSingleSegmentSwingAngleDegrees` | `45°`; `1`–`179°` | one-segment branch가 현재 방향에서 회전할 수 있는 최대 angle입니다. | `Single Segment Mode = Rigid Swing` | `Looseness` Macro가 비율 변경합니다. |
+| Maximum Single Segment Swing | `MaximumSingleSegmentSwingAngleDegrees` | `45°`; `1`–`179°` | one-segment branch가 현재 방향에서 회전할 수 있는 최대 angle입니다. | `Single Segment Mode = Rigid Swing` | Simple에서는 `SimpleLooseness`가 클래스 기본값으로부터 별도 해석합니다. |
 
 ### OverAnim | Safety | Pose Cut
 
@@ -171,7 +164,7 @@ Response request는 다음 조건을 모두 충족해야 합니다.
 - Response envelope의 Attack, Hold, Release time은 모두 유한한 `0` 이상이어야 합니다. Response weight state가 이를 받아 `Pulse` 또는 `Sustained` weight를 관리합니다.
 - direction, contact point, contact normal은 request 수락 조건이 아닙니다. 이 module은 request의 mesh component도 직접 사용하지 않습니다.
 
-Automatic Six-Stage Motion response를 만들려면 Module이 활성 상태이고 이름이 있으며, `Driver Mode`가 Signal을 허용하고 `Buffer Size >= 2`, `Sampling Interval >= 1`, 서로 다른 Anchor/Falloff bone이 지정되어야 합니다.
+Automatic Six-Stage Motion response를 만들려면 Module이 활성 상태이고 이름이 있으며, `Driver Mode`가 Signal을 허용하고 `Buffer Size >= 2`, 서로 다른 Anchor/Falloff bone이 지정되어야 합니다.
 
 ## 제한·성능·Validation
 
@@ -185,12 +178,12 @@ Automatic Six-Stage Motion response를 만들려면 Module이 활성 상태이�
 ### 성능 특성
 
 - runtime state는 transform buffer와 resolved `ChainBoneNames`를 보관합니다. `Buffer Size`가 커질수록 control point당 history memory가 증가합니다.
-- `Sampling Interval`은 저장 pose 사이의 간격을 바꾸지만 frame 수 자체를 줄이지 않습니다. `Lag` Macro가 두 값을 함께 움직입니다.
+- pose-history 메모리는 `Buffer Size`와 resolved control point 수에 따라 증가합니다. `SimpleLag`는 frame 수만 해석합니다.
 - direction-change guard는 falloff tip의 최근 이동 방향과 history duration을 계산합니다. 꺼져 있으면 관련 scale 계산을 하지 않습니다.
 
 ### Validation 및 비활성 조건
 
-- `Buffer Size < 2` 또는 `Sampling Interval < 1`은 history module validation 오류입니다.
+- `Buffer Size < 2`는 history module validation 오류입니다.
 - Anchor/Falloff 누락, 동일 bone, parent-to-child chain이 아닌 연결은 오류입니다.
 - pose-cut guard가 켜졌을 때 relative tip distance는 `0.1`–`3.0`, segment angle은 `1`–`180°`이어야 합니다.
 - direction-change guard가 켜졌을 때 start angle은 `0`–`180°`, full reversal retention은 `0`–`1`, 두 time은 `0` 이상이어야 합니다.

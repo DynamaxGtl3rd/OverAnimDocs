@@ -25,8 +25,8 @@
 
 | Blueprint 이름 | C++ 선언 | 입력 | 반환 | 전제 조건·거부 및 상태 변화 |
 | --- | --- | --- | --- | --- |
-| Apply OverAnim | `bool ApplyOverAnim()` | 없음 | `bool` | 이미 ready이면 `true`입니다. 그렇지 않으면 Target Mesh를 해석하고 asset을 동기 로드합니다. Skeletal Mesh가 아니거나 Skeleton 불일치, asset `TargetSkeleton` 부재, asset contract validation 실패 시 `false`입니다. 성공하면 필요한 경우 현재 mesh deformer를 보존하고 OverAnim deformer를 설정하며 animation scope, pose snapshot source, lifecycle binding, tick prerequisite를 설정하고 instance manager 생성을 시도합니다. |
-| Clear OverAnim | `void ClearOverAnim()` | 없음 | 없음 | animation lifecycle·pose snapshot·scope notify를 해제하고, Component가 소유한 mesh deformer override만 복원/해제합니다. instance manager 참조, pending Signal, impact history, motion analyzer state, runtime effect 상태를 초기화합니다. 이미 해제된 상태여도 호출할 수 있습니다. |
+| Apply OverAnim | `bool ApplyOverAnim()` | 없음 | `bool` | 이미 ready이면 `true`입니다. 그렇지 않으면 Target Mesh를 해석하고 asset을 동기 로드합니다. Skeletal Mesh가 아니거나 Skeleton 불일치, asset `TargetSkeleton` 부재, asset contract validation 실패 또는 다른 `UOverAnimComponent`가 같은 Target Mesh를 소유하면 `false`입니다. 성공하면 mesh 소유권을 획득하고 필요한 경우 현재 mesh deformer를 보존한 뒤 OverAnim deformer, animation scope, pose snapshot source, lifecycle binding, tick prerequisite와 dynamic bounds를 설정합니다. |
+| Clear OverAnim | `void ClearOverAnim()` | 없음 | 없음 | animation lifecycle·pose snapshot·scope notify와 Target Mesh ownership을 해제하고, Component가 소유한 mesh deformer 및 dynamic Bounds Scale override만 복원/해제합니다. instance manager 참조, pending Signal, impact history, motion analyzer state, runtime effect 상태를 초기화합니다. 이미 해제된 상태여도 호출할 수 있습니다. |
 | Is OverAnim Ready | `bool IsOverAnimReady() const` | 없음 | `bool` | cached instance manager가 유효하고, Target Mesh가 `AppliedDeformer`를 실제 component deformer로 사용하며, 그 mesh의 deformer instance가 cached manager와 같을 때만 `true`입니다. 상태를 바꾸지 않습니다. |
 | Reset OverAnim Simulation | `bool ResetOverAnimSimulation()` | 없음 | `bool` | 유효한 runtime instance manager를 해석하지 못하면 `false`입니다. 성공 시 manager의 runtime state를 reset합니다. 이 함수는 asset을 자동 적용하지 않습니다. |
 

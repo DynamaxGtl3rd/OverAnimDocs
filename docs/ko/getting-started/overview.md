@@ -23,3 +23,5 @@ OverAnim의 핵심은 **한 에셋 안에 Region, Module, Response를 함께 보
 이후에는 영문 UI명을 우선해 표기합니다. 예를 들어 `Target Skeleton`, `Response Rules`, `Submit OverAnim Signal`은 Editor와 Blueprint에서 보이는 이름 그대로입니다.
 
 Contact Dent + Ring Bulge와 Impact Ripple은 유효한 접촉점과 법선이 있는 Pulse Signal만 수락합니다. Signal, Region, Module, Response Rule의 계약은 API Reference에서 항목별로 확인할 수 있습니다.
+
+현재 base deformation은 Morph Target, Linear Blend Skinning, Cloth 결과를 먼저 합성한 뒤 OverAnim Module을 적용합니다. OverAnim은 이 결과 위에 추가되며, module 간 additive composition을 위해 Pure LBS 기준도 내부적으로 별도 유지합니다.
