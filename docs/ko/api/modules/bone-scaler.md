@@ -21,15 +21,15 @@
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Strength | `SimpleStrength` | `0.5`; `0–1` | 클래스 기본 `Scale Per Velocity`를 비율 해석합니다. | `Simple` | `Axis Mask`는 바꾸지 않습니다. |
-| Range | `SimpleRange` | `0.5`; `0–1` | 클래스 기본 `Max Scale`을 해석합니다. | `Simple` | 최솟값은 cap을 `1.0`으로 만들어 성장을 막고, 최댓값은 더 큰 scaling을 허용합니다. |
+| Strength | `SimpleStrength` | `1.0`; `0–5` | authored `Scale Per Velocity`에 비율을 적용합니다. `2.0`은 velocity gain을 두 배로, `0`은 성장을 제거합니다. | `Simple`에서 표시, runtime은 항상 적용 | `Axis Mask`는 바꾸지 않습니다. |
+| Range | `SimpleRange` | `1.0`; `0–5` | authored `Max Scale`에 비율을 적용합니다. | `Simple`에서 표시, runtime은 항상 적용 | cap이 `1.0` 이하가 되는 knob 위치는 authored `Max Scale`에 따라 달라집니다. |
 
 #### 런타임에서 해석하는 Detailed 기본값
 
 | Simple knob | 해석 대상 | 처리 |
 | --- | --- | --- |
-| `SimpleStrength` | `ScalePerVelocity` | 클래스 기본값에 비율을 적용합니다. |
-| `SimpleRange` | `MaxScale` | 클래스 기본 cap에 span을 적용하고 최소 `1.0`으로 제한합니다. |
+| `SimpleStrength` | `ScalePerVelocity` | authored 값에 knob 비율을 곱하고 최소 `0`으로 제한합니다. |
+| `SimpleRange` | `MaxScale` | authored cap에 knob 비율을 곱하고 최소 `0`으로 제한합니다. 최종 scale growth가 막히는 지점은 authored cap에 따라 달라집니다. |
 
 ### OverAnim | Activation
 
@@ -57,9 +57,9 @@
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
 | Axis Mask | `AxisMask` | `(1, 1, 1)`; 각 성분 최소 `0` | velocity-derived scale을 적용할 local X/Y/Z 축별 weight입니다. | 항상 | runtime은 음수 성분을 `0`으로 정리합니다. `Uniform Scale`이 켜져도 mask가 `0`인 축은 변경하지 않습니다. |
-| Scale Per Velocity | `ScalePerVelocity` | `0.01`; 최소 `0` | bone-space absolute velocity를 skeletal scale delta로 환산하는 gain입니다. | 항상 | 실제 delta는 `abs(VelocityBS) × AxisMask × ScalePerVelocity × Master Effect Intensity × MotionScaleMultiplier`입니다. Simple에서는 `SimpleStrength`가 클래스 기본값으로부터 별도 해석합니다. |
+| Scale Per Velocity | `ScalePerVelocity` | `0.01`; 최소 `0` | bone-space absolute velocity를 skeletal scale delta로 환산하는 gain입니다. | 항상 | 실제 delta는 `abs(VelocityBS) × AxisMask × ScalePerVelocity × SimpleStrength × Master Effect Intensity × MotionScaleMultiplier`입니다. |
 | Uniform Scale | `bUnifyAxis` | `false` | mask가 켜진 축들의 scale delta를 그중 가장 큰 delta로 통일합니다. | 항상 | `Axis Mask`가 axis별 값을 먼저 만든 뒤 이 옵션이 통일합니다. mask가 `0`인 축에는 delta를 넣지 않습니다. |
-| Max Scale | `MaxScale` | `3.0`; 최소 `0` | final current bone scale의 각 성분 upper cap입니다. | 항상 | runtime은 각 축을 `min(current scale + delta, Max Scale)`로 제한합니다. Simple에서는 `SimpleRange`가 클래스 기본값으로부터 별도 해석합니다. |
+| Max Scale | `MaxScale` | `3.0`; 최소 `0` | final current bone scale의 각 성분 upper cap입니다. | 항상 | runtime은 각 축을 `min(current scale + delta, Max Scale × SimpleRange)`로 제한합니다. 최종 cap은 최소 `0`입니다. |
 
 ## **실행·Response 호환성**
 
@@ -116,7 +116,7 @@ Automatic Six-Stage Motion response를 만들려면 Module이 활성 상태이�
 ### 안전 제한
 
 - 이 module은 skeletal transform을 직접 바꾸므로 `Overwrite Bone Transform`이 켜지면 descendant transform뿐 아니라 socket과 attachment 위치도 바뀝니다.
-- `Max Scale`은 upper cap입니다. Detailed에 `0`을 직접 입력하면 runtime의 upper cap도 `0`이 됩니다. Simple의 `SimpleRange`는 해석된 cap을 `1.0` 아래로 내리지 않습니다.
+- `Max Scale`은 upper cap입니다. authored 값과 `SimpleRange`의 곱이 `1.0` 이하이면 성장을 막거나 현재 scale보다 낮은 cap을 만들 수 있습니다. runtime은 최종 cap을 최소 `0`으로만 제한합니다.
 - `Axis Mask`와 `Scale Per Velocity`는 음수 scale delta를 만들지 않습니다. runtime은 velocity의 absolute value를 사용하고 Axis Mask와 gain을 최소 `0`으로 정리합니다.
 
 ### 성능 특성

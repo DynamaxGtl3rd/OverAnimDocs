@@ -8,7 +8,7 @@
 
 ## **Details 레이아웃**
 
-`Simple`은 `SimpleLag`, `SimpleBounce`, `SimpleRange`와 자산 공통 `Master Effect Intensity`를 표시합니다. 아래 나머지 표는 `Details`에서 표시되는 실제 category 순서입니다. 두 레이아웃은 서로의 값을 변경하지 않으며 런타임은 에셋의 `TuningSource`가 선택한 세트를 사용합니다.
+`Simple`은 `SimpleLag`, `SimpleBounce`, `SimpleRange`와 자산 공통 `Master Effect Intensity`를 표시합니다. 아래 나머지 표는 `Details`에서 표시되는 실제 category 순서입니다. 레이아웃은 표시할 property만 바꾸며, runtime은 항상 Simple knob를 Detailed 작성값에 적용합니다.
 
 ### 공통 및 자산 강도
 
@@ -21,17 +21,17 @@
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Lag | `SimpleLag` | `0.5`; `0–1` | 클래스 기본 `Position/Rotation/Scale Follow Speed`를 반비례 해석합니다. 올릴수록 follow speed가 낮아져 animation target을 더 늦게 따릅니다. | `Simple` | Detailed의 현재 Follow Speed를 읽거나 변경하지 않습니다. |
-| Bounce | `SimpleBounce` | `0.5`; `0–1` | 클래스 기본 `Position/Rotation/Scale Bounciness`에 양방향 span을 적용합니다. `0`은 critical damping 쪽, `1`은 더 큰 overshoot 쪽이며 결과는 `0–1`입니다. | `Simple` | 활성화된 채널에만 사용됩니다. |
-| Range | `SimpleRange` | `0.5`; `0–1` | 클래스 기본 output limit들을 같은 비율로 해석합니다. | `Simple` | `Enable Output Limits`가 꺼져 있으면 런타임 결과에 영향을 주지 않습니다. |
+| Lag | `SimpleLag` | `1.0`; `0–5` | authored `Position/Rotation/Scale Follow Speed`에 역비율을 적용합니다. `2.0`은 speed를 절반으로 만들어 더 늦게 따릅니다. `0`은 안전 비율 `0.01`로 해석되어 authored speed의 `100배`가 됩니다. | `Simple`에서 표시, runtime은 항상 적용 | Detailed 값을 변경하지 않습니다. |
+| Bounce | `SimpleBounce` | `1.0`; `0–5` | authored `Position/Rotation/Scale Bounciness`에 고정 span을 더합니다. `1.0`은 변화 없음, `0`은 `-1`, `5`는 `+1`이며 결과는 `0–1`로 제한됩니다. | `Simple`에서 표시, runtime은 항상 적용 | 활성화된 채널에만 사용됩니다. |
+| Range | `SimpleRange` | `1.0`; `0–5` | authored output limit들에 같은 비율을 적용합니다. `2.0`은 허용 travel을 두 배로, `0`은 모두 닫습니다. | `Simple`에서 표시, runtime은 항상 적용 | `Enable Output Limits`가 꺼져 있으면 런타임 결과에 영향을 주지 않습니다. |
 
 #### 런타임에서 해석하는 Detailed 기본값
 
 | Simple knob | 해석 대상 | 처리 |
 | --- | --- | --- |
-| `SimpleLag` | `PositionFollowSpeed`, `RotationFollowSpeed`, `ScaleFollowSpeed` | 각 클래스 기본값을 `KnobRatio`로 나눕니다. 높은 Lag일수록 낮은 speed입니다. |
-| `SimpleBounce` | `PositionBounciness`, `RotationBounciness`, `ScaleBounciness` | 클래스 기본값에 knob span을 더하고 `0–1`로 제한합니다. |
-| `SimpleRange` | `MaxPositionOffset`, `MaxRotationOffsetDegrees`, `MaxChainRotationDegrees`, `MaxScaleDeviation` | 클래스 기본 limit에 `KnobRatio`를 곱하고 각 안전 상한으로 제한합니다. |
+| `SimpleLag` | `PositionFollowSpeed`, `RotationFollowSpeed`, `ScaleFollowSpeed` | authored speed에 `KnobInverseRatio`를 곱합니다. 높은 Lag일수록 낮은 speed입니다. |
+| `SimpleBounce` | `PositionBounciness`, `RotationBounciness`, `ScaleBounciness` | authored bounciness에 `KnobSpan`을 더하고 `0–1`로 제한합니다. |
+| `SimpleRange` | `MaxPositionOffset`, `MaxRotationOffsetDegrees`, `MaxChainRotationDegrees`, `MaxScaleDeviation` | authored limit에 knob 비율을 곱하고 각 안전 상한으로 제한합니다. |
 
 ### OverAnim
 
@@ -55,8 +55,8 @@
 | --- | --- | --- | --- | --- | --- |
 | Spring Position | `bSpringPosition` | `true` | position spring 채널을 활성화합니다. | 항상 | 꺼지면 Position 하위 속성은 비활성 상태가 되며 Signal도 지원되지 않습니다. |
 | Simulation Space | `PositionSimulationSpace` | `Parent` | position spring을 `Parent`, `Component`, `World` 기준 중 하나에서 계산합니다. | `Spring Position`이 켜짐; 꺼지면 read-only | Position channel만 사용합니다. |
-| Follow Speed | `PositionFollowSpeed` | `2.0`; `0` 이상 UI 범위 `0.1`–`10.0` | position target을 따라가는 속도입니다. 낮을수록 지연이 커집니다. | `Spring Position`이 켜짐; 꺼지면 read-only | runtime validation은 유한한 `0` 초과 값을 요구합니다. Simple에서는 `SimpleLag`가 클래스 기본값으로부터 별도 해석합니다. |
-| Bounciness | `PositionBounciness` | `0.3`; `0`–`1` | position channel의 overshoot·wobble 양입니다. | `Spring Position`이 켜짐; 꺼지면 read-only | Simple에서는 `SimpleBounce`가 클래스 기본값으로부터 별도 해석합니다. |
+| Follow Speed | `PositionFollowSpeed` | `2.0`; `0` 이상 UI 범위 `0.1`–`10.0` | position target을 따라가는 속도입니다. 낮을수록 지연이 커집니다. | `Spring Position`이 켜짐; 꺼지면 read-only | runtime validation은 유한한 `0` 초과 값을 요구합니다. 최종 speed에는 `SimpleLag`의 역비율이 항상 곱해집니다. |
+| Bounciness | `PositionBounciness` | `0.3`; `0`–`1` | position channel의 overshoot·wobble 양입니다. | `Spring Position`이 켜짐; 꺼지면 read-only | 최종 값에는 `SimpleBounce`의 additive span이 항상 적용됩니다. |
 
 ### OverAnim | Rotation
 

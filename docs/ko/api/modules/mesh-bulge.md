@@ -16,14 +16,14 @@
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 변경 영향과 상호작용 |
 | --- | --- | --- | --- |
-| `Strength` | `SimpleStrength` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Bulge Scale`을 비율 해석합니다. |
-| `Sensitivity` | `SimpleSensitivity` | `0.5`, 단위 없음, `0–1` | 속도·가속도 최소/최대 threshold와 `Motion Intensity Dead Zone`을 모두 낮추는 방향으로 해석합니다. 올릴수록 작은 motion에도 반응합니다. |
-| `Snap` | `SimpleSnap` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Motion Smoothing Rate`와 `Intensity Attack Rate`를 높여 더 즉시 반응하도록 해석합니다. |
-| `Settle` | `SimpleSettle` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Intensity Release Rate`를 낮춰 bulge가 더 오래 남도록 해석합니다. |
-| `Focus` | `SimpleFocus` | `0.5`, 단위 없음, `0–1` | `Distribution Mode`에 따라 root influence, distribution exponent 또는 focal radius를 해석합니다. `Uniform`에서는 공간 집중도에 영향이 없습니다. |
-| `Directionality` | `SimpleDirectionality` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Directional Bias`를 radial expansion과 motion axis 수직 평면 사이에서 이동합니다. |
+| `Strength` | `SimpleStrength` | `1.0`, 단위 없음, `0–5` | authored `Bulge Scale`의 비율입니다. `2.0`은 `200%`, `0`은 bulge를 제거합니다. |
+| `Sensitivity` | `SimpleSensitivity` | `1.0`, 단위 없음, `0–5` | authored 속도·가속도 threshold와 `Motion Intensity Dead Zone`에 역비율을 적용합니다. `2.0`은 threshold를 절반으로 만듭니다. `0`은 안전 비율로 `100배`가 되어 사실상 반응하지 않습니다. |
+| `Snap` | `SimpleSnap` | `1.0`, 단위 없음, `0–5` | authored `Intensity Attack Rate`에 정비율, `Motion Smoothing Rate`에 완화된 비율을 적용합니다. `2.0`은 attack을 두 배로 만들며 `0`은 상승을 멈춥니다. |
+| `Settle` | `SimpleSettle` | `1.0`, 단위 없음, `0–5` | authored `Intensity Release Rate`에 역비율을 적용합니다. `2.0`은 release rate를 절반으로 만들어 두 배 오래 남습니다. `0`은 release를 authored 값의 `100배`로 만듭니다. |
+| `Focus` | `SimpleFocus` | `1.0`, 단위 없음, `0–5` | authored distribution exponent에는 정비율, focal radius에는 역비율, root influence에는 additive span을 적용합니다. `Uniform`에서는 공간 집중도에 영향이 없습니다. |
+| `Directionality` | `SimpleDirectionality` | `1.0`, 단위 없음, `0–5` | authored `Directional Bias`에 고정 span을 더합니다. `1.0`은 변화 없음, `0`은 `-1`, `5`는 `+1`이며 결과는 `0–1`로 제한됩니다. |
 
-Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple tuning을 평가할 때 클래스 기본값으로부터 위 필드를 해석하고 각 Detailed 안전 범위로 제한합니다.
+Simple 값은 Detailed 필드를 수정하지 않습니다. runtime은 현재 레이아웃과 관계없이 authored Detailed 값에 위 knob를 적용하고 각 안전 범위로 제한합니다.
 
 ### `OverAnim | Driver`
 
@@ -40,9 +40,9 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 | `Mesh Bulge Velocity Type` | `MeshBulgeVelocityType` | `LinearVelocity` | 같은 표시 조건입니다. `LinearVelocity`는 선형 단위, `AngularVelocity`는 각도 단위를 선택합니다. `Min/Max Speed`와 acceleration threshold의 단위 해석이 함께 바뀝니다. |
 | `Motion Driver` | `MotionDriver` | `Speed` | 같은 표시 조건입니다. `Speed`는 `Min/Max Speed`를, `Acceleration`은 `Acceleration Min/Max Threshold`를 사용합니다. |
 | `Min Speed` | `MinSpeed` | `50.0 cm/s`, `>= 0` | motion-only 표시 조건 및 `Motion Driver = Speed`일 때 표시됩니다. 이 값 아래의 motion은 procedural bulge를 만들지 않습니다. `AngularVelocity`에서는 `deg/s`로 해석됩니다. |
-| `Max Speed` | `MaxSpeed` | `500.0 cm/s`, `>= 1` | 위와 같은 조건입니다. 이 값에서 procedural bulge가 최대치에 도달합니다. 런타임은 `Min Speed + 1` 이상이 되도록 보정합니다. Simple에서는 `SimpleSensitivity`가 threshold 쌍을 별도 해석합니다. |
+| `Max Speed` | `MaxSpeed` | `500.0 cm/s`, `>= 1` | 위와 같은 조건입니다. 이 값에서 procedural bulge가 최대치에 도달합니다. runtime은 `SimpleSensitivity`의 역비율을 항상 적용한 뒤 `Min Speed + 1` 이상이 되도록 보정합니다. |
 | `Acceleration Min Threshold` | `AccelerationMinThreshold` | `400.0`, `>= 0` | motion-only 및 `Motion Driver = Acceleration`일 때 표시됩니다. 이 값 아래의 가속도는 procedural bulge를 만들지 않습니다. 선형은 `cm/s²`, 각도는 `deg/s²`입니다. |
-| `Acceleration Max Threshold` | `AccelerationMaxThreshold` | `4000.0`, `>= 1` | 위와 같은 조건입니다. 이 값에서 procedural bulge가 최대치에 도달합니다. 런타임은 `Min + 1` 이상이 되도록 보정합니다. Simple에서는 `SimpleSensitivity`가 threshold 쌍을 별도 해석합니다. |
+| `Acceleration Max Threshold` | `AccelerationMaxThreshold` | `4000.0`, `>= 1` | 위와 같은 조건입니다. 이 값에서 procedural bulge가 최대치에 도달합니다. runtime은 `SimpleSensitivity`의 역비율을 항상 적용한 뒤 `Min + 1` 이상이 되도록 보정합니다. |
 | `Motion Smoothing Rate` | `MotionSmoothingRate` | `12.0 s⁻¹`, `>= 0` | motion-only일 때 표시됩니다. threshold mapping 전에 적용되는 low-pass filter 비율입니다. `0`이면 즉시 반영됩니다. `Snap`이 이 값도 변경합니다. |
 | `Motion Intensity Dead Zone` | `MotionIntensityDeadZone` | `0.01`, `0–1` | motion-only일 때 표시됩니다. 정규화 강도가 이 값보다 낮으면 `0`으로 만듭니다. `Sensitivity`가 이 값에 역비율로 작용합니다. |
 | `Measurement Basis` | `MeasurementBasis` | `Auto` | motion-only일 때 표시됩니다. Region motion의 scale 기준을 선택합니다. `Auto`, character/locomotion height, region span/bounds/chain, average bone length, absolute unit을 선택할 수 있습니다. |
@@ -51,22 +51,22 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 표시 조건·변경 영향 |
 | --- | --- | --- | --- |
-| `Root Influence` | `DistanceWeight` | `0.0`, `0–1` | Region root에서의 bulge influence입니다. Fixed Analysis Bone 또는 자동 분석 기준에서 full strength가 되며 그 자손은 full strength입니다. `Terminal Taper`의 Simple tuning에서는 `SimpleFocus`가 별도 해석합니다. |
-| `Distribution Exponent` | `DistributionExponent` | `1.5`, `>= 0.1` | `Distribution Mode != Uniform`일 때 표시됩니다. terminal/focal distribution의 공간 falloff 모양을 정합니다. 값은 motion intensity가 아니라 spatial profile에만 영향을 줍니다. Simple에서는 `SimpleFocus`가 별도 해석합니다. |
+| `Root Influence` | `DistanceWeight` | `0.0`, `0–1` | Region root에서의 authored bulge influence입니다. `SimpleFocus`의 additive span이 항상 적용되며 `Terminal Taper`에서 사용됩니다. |
+| `Distribution Exponent` | `DistributionExponent` | `1.5`, `>= 0.1` | `Distribution Mode != Uniform`일 때 표시됩니다. authored spatial falloff에 `SimpleFocus`가 항상 곱해집니다. 값은 motion intensity가 아니라 spatial profile에만 영향을 줍니다. |
 
 ### `OverAnim | Shape`
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 표시 조건·변경 영향 |
 | --- | --- | --- | --- |
-| `Bulge Scale` | `BulgeScale` | `1.0`, `>= 0` | Region mask와 Response intensity 뒤에 적용되는 기하 팽창량입니다. Simple에서는 `SimpleStrength`가 클래스 기본값으로부터 별도 해석합니다. |
+| `Bulge Scale` | `BulgeScale` | `1.0`, `>= 0` | Region mask와 Response intensity 뒤에 적용되는 기하 팽창량입니다. 최종 값에는 `SimpleStrength`가 항상 곱해집니다. |
 | `Distribution Mode` | `DistributionMode` | `Terminal Taper` | `Uniform`은 Region 전체에 같은 shape strength를, `Terminal Taper`는 focus bone 방향 skeleton chain을 따라 증가하는 profile을, `Focal`은 focus bone에서의 component-space 거리 기반 peak를 사용합니다. `Uniform` 외 모드는 유효한 focus bone을 해석하지 못하면 effect가 비활성화됩니다. |
 | `Focus Bone` | `FocusBoneName` | `None` | `Distribution Mode != Uniform`일 때 표시됩니다. `None`이면 Bone Group에서 해석한 Region motion sample bone을 사용합니다. 지정한 bone 또는 fallback bone이 control point에서 해석되지 않으면 해당 effect는 실행되지 않습니다. |
 | `Focal Radius Calibration Mode` | `FocalRadiusCalibrationMode` | `Character Relative` | `Distribution Mode = Focal`일 때 표시됩니다. `Character Relative`, `Region Relative`, `Absolute` 중 focal radius의 보정 기준을 정합니다. 다음 두 radius 필드의 표시 조건을 결정합니다. |
-| `Focal Radius` | `FocalRadius` | `30.0 cm`, `>= 0.1` | `Focal`이며 calibration mode가 `Region Relative`가 아닐 때 표시됩니다. Simple에서는 `SimpleFocus`가 클래스 기본값으로부터 역비율 해석합니다. |
-| `Focal Radius Ratio` | `FocalRadiusRatio` | `0.5`, `>= 0.01`, UI 최대 `2.0` | `Focal`이며 calibration mode가 `Region Relative`일 때 표시됩니다. Simple에서는 `SimpleFocus`가 클래스 기본값으로부터 역비율 해석합니다. |
-| `Intensity Attack Rate` | `IntensityAttackRate` | `24.0 s⁻¹`, `>= 0` | 상승 bulge intensity의 smoothing rate입니다. `0`이면 상승 motion을 즉시 적용합니다. Simple에서는 `SimpleSnap`이 별도 해석합니다. |
-| `Intensity Release Rate` | `IntensityReleaseRate` | `8.0 s⁻¹`, `>= 0` | 하강 bulge intensity의 smoothing rate입니다. Simple에서는 `SimpleSettle`이 별도 해석합니다. |
-| `Directional Bias` | `DirectionalBias` | `0.65`, `0–1` | `0`은 radial expansion을, `1`은 motion axis에 수직인 평면 방향만의 expansion을 뜻합니다. Simple에서는 `SimpleDirectionality`가 별도 해석합니다. |
+| `Focal Radius` | `FocalRadius` | `30.0 cm`, `>= 0.1` | `Focal`이며 calibration mode가 `Region Relative`가 아닐 때 표시됩니다. authored radius에는 `SimpleFocus`의 역비율이 항상 곱해집니다. |
+| `Focal Radius Ratio` | `FocalRadiusRatio` | `0.5`, `>= 0.01`, UI 최대 `2.0` | `Focal`이며 calibration mode가 `Region Relative`일 때 표시됩니다. authored radius ratio에는 `SimpleFocus`의 역비율이 항상 곱해집니다. |
+| `Intensity Attack Rate` | `IntensityAttackRate` | `24.0 s⁻¹`, `>= 0` | authored 상승 rate에 `SimpleSnap`이 항상 곱해집니다. 최종 `0`이면 상승 intensity가 증가하지 않습니다. |
+| `Intensity Release Rate` | `IntensityReleaseRate` | `8.0 s⁻¹`, `>= 0` | authored 하강 rate에 `SimpleSettle`의 역비율이 항상 곱해집니다. |
+| `Directional Bias` | `DirectionalBias` | `0.65`, `0–1` | `0`은 radial expansion, `1`은 motion axis에 수직인 평면 방향입니다. authored 값에 `SimpleDirectionality`의 additive span이 항상 적용됩니다. |
 | `Response` | `Response` | `SmoothStep` | spatial response curve입니다. `Linear` 또는 `SmoothStep`을 선택합니다. |
 
 ### `OverAnim | Mask`

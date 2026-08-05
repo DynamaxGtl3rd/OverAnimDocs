@@ -20,23 +20,23 @@
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 영향 |
 | --- | --- | --- | --- |
 | Input Composition | `CompositionMode` | `Re-Skinning` | 현재 control-point transform을 기준으로 다시 skinning합니다. Smear 생성자는 이 값을 `Re-Skinning`으로 설정합니다. |
-| Length | `SimpleLength` | `0.5` / `0–1` | 클래스 기본 `Buffer Size`를 절대 해석합니다. 올릴수록 더 많은 pose를 보관하여 더 긴 trailing surface를 만듭니다. `Simple`에서만 표시됩니다. |
-| Density | `SimpleDensity` | `0.5` / `0–1` | 클래스 기본 `Noise Density`를 절대 해석합니다. break-up의 주파수만 바꾸며 깊이·변위량은 바꾸지 않습니다. `Use Noise`가 꺼져 있으면 영향이 없습니다. |
+| Length | `SimpleLength` | `1.0` / `0–5` | authored `Buffer Size`의 비율입니다. `2.0`은 pose history frame 수를 두 배로 늘립니다. `Simple`에서만 표시되지만 runtime에는 항상 적용됩니다. |
+| Density | `SimpleDensity` | `1.0` / `0–5` | authored `Noise Density`의 비율입니다. break-up의 주파수만 바꾸며 깊이·변위량은 바꾸지 않습니다. `Use Noise`가 꺼져 있으면 결과에 영향이 없습니다. |
 
 ### Simple knob의 런타임 해석
 
-Simple knob는 Detailed 값을 수정하지 않습니다. 런타임이 Simple tuning을 평가할 때 클래스 기본값으로부터 다음 값을 해석합니다.
+Simple knob는 Detailed 값을 수정하지 않습니다. runtime은 현재 레이아웃과 관계없이 authored Detailed 값으로부터 다음 값을 해석합니다.
 
 | Simple knob | 해석되는 속성 | 처리 |
 | --- | --- | --- |
-| `SimpleLength` | `NumFrames` | 클래스 기본 frame 수에 비율을 적용하고 최소 `2`로 반올림합니다. pose 간격용 별도 속성은 없습니다. |
-| `SimpleDensity` | `NoiseDensity` | 클래스 기본 density에 비율을 적용합니다. `bUseNoise == true`일 때만 결과에 사용됩니다. |
+| `SimpleLength` | `NumFrames` | authored frame 수에 비율을 적용하고 반올림한 뒤 `2–64`로 제한합니다. pose 간격용 별도 속성은 없습니다. |
+| `SimpleDensity` | `NoiseDensity` | authored density에 비율을 적용하고 최소 `0`으로 제한합니다. `bUseNoise == true`일 때만 결과에 사용됩니다. |
 
 ## **Details: Buffer**
 
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 영향과 관계 |
 | --- | --- | --- | --- |
-| Buffer Size | `NumFrames` | `2` / 최소 `2` | 저장할 pose 표본 수입니다. 클수록 더 긴 pose history를 보관하며 control point 수에 비례해 메모리를 사용합니다. `Automatic Six-Stage Motion`에도 최소 2가 필요합니다. |
+| Buffer Size | `NumFrames` | `2` / `2–64` | authored pose 표본 수입니다. runtime은 `SimpleLength`를 곱한 최종 frame 수를 `2–64`로 제한합니다. 클수록 더 긴 pose history를 보관하며 control point 수에 비례해 메모리를 사용합니다. |
 | Transform Buffer Space | `TransformBufferSpace` | `Component Space` (`Local`) | `Component Space`는 부모에 상대적인 지연 애니메이션 pose를 재생합니다. `World Space`는 과거 world motion을 현재 component 기준으로 다시 맞춰 관성적인 trailing을 보존합니다. |
 | History Source | `HistorySource` | `Source Animation Pose` | `Source Animation Pose`는 원본 애니메이션 pose·속도에서 history와 속도를 읽습니다. `Simulated Guide`는 앞선 procedural guide 결과를 읽습니다. Angular Velocity를 켠 경우에도 이 선택이 위치와 각속도 원본을 결정합니다. |
 
@@ -67,7 +67,7 @@ Simple knob는 Detailed 값을 수정하지 않습니다. 런타임이 Simple tu
 | Use Velocity Threshold | `bUseVelocityThreshold` | `false` | 항상 | 최종 표면 속도가 임계값을 넘기 전에는 Smear를 억제합니다. |
 | Velocity Threshold | `VelocityThreshold` | `0.0 cm/s` / 최소 `0.0` | `Use Velocity Threshold`가 켜진 경우 | 선형 및 회전 성분을 합친 **최종 표면 속도**의 최소값입니다. 각속도 단독 임계값이 아닙니다. |
 | Use Noise | `bUseNoise` | `true` | 항상 | Perlin field 기반 break-up을 사용할지 결정합니다. |
-| Noise Density | `NoiseDensity` | `50.0` / 최소 `0.0` | `Use Noise`가 켜진 경우 | UV 공간 Perlin field의 주파수입니다. 값이 높을수록 break-up이 촘촘해집니다. Simple에서는 `SimpleDensity`가 클래스 기본값으로부터 별도 해석합니다. |
+| Noise Density | `NoiseDensity` | `50.0` / 최소 `0.0` | `Use Noise`가 켜진 경우 | UV 공간 Perlin field의 authored 주파수입니다. 최종 값에는 `SimpleDensity`가 항상 곱해집니다. 값이 높을수록 break-up이 촘촘해집니다. |
 
 ### `EOverAnimSmearDriverMode`
 
@@ -103,5 +103,5 @@ runtime은 이 파라미터가 유한수이고 `0.0–1.0` 범위인지 확인�
 
 - `Driver Mode == Automatic Motion`이면 `SupportsSignals()`가 거짓이므로 Signal/Response 요청을 거부합니다.
 - Automatic Six-Stage Response는 모듈 활성화, Module Name, Signal 수신 Driver Mode, `Buffer Size >= 2`를 모두 만족해야 생성됩니다.
-- pose-history 메모리는 `Buffer Size`와 control point 수에 따라 증가합니다.
+- pose-history 메모리는 authored `Buffer Size × SimpleLength`의 최종 frame 수와 control point 수에 따라 증가합니다. 최종 frame 수는 `2–64`로 제한됩니다.
 - `Use Angular Velocity`가 켜진 경우에만 각속도와 위치 데이터가 runtime proxy로 전달됩니다. `Use Noise`가 꺼져 있으면 noise field는 사용되지 않습니다.

@@ -7,16 +7,14 @@
 
 ## Simple과 Details
 
-Asset Editor의 `Simple`과 `Details`는 같은 값을 축약해서 보여 주는 화면이 아닙니다. `Transform Spring`, `Follow Through`, `Mesh Bulge`, `Smear`, `Contact Dent + Ring Bulge`, `Joint Volume Corrective`, `Impact Ripple`, `Bone Scaler`는 별도의 `Simple*` 속성을 보유합니다.
+Asset Editor의 `Simple`과 `Details`는 같은 runtime parameter를 서로 다른 수준으로 저작하는 화면입니다. `Transform Spring`, `Follow Through`, `Mesh Bulge`, `Smear`, `Contact Dent + Ring Bulge`, `Joint Volume Corrective`, `Impact Ripple`, `Bone Scaler`는 Detailed 속성에 적용되는 `Simple*` knob를 보유합니다.
 
-- Simple knob의 범위는 `0.0–1.0`, 기본값은 `0.5`입니다.
-- `0.5`는 해당 모듈 클래스의 Detailed 기본값을 뜻합니다.
-- 비율형 속성은 일반적으로 최솟값에서 기본값의 `1/3`, 최댓값에서 `3배`가 되며, 각 모듈의 안전 범위로 제한됩니다.
-- Simple 값은 Detailed 속성을 덮어쓰지 않습니다. 런타임은 에셋의 `TuningSource`가 선택한 한쪽 저작 세트만 해석합니다.
+- Simple knob의 범위는 `0.0–5.0`, 기본값은 `1.0`입니다.
+- `1.0`은 Detailed에서 작성한 값의 `100%`, `2.0`은 일반적인 비율형 속성에서 `200%`를 뜻합니다.
+- Simple knob는 현재 표시 중인 레이아웃과 관계없이 runtime parameter에 항상 적용됩니다. `Simple / Details` 전환은 화면에 표시할 property만 바꿉니다.
+- Simple knob는 Detailed 속성에 값을 다시 쓰지 않습니다. runtime instance를 만들 때 Detailed 작성값으로부터 매번 결과를 계산하므로 누적되지 않습니다.
+- 정비율, 역비율, 고정 범위 additive 속성은 해석 방식이 다르며 최종 결과는 각 Detailed 속성의 안전 범위로 제한됩니다. 역비율 속성에서 knob `0`은 `0.01`의 안전 비율을 사용합니다.
 - `Squash & Stretch`에는 Simple knob가 없습니다. Simple 화면에서는 Response 저작 UI와 `Master Effect Intensity`만 사용합니다.
-
-!!! warning "0.1.0 Beta의 Tuning Source 제한"
-    현재 코드의 `Simple / Details` 툴바는 화면 레이아웃을 전환하지만 직렬화된 `TuningSource`를 갱신하지 않습니다. 새 에셋의 기본 런타임 소스는 `Detailed`입니다. Simple 값을 런타임 계약으로 사용하기 전에는 현재 플러그인 빌드에서 `TuningSource` 저장 동작을 확인하십시오.
 
 ## 공통 module contract
 
@@ -66,12 +64,12 @@ Asset Editor의 `Simple`과 `Details`는 같은 값을 축약해서 보여 주�
 
 ### EOverAnimModuleTuningSource
 
-`UOverAnimMeshDeformer::TuningSource`가 모든 module에서 사용할 저작 세트를 선택합니다.
+현재 built-in module runtime은 `UOverAnimMeshDeformer::TuningSource`를 읽지 않습니다. 이 enum과 직렬화 필드는 기존 asset 호환을 위해 남아 있지만 `Simple / Details` 패널 선택이나 runtime parameter 계산을 제어하지 않습니다.
 
 | 값 | 의미 |
 | --- | --- |
-| `Detailed` | 각 module의 Detailed 속성을 그대로 평가합니다. 기존 asset 호환성을 위한 기본값입니다. |
-| `Simple` | module의 `Simple*` knob를 클래스 기본값에 적용해 runtime parameter를 해석합니다. Detailed 값은 변경하지 않습니다. |
+| `Detailed` | 호환성용 직렬화 값입니다. built-in module runtime 동작을 변경하지 않습니다. |
+| `Simple` | 호환성용 직렬화 값입니다. Simple knob는 이 값과 관계없이 Detailed 작성값에 적용됩니다. |
 
 ### EOverAnimModulePhase
 

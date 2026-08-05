@@ -21,17 +21,17 @@
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Lag | `SimpleLag` | `0.5`; `0–1` | 클래스 기본 `Buffer Size`를 절대 해석합니다. 올릴수록 더 많은 pose history를 보관하여 긴 지연을 만듭니다. | `Simple` | frame 수만 해석하며 pose 간격을 별도로 바꾸지 않습니다. |
-| Looseness | `SimpleLooseness` | `0.5`; `0–1` | bend guard, 누적 chain bend와 single-segment swing의 허용 각도를 함께 해석합니다. | `Simple` | 실제 사용값은 Safety와 Single Segment mode에 따라 달라집니다. |
-| Snap | `SimpleSnap` | `0.5`; `0–1` | 방향 반전 guard가 더 작은 회전에도 반응하고, 더 적은 history를 유지하며, 더 빠르게 해소되도록 해석합니다. | `Simple` | `Use Direction Change Guard`가 꺼져 있으면 영향이 없습니다. `0`은 guard 비활성 방향입니다. |
+| Lag | `SimpleLag` | `1.0`; `0–5` | authored `Buffer Size`의 비율입니다. `2.0`은 history frame 수를 두 배로 늘립니다. | `Simple`에서 표시, runtime은 항상 적용 | 결과는 `2–64 frames`로 제한되며 pose 간격은 바꾸지 않습니다. |
+| Looseness | `SimpleLooseness` | `1.0`; `0–5` | authored chain budget와 single-segment swing에는 비율을, bend guard 각도에는 additive span을 적용합니다. | `Simple`에서 표시, runtime은 항상 적용 | 실제 사용값은 Safety와 Single Segment mode에 따라 달라집니다. |
+| Snap | `SimpleSnap` | `1.0`; `0–5` | authored attenuation/recovery time에는 역비율을 적용하고 guard angle과 history retention에는 additive span을 적용합니다. | `Simple`에서 표시, runtime은 항상 적용 | `Use Direction Change Guard`가 꺼져 있으면 결과에 영향이 없습니다. `0`은 guard 비활성 방향입니다. |
 
 #### 런타임에서 해석하는 Detailed 기본값
 
 | Simple knob | 해석 대상 | 처리 |
 | --- | --- | --- |
-| `SimpleLag` | `NumFrames` (`Buffer Size`) | 클래스 기본 frame 수에 비율을 적용하고 최소 `2`로 반올림합니다. |
-| `SimpleLooseness` | `BendGuardStartAngleDegrees`, `BendGuardLimitAngleDegrees`, `MaximumCumulativeChainBendDegrees`, `MaximumSingleSegmentSwingAngleDegrees` | 클래스 기본 각도들을 넓히는 방향으로 해석하고 각 안전 범위로 제한합니다. |
-| `SimpleSnap` | `DirectionChangeGuardStartAngleDegrees`, `FullReversalHistoryRetention`, `DirectionChangeAttenuationTime`, `DirectionChangeRecoveryTime` | 각도·보존 history·처리 시간을 더 민감하고 빠른 방향으로 해석합니다. |
+| `SimpleLag` | `NumFrames` (`Buffer Size`) | authored frame 수에 knob 비율을 곱하고 반올림한 뒤 `2–64`로 제한합니다. |
+| `SimpleLooseness` | `BendGuardStartAngleDegrees`, `BendGuardLimitAngleDegrees`, `MaximumCumulativeChainBendDegrees`, `MaximumSingleSegmentSwingAngleDegrees` | authored budget·swing에는 비율을 곱하고 guard start/limit에는 각각 최대 `+30°`/`+5°` span을 더한 뒤 안전 범위로 제한합니다. |
+| `SimpleSnap` | `DirectionChangeGuardStartAngleDegrees`, `FullReversalHistoryRetention`, `DirectionChangeAttenuationTime`, `DirectionChangeRecoveryTime` | authored start angle에서 최대 `60°`, retention에서 최대 `0.2`를 빼며 두 time에는 역비율을 곱합니다. |
 
 ### OverAnim | Activation
 
@@ -50,7 +50,7 @@
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Buffer Size | `NumFrames` | `2 frames`; 최소 `2` | 보관하는 transform history frame 수입니다. | 항상 | Simple에서는 `SimpleLag`가 클래스 기본값으로부터 별도 해석합니다. frame 수는 transform buffer memory와 history depth에 직접 영향을 줍니다. |
+| Buffer Size | `NumFrames` | `2 frames`; `2–64` | 보관하는 transform history frame 수입니다. | 항상 | 최종 frame 수에는 `SimpleLag`가 항상 곱해집니다. frame 수는 transform buffer memory와 history depth에 직접 영향을 줍니다. |
 | Transform Buffer Space | `TransformBufferSpace` | `World Space` | delayed pose를 저장·재기준화하는 좌표 기준입니다. `Component Space`는 parent-relative animation pose를 재생하고, `World Space`는 과거 world motion을 현재 component 기준으로 rebase합니다. | 항상 | Follow Through constructor가 base class의 기본값을 `World Space`로 바꿉니다. |
 | History Source | `HistorySource` | `Source Animation Pose` | history를 source animation pose에서 읽을지, simulated guide에서 읽을지 선택합니다. | 항상 | `Source Animation Pose`는 source pose의 delayed local delta를 guide pose에 합성합니다. |
 
@@ -66,10 +66,10 @@
 | --- | --- | --- | --- | --- | --- |
 | Bend Guard Start Angle | `BendGuardStartAngleDegrees` | `150°`; `0`–`180°` | 이 angle보다 작은 bend는 감쇠하지 않습니다. guard는 거의 역방향이 된 joint에서 시작합니다. | 항상 | `Bend Guard Limit Angle`보다 클 수 없습니다. `Looseness`가 additive 변경합니다. |
 | Bend Guard Limit Angle | `BendGuardLimitAngleDegrees` | `175°`; `0`–`180°` | 거의 reversal인 joint에서의 final safety limit입니다. `180°`이면 이 guard는 사실상 비활성입니다. | 항상 | Start 이상이어야 합니다. `Looseness`가 additive 변경합니다. |
-| Chain Safety Mode | `SafetyMode` | `Segment Guard + Chain Budget` | `Segment Guard Only`는 joint별 guard만, `Segment Guard + Chain Budget`은 primary chain의 누적 bend도 제한합니다. | 항상 | 후자일 때 `Maximum Cumulative Chain Bend`가 표시됩니다. Simple에서는 `SimpleLooseness`가 클래스 기본값으로부터 별도 해석합니다. |
+| Chain Safety Mode | `SafetyMode` | `Segment Guard + Chain Budget` | `Segment Guard Only`는 joint별 guard만, `Segment Guard + Chain Budget`은 primary chain의 누적 bend도 제한합니다. | 항상 | 후자일 때 `Maximum Cumulative Chain Bend`가 표시됩니다. authored budget에는 `SimpleLooseness`가 항상 곱해집니다. |
 | Maximum Cumulative Chain Bend | `MaximumCumulativeChainBendDegrees` | `240°`; `1`–`720°` | primary chain 전체의 positional bend 또는 local rotation deviation 합계 상한입니다. | `Chain Safety Mode = Segment Guard + Chain Budget` | Single joint limit과 별도로 누적 exaggeration을 제한합니다. |
 | Single Segment Mode | `SingleSegmentMode` | `Rigid Swing` | Anchor와 Falloff가 하나의 segment만 만들 때의 solve 방식을 선택합니다. `Rigid Swing`은 leaf-local transform을 보존하면서 Anchor 주위로 회전하고, `Full Transform Delay`는 delayed leaf transform을 직접 재생합니다. | 항상 | `Full Transform Delay`는 큰 rotation에서 linear skinning geometry를 얇게 만들 수 있다는 validation warning 대상입니다. |
-| Maximum Single Segment Swing | `MaximumSingleSegmentSwingAngleDegrees` | `45°`; `1`–`179°` | one-segment branch가 현재 방향에서 회전할 수 있는 최대 angle입니다. | `Single Segment Mode = Rigid Swing` | Simple에서는 `SimpleLooseness`가 클래스 기본값으로부터 별도 해석합니다. |
+| Maximum Single Segment Swing | `MaximumSingleSegmentSwingAngleDegrees` | `45°`; `1`–`179°` | one-segment branch가 현재 방향에서 회전할 수 있는 최대 authored angle입니다. | `Single Segment Mode = Rigid Swing` | 최종 angle에는 `SimpleLooseness`가 항상 곱해집니다. |
 
 ### OverAnim | Safety | Pose Cut
 
@@ -178,7 +178,7 @@ Automatic Six-Stage Motion response를 만들려면 Module이 활성 상태이�
 ### 성능 특성
 
 - runtime state는 transform buffer와 resolved `ChainBoneNames`를 보관합니다. `Buffer Size`가 커질수록 control point당 history memory가 증가합니다.
-- pose-history 메모리는 `Buffer Size`와 resolved control point 수에 따라 증가합니다. `SimpleLag`는 frame 수만 해석합니다.
+- pose-history 메모리는 authored `Buffer Size × SimpleLag`의 최종 frame 수와 resolved control point 수에 따라 증가합니다. 최종 frame 수는 `2–64`로 제한됩니다.
 - direction-change guard는 falloff tip의 최근 이동 방향과 history duration을 계산합니다. 꺼져 있으면 관련 scale 계산을 하지 않습니다.
 
 ### Validation 및 비활성 조건

@@ -28,4 +28,4 @@ Module Stack(모듈 스택)은 선택한 Bone Group에 실제 변형을 쌓는 �
 
 ## 세부 레퍼런스
 
-Module별 Detailed 속성, Simple knob가 클래스 기본값으로부터 해석하는 값, Signal/Response 입력 조건, Automatic Six-Stage Motion 호환성, safety와 validation은 [Effect Modules API](../api/modules/index.md)에서 확인합니다.
+Module별 Detailed 속성, Simple knob가 Detailed 작성값에 적용되는 방식, Signal/Response 입력 조건, Automatic Six-Stage Motion 호환성, safety와 validation은 [Effect Modules API](../api/modules/index.md)에서 확인합니다.
