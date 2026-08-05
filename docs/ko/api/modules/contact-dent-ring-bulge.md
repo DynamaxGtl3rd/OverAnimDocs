@@ -16,26 +16,26 @@
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 변경 영향과 상호작용 |
 | --- | --- | --- | --- |
-| `Impact` | `SimpleImpact` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Maximum Dent Depth`와 `Maximum Ring Height`를 같은 비율로 해석하여 dent:ring 균형을 보존합니다. |
-| `Reach` | `SimpleReach` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Effect Radius`를 해석합니다. 나머지 길이·변위가 radius 비율이므로 contact 전체의 절대 크기가 함께 변합니다. |
-| `Focus` | `SimpleFocus` | `0.5`, 단위 없음, `0–1` | `Dent Falloff`, `Ring Falloff`를 높이고 `Dent Radius`를 줄이는 방향으로 해석하여 중심을 조입니다. `Ring Start`와 `Ring End`는 바꾸지 않습니다. |
-| `Rebound` | `SimpleRebound` | `0.5`, 단위 없음, `0–1` | `Maximum Dent Depth`와 `Maximum Ring Height`를 서로 반대 방향으로 해석하여 안쪽 dent와 바깥 ring의 균형을 바꿉니다. 전체 impact 크기는 `SimpleImpact`가 담당합니다. |
+| `Impact` | `SimpleImpact` | `1.0`, 단위 없음, `0–5` | authored `Maximum Dent Depth`와 `Maximum Ring Height`에 같은 비율을 곱해 dent:ring 균형을 보존합니다. |
+| `Reach` | `SimpleReach` | `1.0`, 단위 없음, `0–5` | authored `Effect Radius`에 비율을 곱합니다. 나머지 길이·변위가 radius 비율이므로 contact 전체의 절대 크기가 함께 변합니다. |
+| `Focus` | `SimpleFocus` | `1.0`, 단위 없음, `0–5` | authored `Dent Falloff`·`Ring Falloff`에는 정비율, `Dent Radius`에는 가중치 `0.5`의 역비율을 적용합니다. `2.0`은 falloff를 두 배로 하고 radius는 약 `0.707배`로 줄입니다. |
+| `Rebound` | `SimpleRebound` | `1.0`, 단위 없음, `0–5` | authored `Maximum Dent Depth`에는 역비율, `Maximum Ring Height`에는 정비율을 적용하여 안쪽 dent와 바깥 ring의 균형을 바꿉니다. 전체 impact 크기는 `SimpleImpact`가 담당합니다. |
 
-Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple tuning을 평가할 때 클래스 기본값으로부터 위 필드를 해석합니다.
+Simple 값은 Detailed 필드를 수정하지 않습니다. runtime은 현재 레이아웃과 관계없이 authored Detailed 값으로부터 위 필드를 해석합니다.
 
 ### `OverAnim | Contact Shape`
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 변경 영향과 상호작용 |
 | --- | --- | --- | --- |
-| `Effect Radius` | `EffectRadiusRatio` | `0.55`, `0.05–2.0` | Region의 measured bounds radius와 focal reference radius 중 큰 값에 곱하는 contact 반지름입니다. 모든 나머지 contact length 및 displacement가 이 반지름의 비율입니다. Simple에서는 `SimpleReach`가 클래스 기본값으로부터 별도 해석합니다. |
-| `Dent Radius` | `DentRadiusRatio` | `0.45`, `0.05–1.0` | `Effect Radius` 안에서 central inward dent가 차지하는 반지름 비율입니다. Simple에서는 `SimpleFocus`가 클래스 기본값으로부터 별도 해석합니다. |
+| `Effect Radius` | `EffectRadiusRatio` | `0.55`, `0.05–2.0` | Region의 measured bounds radius와 focal reference radius 중 큰 값에 곱하는 contact 반지름입니다. 최종 값에는 `SimpleReach`가 항상 곱해집니다. |
+| `Dent Radius` | `DentRadiusRatio` | `0.45`, `0.05–1.0` | `Effect Radius` 안에서 central inward dent가 차지하는 반지름 비율입니다. 최종 값에는 `SimpleFocus`의 가중 역비율이 항상 곱해집니다. |
 | `Ring Start` | `RingInnerRadiusRatio` | `0.35`, `0–1.0` | `Effect Radius`에 대한 peripheral ring의 안쪽 반지름 비율입니다. |
 | `Ring End` | `RingOuterRadiusRatio` | `1.0`, `0.05–1.0` | `Effect Radius`에 대한 peripheral ring의 바깥 반지름 비율입니다. analytic shape는 `Ring End > Ring Start`를 요구합니다. 해당 관계는 Details에서 자동 clamp되지 않습니다. |
 | `Normal Depth` | `NormalDepthRatio` | `0.75`, `0.05–2.0` | contact normal 방향으로 effect를 허용하는 slab depth의 `Effect Radius` 비율입니다. 반대편 표면까지 동일한 강도로 이동하는 범위를 제한합니다. |
-| `Maximum Dent Depth` | `MaximumDentDepthRatio` | `0.15`, `0–0.5` | resolved `Effect Radius`에 대한 최대 inward displacement 비율입니다. Simple에서는 `SimpleImpact`와 `SimpleRebound`가 클래스 기본값으로부터 별도 해석합니다. master effect intensity 및 response의 `Dent Strength`가 이후에 추가로 곱해집니다. |
-| `Maximum Ring Height` | `MaximumBulgeHeightRatio` | `0.10`, `0–0.5` | resolved `Effect Radius`에 대한 최대 outward ring displacement 비율입니다. Simple에서는 `SimpleImpact`와 `SimpleRebound`가 클래스 기본값으로부터 별도 해석합니다. master effect intensity 및 response의 `Ring Bulge Strength`가 이후에 추가로 곱해집니다. |
-| `Dent Falloff` | `DentFalloffExponent` | `1.5`, `0.25–8.0` | central dent의 radial weight 지수입니다. Simple에서는 `SimpleFocus`가 클래스 기본값으로부터 별도 해석합니다. |
-| `Ring Falloff` | `RingFalloffExponent` | `1.25`, `0.25–8.0` | ring bell profile의 weight 지수입니다. Simple에서는 `SimpleFocus`가 클래스 기본값으로부터 별도 해석합니다. |
+| `Maximum Dent Depth` | `MaximumDentDepthRatio` | `0.15`, `0–0.5` | authored 값에 `SimpleImpact × inverse(SimpleRebound)`를 곱한 최대 inward displacement 비율입니다. master effect intensity 및 response의 `Dent Strength`가 이후에 추가로 곱해집니다. |
+| `Maximum Ring Height` | `MaximumBulgeHeightRatio` | `0.10`, `0–0.5` | authored 값에 `SimpleImpact × SimpleRebound`를 곱한 최대 outward ring displacement 비율입니다. master effect intensity 및 response의 `Ring Bulge Strength`가 이후에 추가로 곱해집니다. |
+| `Dent Falloff` | `DentFalloffExponent` | `1.5`, `0.25–8.0` | central dent의 radial weight 지수입니다. 최종 값에는 `SimpleFocus`가 항상 곱해집니다. |
+| `Ring Falloff` | `RingFalloffExponent` | `1.25`, `0.25–8.0` | ring bell profile의 weight 지수입니다. 최종 값에는 `SimpleFocus`가 항상 곱해집니다. |
 | `Maximum Simultaneous Contacts` | `MaximumActiveContacts` | `4`, `1–4` | 이 Region에 동시에 유지할 independent contact slot 수입니다. runtime 상한도 `4`입니다. slot이 찬 상태에서는 priority, magnitude, sequence가 더 높은 새 contact만 가장 약한 contact을 대체합니다. |
 
 ### `OverAnim` (상속)

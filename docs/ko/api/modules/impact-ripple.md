@@ -21,19 +21,19 @@
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 영향 |
 | --- | --- | --- | --- |
 | Input Composition | `CompositionMode` | `Additive Offset` | 구성된 결과에 파동 offset을 더합니다. 생성자는 이 값을 `AdditiveOffset`으로 설정합니다. |
-| Impact | `SimpleImpact` | `0.5` / `0–1` | 클래스 기본 Maximum Compression과 Maximum Shear를 같은 비율로 해석하여 두 파동의 비율을 보존합니다. |
-| Reach | `SimpleReach` | `0.5` / `0–1` | 클래스 기본 Effect Radius를 해석합니다. 다른 길이와 변위는 resolved radius의 비율이므로 파동 전체의 world 크기가 함께 바뀝니다. |
-| Snap | `SimpleSnap` | `0.5` / `0–1` | Compression Travel Time을 줄이고 Damping Rate를 늘리는 방향으로 해석합니다. 상승 시 파동이 더 빨리 외곽에 도달하고 더 빨리 감쇠합니다. |
-| Focus | `SimpleFocus` | `0.5` / `0–1` | Wave Width를 줄이고 Oscillation Cycles를 늘리는 방향으로 해석합니다. 상승 시 넓은 융기가 더 좁고 여러 lobe를 가진 band가 됩니다. |
+| Impact | `SimpleImpact` | `1.0` / `0–5` | authored Maximum Compression과 Maximum Shear에 같은 비율을 곱하여 두 파동의 비율을 보존합니다. |
+| Reach | `SimpleReach` | `1.0` / `0–5` | authored Effect Radius에 비율을 곱합니다. 다른 길이와 변위는 resolved radius의 비율이므로 파동 전체의 world 크기가 함께 바뀝니다. |
+| Snap | `SimpleSnap` | `1.0` / `0–5` | authored Compression Travel Time에는 역비율, Damping Rate에는 정비율을 적용합니다. `2.0`은 travel time을 절반으로 하고 damping을 두 배로 만듭니다. |
+| Focus | `SimpleFocus` | `1.0` / `0–5` | authored Wave Width에는 역비율, Oscillation Cycles에는 정비율을 적용합니다. `2.0`은 width를 절반으로 하고 cycle 수를 두 배로 만듭니다. |
 
 ### Simple knob의 런타임 해석
 
-Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple tuning을 평가할 때 클래스 기본값으로부터 다음 값을 해석합니다.
+Simple 값은 Detailed 필드를 수정하지 않습니다. runtime은 현재 레이아웃과 관계없이 authored Detailed 값으로부터 다음 값을 해석합니다.
 
 | Simple knob | 해석되는 속성 | 처리 |
 | --- | --- | --- |
-| `SimpleImpact` | `MaximumCompressionDisplacementRatio`, `MaximumShearDisplacementRatio` | 두 기본값에 같은 비율을 적용하고 각각 `0–0.25`로 제한합니다. |
-| `SimpleReach` | `EffectRadiusRatio` | 기본 radius에 비율을 적용하고 `0.1–3.0`으로 제한합니다. |
+| `SimpleImpact` | `MaximumCompressionDisplacementRatio`, `MaximumShearDisplacementRatio` | 두 authored 값에 같은 비율을 적용하고 각각 `0–0.25`로 제한합니다. |
+| `SimpleReach` | `EffectRadiusRatio` | authored radius에 비율을 적용하고 `0.1–3.0`으로 제한합니다. |
 | `SimpleSnap` | `CompressionTravelTime`, `DampingRate` | travel time에는 역비율, damping에는 정비율을 적용합니다. |
 | `SimpleFocus` | `WaveWidthRatio`, `OscillationCycles` | wave width에는 역비율, cycle 수에는 정비율을 적용합니다. |
 
@@ -46,7 +46,7 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 | Maximum Compression | `MaximumCompressionDisplacementRatio` | `0.06` / `0.0–0.25` | resolved Effect Radius에 대한 contact-normal 방향 최대 변위 비율입니다. Response의 `Wave Strength` 및 Asset의 Master Effect Intensity가 곱해집니다. |
 | Maximum Shear | `MaximumShearDisplacementRatio` | `0.035` / `0.0–0.25` | resolved Effect Radius에 대한 접선 방향 최대 변위 비율입니다. `Wave Strength` 및 Master Effect Intensity가 곱해집니다. |
 | Shear Speed Ratio | `ShearSpeedRatio` | `0.62` / `0.1–0.95` | shear wave 속도 / compression wave 속도입니다. `1`보다 낮으면 뒤따르는 두 번째 파동이 분리되어 보입니다. |
-| Wave Width | `WaveWidthRatio` | `0.16` / `0.03–0.5` | Effect Radius 대비 Gaussian wave band 폭입니다. Simple에서는 `SimpleFocus`가 클래스 기본값으로부터 별도 해석합니다. |
+| Wave Width | `WaveWidthRatio` | `0.16` / `0.03–0.5` | Effect Radius 대비 authored Gaussian wave band 폭입니다. 최종 값에는 `SimpleFocus`의 역비율이 항상 곱해집니다. |
 | Surface Depth | `NormalDepthRatio` | `0.75` / `0.05–2.0` | Effect Radius 대비 normal-depth slab 깊이입니다. 얇은 limb의 반대편 표면까지 같은 세기로 움직이는 것을 제한합니다. |
 | Damping Rate | `DampingRate` | `5.0` / `0.0–30.0` | 지수 시간 감쇠율입니다. 높을수록 ripple이 빨리 사라집니다. |
 | Oscillation Cycles | `OscillationCycles` | `0.75` / `0.0–3.0` | wave width 하나 안에 들어가는 부호가 바뀌는 lobe 수입니다. `0`이면 단일 부드러운 traveling band입니다. |
