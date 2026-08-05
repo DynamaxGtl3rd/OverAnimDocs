@@ -117,12 +117,25 @@ Signal은 Response Rule이 해석하는 입력 계약입니다. `UOverAnimCompon
 
 ### FOverAnimMotionPhaseSnapshot
 
+`EOverAnimMotionPhaseTimingSource`는 snapshot의 Stage timing 출처를 표시합니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `AutomaticAnalysis` | `Automatic Analysis` | pose motion analyzer가 Stage와 progress를 검출했습니다. |
+| `AuthoredCurve` | `Authored Stage Curve` | Bone Group의 Stage Curve가 timing을 제공했습니다. |
+| `AuthoredMarker` | `Authored Stage Marker` | `OverAnim Motion Stage Marker` Notify가 timing을 제공했습니다. |
+
 | C++ 속성명 | 의미 |
 | --- | --- |
-| `Phase`, `PreviousPhase`, `bPhaseChanged`, `CycleId` | 현재/이전 stage, 전환 여부, action cycle ID |
+| `Phase`, `PreviousPhase`, `bPhaseChanged` | 현재/이전 stage와 전환 여부 |
+| `TimingSource` | Automatic analysis, Stage Curve, Stage Marker 중 현재 timing 출처 |
+| `ActionEntryPreviousPhase` | 현재 Action에 진입하기 직전 stage. Action buildup과 recovery continuity에 사용합니다. |
 | `Strength`, `PreviousStageStrength`, `Confidence` | analyzer evidence와 stage continuity 값. `ScaleByDetectedMotion`은 `Strength`를 사용합니다. |
 | `MotionEnergy`, `ActionEnergy`, `PreparationEnergy`, `EnergyTrend` | automatic stage 판단에 사용한 normalized motion evidence |
-| `EstimatedTimeToAction`, `ActionTempoSeconds`, `TimeInPhase` | action 예측과 timing 정보, 단위 s |
+| `EstimatedTimeToAction`, `ActionTempoSeconds`, `TimeInPhase`, `PreviousPhaseDuration` | action 예측, 현재 stage 시간과 직전 stage의 실제 지속 시간, 단위 s |
+| `AuthoredStageProgress`, `bHasAuthoredStageProgress` | authored curve/marker가 제공한 현재 Stage 내부 `0–1` progress와 존재 여부. Automatic analysis에서는 비활성입니다. |
+| `CycleId` | Region-local analyzer cycle ID입니다. 다른 Region에서 같은 값이 반복될 수 있습니다. |
+| `ActionId` | Action Group arbiter가 부여하는 단조 증가 action 식별자입니다. Region 간 cycle을 구분합니다. |
 | `DirectionAlignment`, `ActionAxisWS`, `bActionAxisProvisional` | action direction의 일치도, 방향, 예측 상태 |
 
 이 두 snapshot은 `VisibleAnywhere, BlueprintReadOnly` 출력 상태입니다. 수정해도 analyzer 입력으로 쓰이지 않습니다.
@@ -134,7 +147,7 @@ Signal은 Response Rule이 해석하는 입력 계약입니다. `UOverAnimCompon
 | C++ 선언 | 반환 | 유효 · 거부 조건 |
 | --- | --- | --- |
 | `bool FOverAnimMotionFeatureSnapshot::IsValid() const` | feature snapshot이 유효하면 `true` | linear/angular vector에 NaN이 없고, `bHasTipVelocity`일 때 tip vector에도 NaN이 없으며, `SampleDeltaSeconds`가 finite한 양수이고 `MeasurementScales.IsValid()`가 `true`여야 합니다. |
-| `bool FOverAnimMotionPhaseSnapshot::IsValid() const` | phase snapshot이 유효하면 `true` | 모든 scalar가 finite해야 하며 normalized 값은 선언 범위 안에 있어야 합니다. `EstimatedTimeToAction >= 0`, `ActionTempoSeconds`는 `0.01..0.5 s`, `TimeInPhase >= 0`, `CycleId >= 0`, `ActionAxisWS`는 NaN이 아니고 0 vector가 아니어야 합니다. |
+| `bool FOverAnimMotionPhaseSnapshot::IsValid() const` | phase snapshot이 유효하면 `true` | 모든 scalar가 finite해야 하며 normalized 값과 authored progress는 선언 범위 안에 있어야 합니다. `EstimatedTimeToAction >= 0`, `ActionTempoSeconds`는 `0.01..0.5 s`, `TimeInPhase`와 `PreviousPhaseDuration`은 `0+`, `CycleId`와 `ActionId`는 `0+`, `ActionAxisWS`는 NaN이 아니고 0 vector가 아니어야 합니다. |
 | `bool ShouldPreserveOverAnimSignalAcrossSourcePoseDiscontinuity(const FOverAnimSignal& Signal)` | pose-source discontinuity를 지나 보존할지 여부 | `Pulse`만 보존 대상입니다. 그중 `MotionAnalyzer`가 만들고 `SourceRegionName`이 설정된 Region pose-motion pulse는 보존하지 않으며, 나머지 `Pulse`는 `true`입니다. `StateUpdate`와 `StateEnd`는 항상 `false`입니다. |
 
 `FOverAnimPoseCutProtectedPulseBuffer`는 런타임 내부의 pose-cut 보존 버퍼이므로 Blueprint 및 지원되는 외부 통합 계약에는 포함하지 않습니다.

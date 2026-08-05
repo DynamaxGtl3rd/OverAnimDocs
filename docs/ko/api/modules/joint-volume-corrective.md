@@ -22,17 +22,17 @@
 
 `Module ID`, `Module Name`, `Enabled`, `Order Within Module Phase`는 Details customization에서 숨겨집니다. `Input Composition`은 상속된 Details 노출 속성입니다.
 
-### `Macro`
+### `Simple`
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 변경 영향과 상호작용 |
 | --- | --- | --- | --- |
-| `Strength` | `Strength` | `1.0`, 단위 없음, `0.1–5.0` | 편집 확정 시 현재 `Maximum Surface Correction`에 knob 비율을 곱하고 `0–1`로 clamp합니다. 안쪽/바깥쪽 비율은 변경하지 않습니다. |
-| `Sensitivity` | `Sensitivity` | `1.0`, 단위 없음, `0.1–5.0` | `Start Additional Bend`와 `Full Additional Bend`에 knob 역비율을 적용합니다. 각각 `0–179°`, `1–180°`로 clamp합니다. runtime은 `Full`을 `Start` 이상으로 해석합니다. |
-| `Reach` | `Reach` | `1.0`, 단위 없음, `0.1–5.0` | `Correction Radius`에 knob 비율을 곱하고 `0.05–1.0`으로 clamp합니다. radius가 변위 계산의 기준이므로 영향 범위와 절대 surface displacement가 함께 바뀝니다. |
-| `Focus` | `Focus` | `1.0`, 단위 없음, `0.1–5.0` | `Spatial Falloff`과 `Side Selectivity`에 knob 비율을 적용하고 각각 `0.25–8.0`으로 clamp합니다. |
-| `Balance` | `Balance` | `1.0`, 단위 없음, `0.1–5.0` | `Outside Volume`에 knob 비율을, `Inside Crease Fill`에 역비율을 적용하고 각각 `0–2.0`으로 clamp합니다. |
+| `Strength` | `SimpleStrength` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Maximum Surface Correction`을 비율 해석합니다. inside/outside 균형은 변경하지 않습니다. |
+| `Sensitivity` | `SimpleSensitivity` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Start Additional Bend`와 `Full Additional Bend`를 같은 역비율로 해석하여 correction이 더 작은 bend에서 시작되게 합니다. |
+| `Reach` | `SimpleReach` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Correction Radius`를 해석합니다. radius가 변위 계산 기준이므로 영향 범위와 절대 displacement가 함께 바뀝니다. |
+| `Focus` | `SimpleFocus` | `0.5`, 단위 없음, `0–1` | 클래스 기본 `Spatial Falloff`과 `Side Selectivity`를 같은 방향으로 해석하여 joint 주변으로 집중시킵니다. |
+| `Balance` | `SimpleBalance` | `0.5`, 단위 없음, `0–1` | `Inside Crease Fill`과 `Outside Volume`을 서로 반대 방향으로 해석하여 굽힘 안쪽과 바깥쪽의 균형을 바꿉니다. |
 
-`PreviousStrength` 등 `Previous*` 값은 knob delta 계산을 위한 직전 커밋 상태이며 Details에 노출되지 않습니다.
+Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple tuning을 평가할 때 클래스 기본값으로부터 위 필드를 해석합니다.
 
 ### `OverAnim | Joint`
 
@@ -46,19 +46,19 @@
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 변경 영향과 상호작용 |
 | --- | --- | --- | --- |
-| `Start Additional Bend` | `StartAdditionalBendDegrees` | `12.0°`, `0–179°` | current bend가 reference-pose bend를 이 각도보다 초과한 뒤 correction이 시작됩니다. `Sensitivity` Macro가 역비율로 변경합니다. |
-| `Full Additional Bend` | `FullAdditionalBendDegrees` | `75.0°`, `1–180°` | additional bend가 이 각도에서 full correction에 도달합니다. runtime은 `Full`을 `Start` 이상으로 보정해 activation ramp를 계산합니다. `Sensitivity` Macro가 역비율로 변경합니다. |
+| `Start Additional Bend` | `StartAdditionalBendDegrees` | `12.0°`, `0–179°` | current bend가 reference-pose bend를 이 각도보다 초과한 뒤 correction이 시작됩니다. Simple에서는 `SimpleSensitivity`가 클래스 기본값으로부터 별도 해석합니다. |
+| `Full Additional Bend` | `FullAdditionalBendDegrees` | `75.0°`, `1–180°` | additional bend가 이 각도에서 full correction에 도달합니다. runtime은 `Full`을 `Start` 이상으로 보정합니다. Simple에서는 `SimpleSensitivity`가 별도 해석합니다. |
 
 ### `OverAnim | Shape`
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 변경 영향과 상호작용 |
 | --- | --- | --- | --- |
-| `Correction Radius` | `CorrectionRadiusRatio` | `0.35`, `0.05–1.0` | reference pose parent/child segment 중 더 짧은 segment 길이에 대한 반지름 비율입니다. `Reach` Macro가 이 값을 변경합니다. |
-| `Maximum Surface Correction` | `MaximumCorrectionRatio` | `0.18`, `0–1.0` | resolved correction radius에 대한 최대 vertex displacement 비율입니다. master effect intensity가 이후에 곱해집니다. `Strength` Macro가 이 값을 변경합니다. |
-| `Inside Crease Fill` | `InnerCreaseRelaxation` | `0.65`, `0–2.0` | 굽힌 관절 안쪽 crease에 적용할 volume 보정량입니다. `Balance` Macro가 역비율로 변경합니다. |
-| `Outside Volume` | `OuterBulgeStrength` | `1.0`, `0–2.0` | 굽힌 관절 바깥쪽 silhouette에 적용할 volume 보정량입니다. `Balance` Macro가 비율로 변경합니다. |
-| `Spatial Falloff` | `SpatialFalloffExponent` | `2.0`, `0.25–8.0` | joint 중심에서 멀어질수록 correction이 사라지는 spatial profile 지수입니다. `Focus` Macro가 이 값을 변경합니다. |
-| `Side Selectivity` | `SideFalloffExponent` | `1.5`, `0.25–8.0` | inside fill과 outside bulge가 관절 양측을 구분하는 profile 지수입니다. `Focus` Macro가 이 값을 변경합니다. |
+| `Correction Radius` | `CorrectionRadiusRatio` | `0.35`, `0.05–1.0` | reference pose parent/child segment 중 더 짧은 segment 길이에 대한 반지름 비율입니다. Simple에서는 `SimpleReach`가 클래스 기본값으로부터 별도 해석합니다. |
+| `Maximum Surface Correction` | `MaximumCorrectionRatio` | `0.18`, `0–1.0` | resolved correction radius에 대한 최대 vertex displacement 비율입니다. master effect intensity가 이후에 곱해집니다. Simple에서는 `SimpleStrength`가 별도 해석합니다. |
+| `Inside Crease Fill` | `InnerCreaseRelaxation` | `0.65`, `0–2.0` | 굽힌 관절 안쪽 crease에 적용할 volume 보정량입니다. Simple에서는 `SimpleBalance`가 별도 해석합니다. |
+| `Outside Volume` | `OuterBulgeStrength` | `1.0`, `0–2.0` | 굽힌 관절 바깥쪽 silhouette에 적용할 volume 보정량입니다. Simple에서는 `SimpleBalance`가 별도 해석합니다. |
+| `Spatial Falloff` | `SpatialFalloffExponent` | `2.0`, `0.25–8.0` | joint 중심에서 멀어질수록 correction이 사라지는 spatial profile 지수입니다. Simple에서는 `SimpleFocus`가 별도 해석합니다. |
+| `Side Selectivity` | `SideFalloffExponent` | `1.5`, `0.25–8.0` | inside fill과 outside bulge가 관절 양측을 구분하는 profile 지수입니다. Simple에서는 `SimpleFocus`가 별도 해석합니다. |
 
 ### `OverAnim` (상속)
 

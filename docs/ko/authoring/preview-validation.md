@@ -16,16 +16,24 @@ Viewport Show 메뉴에서는 `Selected Squash Span`, `Bone Stats`, `Camera Read
 
 ## Status
 
-`Status`는 가벼운 실시간 구조 검사를 보여줍니다. 대표적으로 다음을 확인합니다.
+`Status`는 실시간 구조·속성 검사를 보여줍니다. 각 행에는 error 또는 warning 아이콘이 표시되며, 문제 행을 클릭하면 해당 Bone Group, Module 또는 Response Rule과 관련 속성으로 이동합니다.
+
+대표적으로 다음을 확인합니다.
 
 - Target Skeleton / Preview Mesh 불일치
 - 중복 Bone Group 또는 Module ID
 - 빈 Region
 - 모듈에 필요한 본 또는 범위 누락
+- Module별 숫자 범위와 서로 의존하는 속성
+- Response Rule의 route, timing과 module parameter 계약
+- `Allowed Animations`와 Asset의 `Applied Animations` 불일치
+- Stage Curve 없이 companion weight curve만 지정한 상태
+- 사용할 수 없는 `Primary Chain`
+- Squash & Stretch의 `Incomplete Span`과 span 밖 attachment
 
 ## Validate
 
-`Validate`는 Preview Mesh를 사용해 전체 계약 검증을 실행하고 결과를 Output Log에 기록합니다.
+`Validate`는 Preview Mesh를 사용해 전체 계약 검증을 실행하고 결과를 Output Log와 Status 목록에 반영합니다. Status의 issue를 선택하면 Module Details 또는 Response Rules 패널로 이동하고 대상 속성을 강조합니다.
 
 | 상태 | 우선 조치 |
 | --- | --- |

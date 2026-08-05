@@ -26,6 +26,7 @@ Preview는 Editor 전용 상태입니다. `Validate`는 Preview Mesh가 있어�
 1. `Over Anim Component`가 유효한 Skeletal Mesh를 찾을 수 있어야 합니다.
 2. `Deformer Asset`의 `Target Skeleton`과 대상 Mesh Skeleton이 일치해야 합니다.
 3. 에셋 계약 검증이 오류 없이 통과해야 합니다.
+4. 같은 Skeletal Mesh를 다른 `UOverAnimComponent`가 소유하고 있지 않아야 합니다.
 
 `Target Mesh`를 비워두면 Component는 Character의 `GetMesh()`를 우선 사용하고, 없으면 Owner에서 유효한 Skeletal Mesh Component를 찾습니다. 여러 Skeletal Mesh가 있는 Actor는 `Target Mesh`를 명시하는 편이 안전합니다.
 
@@ -33,6 +34,10 @@ Preview는 Editor 전용 상태입니다. `Validate`는 Preview Mesh가 있어�
 
 문서를 수정하거나 로컬에서 보는 경우에는 Python과 PowerShell이 필요합니다.
 
-`Overanimation\Docs`에서 `install-docs.ps1`으로 고정 의존성을 설치하고, `serve-docs.ps1`으로 로컬 사이트를 실행합니다.
+문서 원본은 [OverAnimDocs 저장소](https://github.com/DynamaxGtl3rd/OverAnimDocs)에 있습니다. 저장소를 clone한 뒤 저장소 루트에서 다음 스크립트를 실행합니다.
 
-정확히 고정된 도구 버전은 `Overanimation/Docs/requirements.txt`에 있습니다. 빌드 결과는 `Plugins/OverAnim/Documentation/`에 생성됩니다.
+- `install-docs.ps1`: `requirements.txt`의 고정 의존성 설치
+- `serve-docs.ps1`: 로컬 개발 서버 실행
+- `build-docs.ps1`: strict 정적 사이트 빌드
+
+빌드 결과는 저장소의 `site/`에 생성되며 플러그인 내부에 오프라인 문서를 만들지 않습니다. 배포된 문서는 [OverAnim Documentation](https://dynamaxgtl3rd.github.io/OverAnimDocs/)에서 확인할 수 있습니다.

@@ -40,4 +40,17 @@ Rule 이름과 활성 Response Rule 이름은 고유해야 합니다. Rule이 �
 
 `Starting Pose → Anticipation → Action → Overshoot → Recoil → Settle Pose`
 
+`Action Build`는 검출된 Action stroke 안에서 Rule의 `Action Amount`에 도달하는 시점을 정합니다.
+
+| 값 | 동작 |
+| --- | --- |
+| `Follow Detected Stroke` | 검출된 stroke 끝에서 authored Action peak에 도달합니다. |
+| `Early Accent` | stroke 초반에 peak에 도달하여 빠른 accent를 만듭니다. |
+| `Immediate` | Action 진입 즉시 peak를 사용합니다. |
+| `Custom` | `Custom Action Peak Timing`에 지정한 `0.05–1.0` 비율에서 peak에 도달합니다. |
+
+`Anticipation Direction`은 Anticipation shape의 부호를 정합니다. `Counter to Action`은 Action 반대 방향, `Same as Action`은 Action과 같은 방향입니다. 따라서 Anticipation이 항상 음수 counter-motion이라는 가정으로 module parameter를 저작하면 안 됩니다.
+
+`Blend Recovery Stage Changes`는 `Overshoot`, `Recoil`, `Settle`의 amount 전환을 부드럽게 합니다. Action의 buildup은 `Action Build`가 별도로 제어합니다.
+
 Automatic Six-Stage Motion의 단계별 설정, 생성 조건, Rule/Module 호환성은 [Response Types API](../api/response-types.md)에 정리되어 있습니다.

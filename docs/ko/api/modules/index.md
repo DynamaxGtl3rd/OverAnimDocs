@@ -3,7 +3,20 @@
 > 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Asset/OverAnimModule.h`
 
-이 인덱스는 Module Stack에 추가할 9개 module의 공개 Details 계약으로 연결됩니다. 각 페이지는 실제 C++ 공개 필드, `EditCondition`, runtime validation, `ApplyMacroKnobDeltas()` 구현을 기준으로 작성되었습니다. Module의 내부 `Previous*` macro state, renderer proxy, shader state는 외부 저작 계약이 아니므로 제외합니다.
+이 인덱스는 Module Stack에 추가할 9개 module의 공개 저작 계약으로 연결됩니다. 각 페이지는 실제 C++ 공개 필드, `EditCondition`, runtime validation과 Simple knob의 런타임 해석을 기준으로 작성되었습니다. renderer proxy와 shader state는 외부 저작 계약이 아니므로 제외합니다.
+
+## Simple과 Details
+
+Asset Editor의 `Simple`과 `Details`는 같은 값을 축약해서 보여 주는 화면이 아닙니다. `Transform Spring`, `Follow Through`, `Mesh Bulge`, `Smear`, `Contact Dent + Ring Bulge`, `Joint Volume Corrective`, `Impact Ripple`, `Bone Scaler`는 별도의 `Simple*` 속성을 보유합니다.
+
+- Simple knob의 범위는 `0.0–1.0`, 기본값은 `0.5`입니다.
+- `0.5`는 해당 모듈 클래스의 Detailed 기본값을 뜻합니다.
+- 비율형 속성은 일반적으로 최솟값에서 기본값의 `1/3`, 최댓값에서 `3배`가 되며, 각 모듈의 안전 범위로 제한됩니다.
+- Simple 값은 Detailed 속성을 덮어쓰지 않습니다. 런타임은 에셋의 `TuningSource`가 선택한 한쪽 저작 세트만 해석합니다.
+- `Squash & Stretch`에는 Simple knob가 없습니다. Simple 화면에서는 Response 저작 UI와 `Master Effect Intensity`만 사용합니다.
+
+!!! warning "0.1.0 Beta의 Tuning Source 제한"
+    현재 코드의 `Simple / Details` 툴바는 화면 레이아웃을 전환하지만 직렬화된 `TuningSource`를 갱신하지 않습니다. 새 에셋의 기본 런타임 소스는 `Detailed`입니다. Simple 값을 런타임 계약으로 사용하기 전에는 현재 플러그인 빌드에서 `TuningSource` 저장 동작을 확인하십시오.
 
 ## 공통 module contract
 
@@ -50,6 +63,15 @@
 | `virtual void PostEditUndo()` | Outer가 에셋이면 `Structure` 변경을 알립니다. | module editor state가 Undo 뒤 별도 동기화를 필요로 할 때 override하되 asset-change 분류 계약을 보존합니다. |
 
 ## Module execution enums
+
+### EOverAnimModuleTuningSource
+
+`UOverAnimMeshDeformer::TuningSource`가 모든 module에서 사용할 저작 세트를 선택합니다.
+
+| 값 | 의미 |
+| --- | --- |
+| `Detailed` | 각 module의 Detailed 속성을 그대로 평가합니다. 기존 asset 호환성을 위한 기본값입니다. |
+| `Simple` | module의 `Simple*` knob를 클래스 기본값에 적용해 runtime parameter를 해석합니다. Detailed 값은 변경하지 않습니다. |
 
 ### EOverAnimModulePhase
 

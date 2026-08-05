@@ -32,7 +32,7 @@
 
 ## Details 레이아웃
 
-Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master Effect Intensity`만 표시합니다. 아래 표는 Layout을 `Details`로 전환했을 때 표시되는 속성의 실제 category 순서입니다. Module Stack이 관리하는 `ModuleId`, `ModuleName`, 활성화 상태, phase 순서는 Details에서 숨겨지므로 포함하지 않았습니다. `PreviousLag`, `PreviousBounce`, `PreviousRange`은 Macro 변경량을 보관하는 내부 상태이며 표시되지 않습니다.
+`Simple`은 `SimpleLag`, `SimpleBounce`, `SimpleRange`와 자산 공통 `Master Effect Intensity`를 표시합니다. 아래 나머지 표는 `Details`에서 표시되는 실제 category 순서입니다. 두 레이아웃은 서로의 값을 변경하지 않으며 런타임은 에셋의 `TuningSource`가 선택한 세트를 사용합니다.
 
 ### 공통 및 자산 강도
 
@@ -41,21 +41,21 @@ Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master
 | Input Composition | `CompositionMode` | `Additive Offset`; `Additive Offset` / `Re-Skinning` | `Additive Offset`은 이 모듈의 displacement를 현재 합성 결과에 더합니다. `Re-Skinning`은 현재 control-point transform을 기준으로 모듈을 평가합니다. | `Details` 레이아웃 | 모든 Module에 공통입니다. 실행 순서는 이 값이 아니라 Module Stack의 같은 Phase 내 순서가 결정합니다. |
 | Master Effect Intensity | `UOverAnimMeshDeformer::MasterEffectIntensity` | `1.0`; 최소 `0`, UI 상한 `3` | 이 asset의 모든 Module이 계산한 authored strength를 배율 조정합니다. Module별 safety limit은 별도로 적용됩니다. | Simple·Details 모두, 선택 Module의 <code>OverAnim&#124;Intensity</code> row | Spring impulse와 Automatic phase target offset에도 곱해집니다. Module 전용 속성이 아니라 asset 전역 속성입니다. |
 
-### Macro
+### Simple
 
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
-| Lag | `Lag` | `1.0`; `0.1`–`5.0` | 활성 Position/Rotation/Scale 채널의 `Follow Speed`를 반비례 비율로 변경합니다. 값을 올리면 follow speed가 낮아져 animation target을 더 늦게 따릅니다. Macro 적용 시 각 speed는 `0.01`–`100`으로 제한됩니다. | 항상 | 비활성 채널의 speed는 바꾸지 않습니다. 직접 편집한 speed를 기준으로 다음 Macro 이동량이 적용됩니다. |
-| Bounce | `Bounce` | `1.0`; `0.1`–`5.0` | 활성 채널마다 `Bounciness`에 `0.5 ×` Macro 이동량을 더하거나 빼며 결과를 `0`–`1`로 제한합니다. | 항상 | Position, Rotation, Scale의 활성 상태가 각각의 반영 여부를 결정합니다. |
-| Range | `Range` | `1.0`; `0.1`–`5.0` | `Enable Output Limits`가 켜져 있을 때 활성 채널의 output limit을 비율로 조정합니다. | 항상 | limits가 꺼져 있으면 하위 값을 바꾸지 않습니다. 값이 `0`인 limit은 비활성 limit으로 유지됩니다. |
+| Lag | `SimpleLag` | `0.5`; `0–1` | 클래스 기본 `Position/Rotation/Scale Follow Speed`를 반비례 해석합니다. 올릴수록 follow speed가 낮아져 animation target을 더 늦게 따릅니다. | `Simple` | Detailed의 현재 Follow Speed를 읽거나 변경하지 않습니다. |
+| Bounce | `SimpleBounce` | `0.5`; `0–1` | 클래스 기본 `Position/Rotation/Scale Bounciness`에 양방향 span을 적용합니다. `0`은 critical damping 쪽, `1`은 더 큰 overshoot 쪽이며 결과는 `0–1`입니다. | `Simple` | 활성화된 채널에만 사용됩니다. |
+| Range | `SimpleRange` | `0.5`; `0–1` | 클래스 기본 output limit들을 같은 비율로 해석합니다. | `Simple` | `Enable Output Limits`가 꺼져 있으면 런타임 결과에 영향을 주지 않습니다. |
 
-#### Macro가 실제로 바꾸는 값
+#### 런타임에서 해석하는 Detailed 기본값
 
-| Macro | 변경 대상 | 변경 방식 | 적용 전제 |
-| --- | --- | --- | --- |
-| `Lag` | `PositionFollowSpeed`, `RotationFollowSpeed`, `ScaleFollowSpeed` | `NudgeInverseRatio`, 가중치 `1.0`; 높은 Lag일수록 낮은 speed | 해당 `bSpring*` 채널이 켜져 있음 |
-| `Bounce` | `PositionBounciness`, `RotationBounciness`, `ScaleBounciness` | `NudgeSpan`, span `0.5`; 결과 `0`–`1` | 해당 `bSpring*` 채널이 켜져 있음 |
-| `Range` | `MaxPositionOffset`, `MaxRotationOffsetDegrees`, `MaxChainRotationDegrees`, `MaxScaleDeviation` | `NudgeRatio`, 가중치 `1.0`; rotation 값은 각각 `0`–`180°`, `0`–`360°`로 clamp | `Enable Output Limits`와 해당 채널이 모두 켜져 있음 |
+| Simple knob | 해석 대상 | 처리 |
+| --- | --- | --- |
+| `SimpleLag` | `PositionFollowSpeed`, `RotationFollowSpeed`, `ScaleFollowSpeed` | 각 클래스 기본값을 `KnobRatio`로 나눕니다. 높은 Lag일수록 낮은 speed입니다. |
+| `SimpleBounce` | `PositionBounciness`, `RotationBounciness`, `ScaleBounciness` | 클래스 기본값에 knob span을 더하고 `0–1`로 제한합니다. |
+| `SimpleRange` | `MaxPositionOffset`, `MaxRotationOffsetDegrees`, `MaxChainRotationDegrees`, `MaxScaleDeviation` | 클래스 기본 limit에 `KnobRatio`를 곱하고 각 안전 상한으로 제한합니다. |
 
 ### OverAnim
 
@@ -79,8 +79,8 @@ Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master
 | --- | --- | --- | --- | --- | --- |
 | Spring Position | `bSpringPosition` | `true` | position spring 채널을 활성화합니다. | 항상 | 꺼지면 Position 하위 속성은 비활성 상태가 되며 Signal도 지원되지 않습니다. |
 | Simulation Space | `PositionSimulationSpace` | `Parent` | position spring을 `Parent`, `Component`, `World` 기준 중 하나에서 계산합니다. | `Spring Position`이 켜짐; 꺼지면 read-only | Position channel만 사용합니다. |
-| Follow Speed | `PositionFollowSpeed` | `2.0`; `0` 이상 UI 범위 `0.1`–`10.0` | position target을 따라가는 속도입니다. 낮을수록 지연이 커집니다. | `Spring Position`이 켜짐; 꺼지면 read-only | runtime validation은 유한한 `0` 초과 값을 요구합니다. `Lag` Macro가 이 값을 반비례 변경합니다. |
-| Bounciness | `PositionBounciness` | `0.3`; `0`–`1` | position channel의 overshoot·wobble 양입니다. | `Spring Position`이 켜짐; 꺼지면 read-only | `Bounce` Macro가 이 값을 additive 변경합니다. |
+| Follow Speed | `PositionFollowSpeed` | `2.0`; `0` 이상 UI 범위 `0.1`–`10.0` | position target을 따라가는 속도입니다. 낮을수록 지연이 커집니다. | `Spring Position`이 켜짐; 꺼지면 read-only | runtime validation은 유한한 `0` 초과 값을 요구합니다. Simple에서는 `SimpleLag`가 클래스 기본값으로부터 별도 해석합니다. |
+| Bounciness | `PositionBounciness` | `0.3`; `0`–`1` | position channel의 overshoot·wobble 양입니다. | `Spring Position`이 켜짐; 꺼지면 read-only | Simple에서는 `SimpleBounce`가 클래스 기본값으로부터 별도 해석합니다. |
 
 ### OverAnim | Rotation
 
@@ -105,7 +105,7 @@ Asset Editor의 기본 `Simple` 레이아웃은 `Macro`와 자산 공통 `Master
 | UI 이름 | C++ 속성 | 기본값 / 단위 / 범위 | 영향 | 표시 조건 | 연동 |
 | --- | --- | --- | --- | --- | --- |
 | Preserve Bone Length | `bPreserveBoneLength` | `false` | 각 simulated child가 현재 animation segment length를 유지하도록 position output을 제약합니다. | `Spring Position`이 켜짐 | Signal impulse나 낮은 follow speed로 joint가 늘어나는 것을 제한합니다. |
-| Enable Output Limits | `bEnableOutputLimits` | `false` | final per-bone / chain-wide guard를 활성화합니다. | 항상 | root-to-tip influence 적용 후 limit이 적용됩니다. 켜야 아래 limit과 `Range` Macro가 의미를 가집니다. |
+| Enable Output Limits | `bEnableOutputLimits` | `false` | final per-bone / chain-wide guard를 활성화합니다. | 항상 | root-to-tip influence 적용 후 limit이 적용됩니다. 켜야 아래 limit과 `SimpleRange`가 의미를 가집니다. |
 | Max Position Offset | `MaxPositionOffset` | `20 cm`; 최소 `0`, UI 상한 `100 cm` | parent-propagated animation target으로부터 position offset의 상한입니다. | `Enable Output Limits` 및 `Spring Position`이 모두 켜짐 | `0`이면 이 limit을 사용하지 않습니다. `Range`가 비율 변경합니다. |
 | Max Rotation Offset | `MaxRotationOffsetDegrees` | `60°`; `0`–`180°` | control bone 하나의 rotation lag 상한입니다. | `Enable Output Limits` 및 `Spring Rotation`이 모두 켜짐 | `0`이면 per-bone rotation limit을 사용하지 않습니다. `Max Chain Rotation Budget`과 함께 작동합니다. |
 | Max Chain Rotation Budget | `MaxChainRotationDegrees` | `120°`; `0`–`360°` | 모든 control bone에 누적된 rotation lag 상한입니다. | `Enable Output Limits` 및 `Spring Rotation`이 모두 켜짐 | `0`이면 chain-wide limit을 사용하지 않습니다. `Range`가 `Max Rotation Offset`과 함께 변경합니다. |
@@ -139,7 +139,7 @@ Response request는 다음 조건을 모두 충족해야 합니다.
 ### 성능 특성
 
 - Spring state와 output transform은 `ControlBones` 및 전파 대상 control point마다 계산됩니다. control bone 수와 `Propagate To Descendants`가 영향을 받는 control point 수를 늘립니다.
-- Position, Rotation, Scale 중 꺼진 채널은 해당 채널의 Spring 계산과 Macro 변경 대상에서 제외됩니다.
+- Position, Rotation, Scale 중 꺼진 채널은 해당 채널의 Spring 계산과 Simple knob 해석 대상에서 제외됩니다.
 
 ### Validation 및 비활성 조건
 
