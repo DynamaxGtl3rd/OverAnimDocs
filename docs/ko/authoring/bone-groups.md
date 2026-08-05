@@ -5,15 +5,20 @@ Bone Group(본 그룹)은 OverAnim에서 변형 범위를 정하는 Region(리�
 ## Bone Group 만들기
 
 1. `Bone Groups`에서 그룹을 추가하거나 기본 그룹 이름을 바꿉니다.
+
+    ![Bone Group 추가와 이름 지정](../../assets/images/bone-group-step-01-add-group.png)
+
 2. 그룹 행의 `Edit Bones`를 엽니다.
+
+    ![선택한 Bone Group의 Edit Bones 열기](../../assets/images/bone-group-step-02-open-edit-bones.png)
+
 3. 영역에 포함할 본을 선택합니다.
+
+    ![Region에 포함할 Bone 선택](../../assets/images/bone-group-step-03-select-bones.png)
+
 4. `Save`로 선택을 반영합니다.
 
-![Bone Group 추가와 이름 지정](../../assets/images/bone-group-step-01-add-group.png)
-
-![선택한 Bone Group의 Edit Bones 열기](../../assets/images/bone-group-step-02-open-edit-bones.png)
-
-![Region Bone 선택 후 저장](../../assets/images/bone-group-step-03-select-and-save-bones.png)
+    ![선택한 Bone을 Bone Group에 저장](../../assets/images/bone-group-step-04-save-bones.png)
 
 `Edit Bones`에서의 기본 조작은 다음과 같습니다.
 
