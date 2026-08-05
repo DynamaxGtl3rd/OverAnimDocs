@@ -20,3 +20,10 @@
 .md-typeset code {
   border-radius: 0.18rem;
 }
+
+/* Keep collapsible sidebar levels visually distinct on desktop. */
+@media screen and (min-width: 45em) {
+  .md-sidebar--primary .md-nav__item--nested > .md-nav > .md-nav__list {
+    margin-left: 0.35rem;
+  }
+}

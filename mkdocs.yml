@@ -13,7 +13,6 @@ theme:
   language: ko
   features:
     - navigation.tabs
-    - navigation.sections
     - navigation.indexes
     - navigation.top
     - search.suggest
