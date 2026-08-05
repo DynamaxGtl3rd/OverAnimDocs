@@ -17,7 +17,6 @@
 ## 적용 애니메이션 범위
 
 `Applied Animations`는 선택적 allow-list입니다.
-![Uploading asset_animation_setting.png…]()
 - 비어 있으면 에셋은 모든 애니메이션에 적용될 수 있습니다.
 - 값이 있으면 지정한 애니메이션에서만 Activation Window가 적용됩니다.
 - `Scope Activation Channel`은 allow-list에서 생성되는 Activation Window에 사용할 선택적 채널 이름입니다.
