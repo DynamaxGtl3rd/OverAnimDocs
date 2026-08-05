@@ -4,10 +4,6 @@ Module Stack(모듈 스택)은 선택한 Bone Group에 실제 변형을 쌓는 �
 
 ![Add Module 메뉴](../../assets/images/module-stack-add-menu.png)
 
-![선택한 Bone Group의 Module Stack](../../assets/images/bone-group-module-stack.png)
-
-*실제 `RightArmAction` Bone Group을 선택한 Asset Editor입니다. Module Stack은 Phase별로 구분되며, 현재 에셋의 `missing Module entry` 표시는 Validate가 보고하는 상태 검사 항목입니다.*
-
 ## Module 분류와 순서
 
 | Phase | 모듈 | 목적 |

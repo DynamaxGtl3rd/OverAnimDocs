@@ -3,10 +3,16 @@
 ## Editor에서 활성화
 
 1. Unreal Editor에서 **Edit > Plugins**를 엽니다.
+
+    ![Edit 메뉴에서 Plugin Browser 열기](../../assets/images/enable-plugin-step-01-plugin-browser.png)
+
 2. `Animation` 카테고리에서 `OverAnim`을 찾습니다.
+
+    ![Animation 카테고리에서 OverAnim 찾기](../../assets/images/enable-plugin-step-02-find-overanim.png)
+
 3. 플러그인을 활성화하고 Editor를 재시작합니다.
 
-![OverAnim 플러그인 활성화 위치](../../assets/images/enable-plugin-step-01-plugin-browser.png)
+    ![OverAnim 활성화 후 Editor 재시작](../../assets/images/enable-plugin-step-03-enable-and-restart.png)
 
 프로젝트에 플러그인을 직접 포함하는 경우에는 `Plugins/OverAnim/OverAnim.uplugin`이 프로젝트의 플러그인 검색 경로 아래에 있어야 합니다.
 
@@ -15,10 +21,16 @@
 활성화된 뒤 Content Browser에서 다음을 확인합니다.
 
 1. **Add(+) > Over Animation > OverAnim Mesh Deformer**로 에셋을 만들 수 있습니다.
+
+    ![OverAnim Mesh Deformer 에셋 생성](../../assets/images/enable-check-step-01-create-asset.png)
+
 2. 생성한 에셋을 열면 전용 Asset Editor에 `Asset Setup`, `Bone Groups`, `Module Stack` 패널이 보입니다.
+
+    ![생성한 에셋의 전용 Asset Editor 확인](../../assets/images/enable-check-step-02-open-asset-editor.png)
+
 3. Actor의 Components 패널에서 `Over Anim Component`를 추가할 수 있습니다.
 
-![OverAnim Mesh Deformer 에셋 생성 메뉴](../../assets/images/enable-plugin-step-02-create-asset-menu.png)
+    ![Actor에 Over Anim Component 추가](../../assets/images/enable-check-step-03-add-component.png)
 
 !!! tip "문제가 있을 때"
     항목이 나타나지 않으면 Plugin Browser에서 상태를 다시 확인하고, 프로젝트 파일을 다시 생성하거나 Editor를 재시작한 뒤 확인하세요. 런타임 설치 오류는 [대표 오류와 제한 사항](../quality/troubleshooting.md)도 참고하세요.
