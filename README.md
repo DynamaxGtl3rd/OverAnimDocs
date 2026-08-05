@@ -1,16 +1,16 @@
-# OverAnim 사용자 문서 사이트
+# OverAnim Documentation Site
 
-[OverAnim 사용자 문서 바로가기](https://dynamaxgtl3rd.github.io/OverAnimDocs/)
+[Open OverAnim Documentation](https://dynamaxgtl3rd.github.io/OverAnimDocs/)
 
 이 저장소는 `OverAnim` Unreal Engine 플러그인의 사용자 문서 원본과 GitHub Pages 배포 설정을 포함합니다.
 로컬 빌드 결과는 버전 관리하지 않는 `site/` 폴더에 생성됩니다.
 
 ## 언어 정책
 
-- 현재 기본 경로(`/`)는 한국어입니다.
+- 기본 경로(`/`)는 영어이며 한국어 문서는 `/ko/`에서 제공합니다.
+- 문서 상단의 언어 전환 메뉴에서 현재 페이지의 영어/한국어 버전으로 이동할 수 있습니다.
 - 플러그인 UI, Blueprint 노드, C++ 타입, 속성명은 번역하지 않습니다.
-- 영어 번역은 `docs/en/`에 같은 파일 구조로 추가한 뒤 `mkdocs.yml`의 `en.build`를 `true`로 바꾸면 `/en/`에 생성됩니다.
-- 영어가 완성되기 전까지는 한국어 원본만 빌드합니다.
+- 영어 원본은 `docs/en/`, 한국어 번역본은 `docs/ko/`에 같은 파일 구조로 보관합니다.
 
 ## Windows에서 미리 보기와 빌드
 
