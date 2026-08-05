@@ -14,9 +14,13 @@ Timeline에서는 재생, 스텝, Loop, 속도를 조절할 수 있습니다. Pa
 
 Viewport Show 메뉴에서는 `Selected Squash Span`, `Bone Stats`, `Camera Readability Preview`, `Camera Readability Debug`가 특히 유용합니다. `Camera Readability Preview`는 에셋을 수정하거나 실제 변형을 생성하지 않는 Preview 전용 기능입니다.
 
+![Preview Toolbar와 Viewport Show 메뉴](../../assets/images/preview-validation-step-01-preview-toolbar.png)
+
 ## Status
 
 `Status`는 실시간 구조·속성 검사를 보여줍니다. 각 행에는 error 또는 warning 아이콘이 표시되며, 문제 행을 클릭하면 해당 Bone Group, Module 또는 Response Rule과 관련 속성으로 이동합니다.
+
+![Status 문제 선택과 대상 속성 이동](../../assets/images/preview-validation-step-02-status-issue.png)
 
 대표적으로 다음을 확인합니다.
 
@@ -34,6 +38,8 @@ Viewport Show 메뉴에서는 `Selected Squash Span`, `Bone Stats`, `Camera Read
 ## Validate
 
 `Validate`는 Preview Mesh를 사용해 전체 계약 검증을 실행하고 결과를 Output Log와 Status 목록에 반영합니다. Status의 issue를 선택하면 Module Details 또는 Response Rules 패널로 이동하고 대상 속성을 강조합니다.
+
+![Validate 실행 후 Status와 Output Log](../../assets/images/preview-validation-step-03-validation-result.png)
 
 | 상태 | 우선 조치 |
 | --- | --- |

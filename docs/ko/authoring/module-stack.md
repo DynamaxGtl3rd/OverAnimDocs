@@ -19,6 +19,8 @@ Module Stack(모듈 스택)은 선택한 Bone Group에 실제 변형을 쌓는 �
 
 `Phase Order`는 같은 Phase 안의 평가 순서입니다. Starting Pose, Anticipation, Action 같은 Automatic Motion 단계 자체를 고르는 값은 아닙니다. 모듈의 드래그 순서 변경은 같은 Phase 안에서만 가능합니다.
 
+![같은 Phase 안에서 Module 순서 변경](../../assets/images/module-stack-step-03-reorder-module.png)
+
 ## 공통 Module 속성
 
 - `Module Name`: Region 안에서 고유해야 합니다.
