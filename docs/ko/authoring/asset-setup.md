@@ -2,6 +2,8 @@
 
 `Asset Setup`은 에셋이 어떤 Skeleton과 Mesh에 적용될 수 있는지를 정의하는 출발점입니다.
 
+![Asset Setup 패널 전체 화면](../../assets/images/asset-setup-overview.png)
+
 ## 필수 항목
 
 | 항목 | 설명 |
@@ -9,10 +11,6 @@
 | `Target Skeleton` | 이 에셋이 대상으로 삼는 Skeleton입니다. 런타임 Target Mesh의 Skeleton과 같아야 합니다. |
 | `Preview Mesh` | Asset Editor에서 변형 결과를 확인할 Skeletal Mesh입니다. `Validate`의 전체 검증에도 필요합니다. |
 | `Preview Animation` | Preview에서 재생할 Animation Asset입니다. 선택하지 않아도 에셋 저작은 가능하지만 모션 기반 효과 확인은 제한됩니다. |
-
-![Preview Mesh가 없을 때의 상태](../../assets/images/asset-editor-preview-mesh-missing.png)
-
-*Viewport 상단에 `Result Blocked: Preview Mesh is not assigned`가 보이면 `Preview Mesh`를 먼저 설정해야 합니다.*
 
 ## 적용 애니메이션 범위
 

@@ -27,10 +27,6 @@ OverAnim은 Skeletal Mesh에 **저작 가능한 과장 변형**을 추가하는 
 
 ## Asset Editor 한눈에 보기
 
-![Preview Mesh가 없을 때의 Asset Editor 상태](../assets/images/asset-editor-preview-mesh-missing.png)
-
-*`Asset Setup`, `Bone Groups`, `Module Stack`, Preview viewport와 `Validate`를 한 화면에서 확인할 수 있습니다. Preview Mesh를 아직 정하지 않은 상태에서는 Result가 차단됩니다.*
-
 `Simple` 레이아웃에서는 핵심 패널을 표시합니다. `Response Rules`, `Motion Analyzer`, `Status` 패널은 상단의 `Panels` 메뉴에서 열 수 있습니다.
 
 기능 설명은 [소개](getting-started/overview.md)에서, 식별자·속성·함수 계약은 [API Reference](api/index.md)에서 확인합니다.
