@@ -12,6 +12,45 @@
   letter-spacing: -0.025em;
 }
 
+/* Separate long Manual and API pages into Unity-style visual sections. */
+.md-typeset h2 {
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 1rem;
+  margin-top: 2.8rem;
+  padding-bottom: 0.45rem;
+}
+
+.md-typeset h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.7rem;
+  margin-top: 1.9rem;
+}
+
+/* Give API member lists a distinct header and stronger row rhythm. */
+.md-typeset table:not([class]) {
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset table:not([class]) thead {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset table:not([class]) th {
+  font-weight: 700;
+}
+
+.md-typeset table:not([class]) tbody tr:not(:last-child) td {
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+/* API declarations read as signature blocks instead of body text. */
+.md-typeset pre > code {
+  border-left: 0.16rem solid var(--md-primary-fg-color);
+}
+
 .md-typeset .admonition,
 .md-typeset details {
   border-radius: 0.35rem;
