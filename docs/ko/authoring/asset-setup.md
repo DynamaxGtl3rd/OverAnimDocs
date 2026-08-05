@@ -1,4 +1,4 @@
-<img width="1919" height="1156" alt="asset_animation_setting" src="https://github.com/user-attachments/assets/897ddac5-ad0b-47ae-a5ba-4cbedd9d1c48" /># Asset Setup
+ Asset Setup
 
 `Asset Setup`은 에셋이 어떤 Skeleton과 Mesh에 적용될 수 있는지를 정의하는 출발점입니다.
 
@@ -16,12 +16,16 @@
 
 ## 적용 애니메이션 범위
 
+![적용하고자 하는 Animation Setting ](../../assets/images/asset_animation_setting.png)
+
+
 `Applied Animations`는 선택적 allow-list입니다.
 - 비어 있으면 에셋은 모든 애니메이션에 적용될 수 있습니다.
 - 값이 있으면 지정한 애니메이션에서만 Activation Window가 적용됩니다.
 - `Scope Activation Channel`은 allow-list에서 생성되는 Activation Window에 사용할 선택적 채널 이름입니다.
 
 특정 공격 Montage에만 효과를 붙일 때는 allow-list와 `AnimNotifyState_OverAnimActivationWindow`를 함께 사용하면 의도를 명확히 할 수 있습니다.
+
 
 ## 전역 강도와 합성
 
