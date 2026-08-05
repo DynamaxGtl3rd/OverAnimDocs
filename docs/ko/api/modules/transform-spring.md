@@ -2,35 +2,11 @@
 
 `UOverAnimTransformSpringModule`은 선택한 guide bone의 Position, Rotation, Scale에 지연·overshoot·settle을 적용하는 Dynamics Phase 모듈입니다. 설정은 `OverAnimation/Asset/OverAnimModule.h`에 선언되어 있으며, 이 페이지는 OverAnim `0.1.0 Beta` / UE 5.8 기준입니다.
 
-## 목적
+## **목적**
 
 애니메이션의 목표 transform을 즉시 따라가지 않도록 하여, 선택한 bone에 남은 관성·되튐·정착 동작을 만듭니다. Position, Rotation, Scale 채널은 서로 독립적으로 활성화하고 각각의 simulation space, follow speed, bounciness를 가집니다.
 
-## 실행·Response 호환성
-
-| 항목 | 동작 |
-| --- | --- |
-| Module Phase | `Dynamics` |
-| Signal 지원 | `Spring Position`이 켜져 있을 때만 지원합니다. Rotation 또는 Scale만 켠 경우에는 Response Rule이 이 모듈을 대상으로 할 수 없습니다. |
-| Response Mode | `Pulse`, `Sustained`를 지원합니다. |
-| Automatic Six-Stage Motion | `Sustained` + `AutomaticMotionPhase` 조합만 지원합니다. 기본 stage coverage는 Anticipation 비활성, Action `0.65`, Overshoot `1.0`, Recoil `0.35`, Settle `0.1`이며 timing role은 `Dynamics`입니다. |
-| Response parameter type | `FOverAnimSpringResponseParameters` |
-
-`Pulse`는 방향을 가진 일회성 linear impulse이고, Automatic Six-Stage Motion의 `Sustained`는 terminal `ControlBones`에 연속 target offset을 제출합니다. 일반 `Sustained` response는 이 모듈에서 허용되지 않습니다.
-
-## 공개 Enum
-
-### `EOverAnimSpringSimulationSpace`
-
-`PositionSimulationSpace`, `RotationSimulationSpace`, `ScaleSimulationSpace`가 각각 독립적으로 사용하는 `BlueprintType` enum입니다. 세 채널이 같은 값을 공유할 필요는 없으며, 선택값은 해당 채널의 spring state를 적분하고 결과를 다시 component transform으로 돌리는 기준을 바꿉니다.
-
-| C++ 값 | Editor UI | 의미 |
-| --- | --- | --- |
-| `Parent` | `Parent` | 현재 control point의 parent transform에 상대적인 좌표에서 spring을 계산합니다. parent control point가 없으면 component-space transform을 그대로 사용합니다. |
-| `Component` | `Component` | Skeletal Mesh Component 좌표에서 spring을 계산합니다. parent-relative 변환이나 component의 world transform을 별도로 합성하지 않습니다. |
-| `World` | `World` | component-space transform에 현재 component world transform을 합성한 world 좌표에서 spring을 계산하고, 출력 시 다시 component 좌표로 변환합니다. |
-
-## Details 레이아웃
+## **Details 레이아웃**
 
 `Simple`은 `SimpleLag`, `SimpleBounce`, `SimpleRange`와 자산 공통 `Master Effect Intensity`를 표시합니다. 아래 나머지 표는 `Details`에서 표시되는 실제 category 순서입니다. 두 레이아웃은 서로의 값을 변경하지 않으며 런타임은 에셋의 `TuningSource`가 선택한 세트를 사용합니다.
 
@@ -111,7 +87,31 @@
 | Max Chain Rotation Budget | `MaxChainRotationDegrees` | `120°`; `0`–`360°` | 모든 control bone에 누적된 rotation lag 상한입니다. | `Enable Output Limits` 및 `Spring Rotation`이 모두 켜짐 | `0`이면 chain-wide limit을 사용하지 않습니다. `Range`가 `Max Rotation Offset`과 함께 변경합니다. |
 | Max Scale Deviation | `MaxScaleDeviation` | `0.5`; 최소 `0`, UI 상한 `2.0` | animation target scale의 각 축에서 허용할 절대 변화량입니다. | `Enable Output Limits` 및 `Spring Scale`이 모두 켜짐 | `0`이면 scale limit을 사용하지 않습니다. `Range`가 비율 변경합니다. |
 
-## Response Rule 파라미터와 입력 조건
+## **실행·Response 호환성**
+
+| 항목 | 동작 |
+| --- | --- |
+| Module Phase | `Dynamics` |
+| Signal 지원 | `Spring Position`이 켜져 있을 때만 지원합니다. Rotation 또는 Scale만 켠 경우에는 Response Rule이 이 모듈을 대상으로 할 수 없습니다. |
+| Response Mode | `Pulse`, `Sustained`를 지원합니다. |
+| Automatic Six-Stage Motion | `Sustained` + `AutomaticMotionPhase` 조합만 지원합니다. 기본 stage coverage는 Anticipation 비활성, Action `0.65`, Overshoot `1.0`, Recoil `0.35`, Settle `0.1`이며 timing role은 `Dynamics`입니다. |
+| Response parameter type | `FOverAnimSpringResponseParameters` |
+
+`Pulse`는 방향을 가진 일회성 linear impulse이고, Automatic Six-Stage Motion의 `Sustained`는 terminal `ControlBones`에 연속 target offset을 제출합니다. 일반 `Sustained` response는 이 모듈에서 허용되지 않습니다.
+
+## **공개 Enum**
+
+### `EOverAnimSpringSimulationSpace`
+
+`PositionSimulationSpace`, `RotationSimulationSpace`, `ScaleSimulationSpace`가 각각 독립적으로 사용하는 `BlueprintType` enum입니다. 세 채널이 같은 값을 공유할 필요는 없으며, 선택값은 해당 채널의 spring state를 적분하고 결과를 다시 component transform으로 돌리는 기준을 바꿉니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `Parent` | `Parent` | 현재 control point의 parent transform에 상대적인 좌표에서 spring을 계산합니다. parent control point가 없으면 component-space transform을 그대로 사용합니다. |
+| `Component` | `Component` | Skeletal Mesh Component 좌표에서 spring을 계산합니다. parent-relative 변환이나 component의 world transform을 별도로 합성하지 않습니다. |
+| `World` | `World` | component-space transform에 현재 component world transform을 합성한 world 좌표에서 spring을 계산하고, 출력 시 다시 component 좌표로 변환합니다. |
+
+## **Response Rule 파라미터와 입력 조건**
 
 Response Rule의 `Module Response at 100%`에는 `FOverAnimSpringResponseParameters`가 사용됩니다.
 
@@ -128,7 +128,7 @@ Response request는 다음 조건을 모두 충족해야 합니다.
 - Signal의 `DirectionWS`는 NaN이 아니고 정규화 후 0 vector가 아니어야 합니다. Contact point나 contact normal은 요구하지 않습니다.
 - `Pulse` 이외의 요청은 Automatic Six-Stage Motion의 `Sustained`여야 합니다. 그 경우 `PhaseTargetOffsetRatio`는 `0`–`0.5`여야 합니다.
 
-## 제한·성능·Validation
+## **제한·성능·Validation**
 
 ### 안전 제한
 

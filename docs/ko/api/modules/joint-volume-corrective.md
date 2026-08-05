@@ -4,21 +4,11 @@
 > **헤더:** `OverAnimation/Asset/OverAnimModule.h`  
 > **실행 Phase:** `Shape`
 
-## 목적
+## **목적**
 
 `Joint Volume Corrective`는 강한 skeletal 또는 Shape 변형 뒤에 굽혀진 관절의 안쪽 crease와 바깥 silhouette의 표면 volume을 보정하는 Shape 모듈입니다. 관절 hierarchy를 바꾸지 않으며, reference pose 대비 추가 bend angle이 설정한 구간에 들어갈 때만 보정을 만듭니다.
 
-## 실행·Signal·Response 범위
-
-| 항목 | 동작 |
-| --- | --- |
-| Phase | `Shape` |
-| Signal | 지원하지 않습니다. |
-| Response Mode | Module Response parameter struct가 없으며 Response Rule target이 될 수 없습니다. |
-| Automatic Six-Stage Motion | 호환되지 않습니다. base automatic-response 검사에서 Signal을 지원하지 않는 module로 거부됩니다. |
-| 구동 방식 | 매 frame의 current joint frame과 reference joint frame을 비교하는 procedural correction입니다. |
-
-## Details 속성
+## **Details 속성**
 
 `Module ID`, `Module Name`, `Enabled`, `Order Within Module Phase`는 Details customization에서 숨겨집니다. `Input Composition`은 상속된 Details 노출 속성입니다.
 
@@ -66,11 +56,21 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 | --- | --- | --- | --- |
 | `Input Composition` | `CompositionMode` | `Re-Skinning` | 이 모듈 constructor가 설정하는 기본값입니다. `Re-Skinning`은 현재 control-point transform을 기준으로 module을 평가합니다. |
 
-## Response Rule과 Signal 입력
+## **실행·Signal·Response 범위**
+
+| 항목 | 동작 |
+| --- | --- |
+| Phase | `Shape` |
+| Signal | 지원하지 않습니다. |
+| Response Mode | Module Response parameter struct가 없으며 Response Rule target이 될 수 없습니다. |
+| Automatic Six-Stage Motion | 호환되지 않습니다. base automatic-response 검사에서 Signal을 지원하지 않는 module로 거부됩니다. |
+| 구동 방식 | 매 frame의 current joint frame과 reference joint frame을 비교하는 procedural correction입니다. |
+
+## **Response Rule과 Signal 입력**
 
 이 모듈은 `SupportsSignals()`를 override하지 않아 `false`이며, `GetResponseParameterStruct()`도 제공하지 않습니다. 따라서 `Response Rule`의 `Module Response at 100%`에 대응하는 module-specific Details 필드가 없고, Signal의 magnitude·direction·contact data는 이 모듈의 activation에 사용되지 않습니다.
 
-## 안전·성능·검증
+## **안전·성능·검증**
 
 - chain 해석은 `Joint Bone`, immediate `Parent Bone`, direct `Child Bone`을 모두 Target Skeleton과 resolved Region에서 찾습니다. 명시 parent/child가 skeleton 관계에 맞지 않거나 Region 밖이면 effect를 만들지 않습니다.
 - current와 reference joint frame 모두에서 parent/child segment 길이가 finite이고 0보다 커야 합니다. frame을 만들 수 없거나 inside direction이 zero이면 effect proxy를 만들지 않습니다.

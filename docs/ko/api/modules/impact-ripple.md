@@ -1,6 +1,6 @@
 # Impact Ripple
 
-## 목적
+## **목적**
 
 `UOverAnimImpactRippleModule`은 gameplay contact point와 normal에서 시작해 표면을 가로질러 이동하는 압축(compression)·전단(shear) 파동을 만드는 `Offset / Smear` 모듈입니다.
 
@@ -10,19 +10,7 @@
 - **기본 Input Composition:** `Additive Offset`
 - **기본 Phase 순서:** `10` (동일 Phase 내 실행 순서; Details에서는 숨김)
 
-## 실행·Signal·Response 범위
-
-| 항목 | 지원 내용 |
-| --- | --- |
-| Signal | gameplay contact Signal만 사용합니다. |
-| Response Mode | `Pulse`만 지원합니다. `Sustained`는 지원하지 않습니다. |
-| Response Parameters | `FOverAnimImpactRippleResponseParameters` |
-| Automatic Six-Stage Motion | 지원하지 않습니다. 이 모듈은 gameplay contact point와 normal이 필요합니다. |
-| 필수 Signal 데이터 | `bHasContactPoint`, `bHasContactNormal`, 유효한 contact point·0이 아닌 normal. `Contact Bone Name`은 선택 사항이지만 유효하면 파동을 bone에 고정합니다. |
-
-`Submit OverAnim Impact Signal`, Hit Result, Collision, Trace/Point/Radial Damage 계열이 contact 데이터를 포함하는 Signal 경로입니다. `Pulse` 이외의 Response Mode는 모듈에서 거부됩니다.
-
-## Simple과 Details 공통
+## **Simple과 Details 공통**
 
 `Module Id`, `Module Name`, 활성 상태 및 `Order Within Module Phase`는 Module Stack에서 관리되므로 이 Details 레퍼런스에는 포함하지 않습니다.
 
@@ -49,7 +37,7 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 | `SimpleSnap` | `CompressionTravelTime`, `DampingRate` | travel time에는 역비율, damping에는 정비율을 적용합니다. |
 | `SimpleFocus` | `WaveWidthRatio`, `OscillationCycles` | wave width에는 역비율, cycle 수에는 정비율을 적용합니다. |
 
-## Details: Ripple
+## **Details: Ripple**
 
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 영향과 관계 |
 | --- | --- | --- | --- |
@@ -65,7 +53,7 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 
 `Shear Speed Ratio`, `Wave Width`, `Surface Depth`, `Damping Rate`, `Oscillation Cycles`는 Advanced Display 속성입니다. Advanced Display는 숨기기만 하며 runtime 동작이나 유효성 조건을 바꾸지 않습니다.
 
-## Details: Safety
+## **Details: Safety**
 
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 영향 |
 | --- | --- | --- | --- |
@@ -73,7 +61,19 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. 런타임이 Simple 
 
 `4`는 전역 최대치(`GOverAnimMaximumImpactRipples`)이므로 더 큰 값을 직렬화해도 runtime에서는 4로 제한됩니다.
 
-## Response Rule 파라미터와 Signal 조건
+## **실행·Signal·Response 범위**
+
+| 항목 | 지원 내용 |
+| --- | --- |
+| Signal | gameplay contact Signal만 사용합니다. |
+| Response Mode | `Pulse`만 지원합니다. `Sustained`는 지원하지 않습니다. |
+| Response Parameters | `FOverAnimImpactRippleResponseParameters` |
+| Automatic Six-Stage Motion | 지원하지 않습니다. 이 모듈은 gameplay contact point와 normal이 필요합니다. |
+| 필수 Signal 데이터 | `bHasContactPoint`, `bHasContactNormal`, 유효한 contact point·0이 아닌 normal. `Contact Bone Name`은 선택 사항이지만 유효하면 파동을 bone에 고정합니다. |
+
+`Submit OverAnim Impact Signal`, Hit Result, Collision, Trace/Point/Radial Damage 계열이 contact 데이터를 포함하는 Signal 경로입니다. `Pulse` 이외의 Response Mode는 모듈에서 거부됩니다.
+
+## **Response Rule 파라미터와 Signal 조건**
 
 Response Rule의 Module Parameters는 `FOverAnimImpactRippleResponseParameters`입니다.
 
@@ -91,7 +91,7 @@ Response Rule의 Module Parameters는 `FOverAnimImpactRippleResponseParameters`�
 
 `Contact Bone Name`이 비어 있으면 contact frame은 component space에 고정됩니다. 유효한 bone 이름이 있으면 contact point/normal을 그 bone local space에 저장해 이후 pose 변화에 따라 함께 움직입니다. 지정한 bone이 mesh에 없으면 요청은 거부됩니다.
 
-## 제한 사항과 성능
+## **제한 사항과 성능**
 
 - Automatic Six-Stage Motion은 사용할 수 없습니다. 이 모듈의 자동 단계 생성은 명시적으로 거부됩니다.
 - `Pulse` 전용입니다. `Sustained` Response Rule은 호환되지 않습니다.

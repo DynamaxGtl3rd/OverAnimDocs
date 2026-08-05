@@ -2,44 +2,11 @@
 
 `UOverAnimBoneScalerModule`은 bone velocity로 skeletal transform scale을 바꾸는 Dynamics Phase의 advanced module입니다. Target bone의 descendant, socket, attachment 위치까지 영향을 전파할 수 있습니다. 설정은 `OverAnimation/Asset/OverAnimModule.h`에 선언되어 있으며, 이 페이지는 OverAnim `0.1.0 Beta` / UE 5.8 기준입니다.
 
-## 목적
+## **목적**
 
 선택한 bone의 속도를 bone-local scale delta로 변환하고, 그 결과를 target bone transform에 적용합니다. 이 module은 surface displacement가 아니라 skeletal proportion을 변경합니다. `Overwrite Bone Transform`이 켜져 있으면 변경된 parent transform을 descendant control point에 전파합니다.
 
-## 실행·Response 호환성
-
-| 항목 | 동작 |
-| --- | --- |
-| Module Phase | `Dynamics` |
-| Signal 지원 | `Driver Mode`가 `Automatic Motion`이 아닐 때만 지원합니다. |
-| Response Mode | `Pulse`, `Sustained`를 지원합니다. |
-| Automatic Six-Stage Motion | `Sustained` response를 사용합니다. 기본 profile은 Anticipation·Recoil·Settle 비활성, Overshoot strength `0.25`이며 Action은 기본 `1.0`을 유지합니다. timing role은 `Shape`입니다. |
-| Response parameter type | `FOverAnimBoneScalerResponseParameters` |
-
-`Automatic Motion`은 velocity-derived scale을 response 없이 사용합니다. `Signal Gated Motion`은 active response weight를 velocity-derived scale multiplier로 사용하고, `Automatic + Signal Boost`는 그 multiplier를 기존 `1`에 더합니다.
-
-## 공개 Enum
-
-### `EOverAnimProceduralMotionDriverMode`
-
-`DriverMode`가 사용하는 `BlueprintType` enum입니다. velocity-derived scale과 Signal Response weight의 결합 방식을 정합니다.
-
-| C++ 값 | Editor UI | 의미 |
-| --- | --- | --- |
-| `MotionOnly` | `Automatic Motion` | velocity-derived scale만 사용합니다. `SupportsSignals()`가 거짓이므로 Response 요청을 수락하지 않습니다. |
-| `SignalGatedMotion` | `Signal Gated Motion` | velocity-derived scale에 active response weight를 곱합니다. response가 없으면 output multiplier는 0입니다. |
-| `MotionWithSignalBoost` | `Automatic + Signal Boost` | velocity-derived scale을 유지하고 active response weight를 기본 multiplier 1에 더합니다. |
-
-### `EOverAnimTransformBufferSpace`
-
-`VelocitySpace`가 재사용하는 `BlueprintType` enum입니다. 이름은 transform buffer에도 쓰이지만 Bone Scaler에서는 source bone velocity의 측정 기준을 정합니다.
-
-| C++ 값 | Editor UI | 의미 |
-| --- | --- | --- |
-| `Local` | `Component Space` | 현재 control point의 component-space linear velocity를 사용합니다. |
-| `World` | `World Space` | 현재·이전 component world transform에서 world velocity를 계산한 뒤 component space로 되돌립니다. `bUseComponentScale`이 그 변환에서 scale을 반영할지 정합니다. |
-
-## Details 레이아웃
+## **Details 레이아웃**
 
 `Simple`은 `SimpleStrength`, `SimpleRange`와 자산 공통 `Master Effect Intensity`를 표시합니다. 아래 나머지 표는 `Details`의 실제 category 순서입니다. Simple knob는 Detailed 값을 변경하지 않습니다.
 
@@ -94,7 +61,40 @@
 | Uniform Scale | `bUnifyAxis` | `false` | mask가 켜진 축들의 scale delta를 그중 가장 큰 delta로 통일합니다. | 항상 | `Axis Mask`가 axis별 값을 먼저 만든 뒤 이 옵션이 통일합니다. mask가 `0`인 축에는 delta를 넣지 않습니다. |
 | Max Scale | `MaxScale` | `3.0`; 최소 `0` | final current bone scale의 각 성분 upper cap입니다. | 항상 | runtime은 각 축을 `min(current scale + delta, Max Scale)`로 제한합니다. Simple에서는 `SimpleRange`가 클래스 기본값으로부터 별도 해석합니다. |
 
-## Response Rule 파라미터와 입력 조건
+## **실행·Response 호환성**
+
+| 항목 | 동작 |
+| --- | --- |
+| Module Phase | `Dynamics` |
+| Signal 지원 | `Driver Mode`가 `Automatic Motion`이 아닐 때만 지원합니다. |
+| Response Mode | `Pulse`, `Sustained`를 지원합니다. |
+| Automatic Six-Stage Motion | `Sustained` response를 사용합니다. 기본 profile은 Anticipation·Recoil·Settle 비활성, Overshoot strength `0.25`이며 Action은 기본 `1.0`을 유지합니다. timing role은 `Shape`입니다. |
+| Response parameter type | `FOverAnimBoneScalerResponseParameters` |
+
+`Automatic Motion`은 velocity-derived scale을 response 없이 사용합니다. `Signal Gated Motion`은 active response weight를 velocity-derived scale multiplier로 사용하고, `Automatic + Signal Boost`는 그 multiplier를 기존 `1`에 더합니다.
+
+## **공개 Enum**
+
+### `EOverAnimProceduralMotionDriverMode`
+
+`DriverMode`가 사용하는 `BlueprintType` enum입니다. velocity-derived scale과 Signal Response weight의 결합 방식을 정합니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `MotionOnly` | `Automatic Motion` | velocity-derived scale만 사용합니다. `SupportsSignals()`가 거짓이므로 Response 요청을 수락하지 않습니다. |
+| `SignalGatedMotion` | `Signal Gated Motion` | velocity-derived scale에 active response weight를 곱합니다. response가 없으면 output multiplier는 0입니다. |
+| `MotionWithSignalBoost` | `Automatic + Signal Boost` | velocity-derived scale을 유지하고 active response weight를 기본 multiplier 1에 더합니다. |
+
+### `EOverAnimTransformBufferSpace`
+
+`VelocitySpace`가 재사용하는 `BlueprintType` enum입니다. 이름은 transform buffer에도 쓰이지만 Bone Scaler에서는 source bone velocity의 측정 기준을 정합니다.
+
+| C++ 값 | Editor UI | 의미 |
+| --- | --- | --- |
+| `Local` | `Component Space` | 현재 control point의 component-space linear velocity를 사용합니다. |
+| `World` | `World Space` | 현재·이전 component world transform에서 world velocity를 계산한 뒤 component space로 되돌립니다. `bUseComponentScale`이 그 변환에서 scale을 반영할지 정합니다. |
+
+## **Response Rule 파라미터와 입력 조건**
 
 Response Rule의 `Module Response at 100%`에는 `FOverAnimBoneScalerResponseParameters`가 사용됩니다.
 
@@ -111,7 +111,7 @@ Response request는 다음 조건을 모두 충족해야 합니다.
 
 Automatic Six-Stage Motion response를 만들려면 Module이 활성 상태이고 이름이 있으며, `Driver Mode`가 Signal을 허용하고 `Target Bones`에 `None`이 아닌 bone이 하나 이상 있어야 합니다.
 
-## 제한·성능·Validation
+## **제한·성능·Validation**
 
 ### 안전 제한
 

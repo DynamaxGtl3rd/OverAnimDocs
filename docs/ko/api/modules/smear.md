@@ -1,6 +1,6 @@
 # Smear
 
-## 목적
+## **목적**
 
 `UOverAnimSmearModule`은 Pose History(포즈 기록)와 표면 속도를 이용해, 움직임이 진행된 방향의 메시 표면을 시간차 있게 늘이는 `Offset / Smear` 모듈입니다.
 
@@ -9,19 +9,7 @@
 - **실행 Phase:** `Offset / Smear` (`EOverAnimModulePhase::Smear`)
 - **기본 Input Composition:** `Re-Skinning`
 
-## 실행·Signal·Response 범위
-
-| 항목 | 지원 내용 |
-| --- | --- |
-| Signal | `Driver Mode`가 `Automatic Motion`이 아닐 때만 지원합니다. |
-| Response Mode | `Pulse`, `Sustained` |
-| Response Parameters | `FOverAnimSmearResponseParameters` |
-| Automatic Six-Stage Motion | 조건부 지원합니다. 모듈이 활성화되어 이름을 가지며, Signal을 받는 `Driver Mode`, `Buffer Size >= 2`가 필요합니다. 기본 자동 단계 설정은 `Anticipation`, `Recoil`, `Settle`을 끄고 `Overshoot Strength`를 `0.45`로 둡니다. |
-| Pulse / Sustained 타이밍 | `Driver Mode`가 Signal을 허용하면 둘 다 허용합니다. |
-
-`Automatic Motion`은 Signal 요청을 받지 않습니다. 이 모드에서는 Response Rule이 모듈 인스턴스에 도달해도 거부됩니다.
-
-## Simple과 Details 공통
+## **Simple과 Details 공통**
 
 `Module Id`, `Module Name`, 활성 상태 및 `Order Within Module Phase`는 Module Stack에서 관리되므로 이 Details 레퍼런스에는 포함하지 않습니다. `Input Composition`은 Details에 노출되는 공통 모듈 속성입니다.
 
@@ -44,7 +32,7 @@ Simple knob는 Detailed 값을 수정하지 않습니다. 런타임이 Simple tu
 | `SimpleLength` | `NumFrames` | 클래스 기본 frame 수에 비율을 적용하고 최소 `2`로 반올림합니다. pose 간격용 별도 속성은 없습니다. |
 | `SimpleDensity` | `NoiseDensity` | 클래스 기본 density에 비율을 적용합니다. `bUseNoise == true`일 때만 결과에 사용됩니다. |
 
-## Details: Buffer
+## **Details: Buffer**
 
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 영향과 관계 |
 | --- | --- | --- | --- |
@@ -70,7 +58,7 @@ Simple knob는 Detailed 값을 수정하지 않습니다. 런타임이 Simple tu
 | `SourceAnimationPose` | `Source Animation Pose` | 원본 animation pose와 그로부터 얻은 velocity를 history 입력으로 사용합니다. |
 | `SimulatedGuide` | `Simulated Guide` | 앞 순서 procedural guide 결과와 그 velocity를 history 입력으로 사용합니다. |
 
-## Details: Activation, Smear, Threshold, Noise
+## **Details: Activation, Smear, Threshold, Noise**
 
 | UI 이름 | C++ 속성 | 기본값 / 범위 | 표시 조건 | 영향 |
 | --- | --- | --- | --- | --- |
@@ -89,7 +77,19 @@ Simple knob는 Detailed 값을 수정하지 않습니다. 런타임이 Simple tu
 | `SignalGatedMotion` | Signal Gated Motion | active response envelope가 있을 때만 Smear를 적용합니다. `Pulse`, `Sustained` Response를 지원합니다. |
 | `MotionWithSignalBoost` | Automatic + Signal Boost | procedural Smear를 유지하며 active response가 history 사용량을 가중합니다. `Pulse`, `Sustained` Response를 지원합니다. |
 
-## Response Rule 파라미터와 Signal 조건
+## **실행·Signal·Response 범위**
+
+| 항목 | 지원 내용 |
+| --- | --- |
+| Signal | `Driver Mode`가 `Automatic Motion`이 아닐 때만 지원합니다. |
+| Response Mode | `Pulse`, `Sustained` |
+| Response Parameters | `FOverAnimSmearResponseParameters` |
+| Automatic Six-Stage Motion | 조건부 지원합니다. 모듈이 활성화되어 이름을 가지며, Signal을 받는 `Driver Mode`, `Buffer Size >= 2`가 필요합니다. 기본 자동 단계 설정은 `Anticipation`, `Recoil`, `Settle`을 끄고 `Overshoot Strength`를 `0.45`로 둡니다. |
+| Pulse / Sustained 타이밍 | `Driver Mode`가 Signal을 허용하면 둘 다 허용합니다. |
+
+`Automatic Motion`은 Signal 요청을 받지 않습니다. 이 모드에서는 Response Rule이 모듈 인스턴스에 도달해도 거부됩니다.
+
+## **Response Rule 파라미터와 Signal 조건**
 
 Response Rule의 Module Parameters는 `FOverAnimSmearResponseParameters`입니다.
 
@@ -99,7 +99,7 @@ Response Rule의 Module Parameters는 `FOverAnimSmearResponseParameters`입니�
 
 runtime은 이 파라미터가 유한수이고 `0.0–1.0` 범위인지 확인합니다. 요청 가중치는 `ResolvedMagnitude × Master Effect Intensity × HistoryStrengthAtMax`를 `0.0–1.0`으로 제한한 값입니다.
 
-## 제한 사항과 성능
+## **제한 사항과 성능**
 
 - `Driver Mode == Automatic Motion`이면 `SupportsSignals()`가 거짓이므로 Signal/Response 요청을 거부합니다.
 - Automatic Six-Stage Response는 모듈 활성화, Module Name, Signal 수신 Driver Mode, `Buffer Size >= 2`를 모두 만족해야 생성됩니다.
