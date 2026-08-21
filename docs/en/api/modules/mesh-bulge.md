@@ -60,6 +60,10 @@ Simple values do not modify Detailed fields. Runtime applies these knobs to auth
 | --- | --- | --- | --- |
 | `Bulge Scale` | `BulgeScale` | `1.0`, `>= 0` | Geometric expansion applied after Region mask and Response intensity. `SimpleStrength` always multiplies the final value. |
 | `Distribution Mode` | `DistributionMode` | `Terminal Taper` | `Uniform` applies equal strength throughout; `Terminal Taper` increases along skeleton chain toward focus bone; `Focal` peaks by component-space distance from focus bone. Non-`Uniform` modes deactivate if no valid focus bone resolves. |
+| `Separation Mode` | `SeparationMode` | `None` | Shown when `Distribution Mode = Uniform`. Compensates Uniform self-intersection by translating each part outward before it expands. `None` keeps the previous behavior exactly. `Local Neighbor` pushes each part away from the non-lineal parts touching it. `Anchored` expands the whole Region away from one anchor bone. |
+| `Separation Scale` | `SeparationScale` | `1.0`, unitless, `>= 0`, UI maximum `2.0` | Shown for `Uniform` with `Separation Mode != None`. Multiplies the computed separation distance; `1.0` matches the measured part radius. Raise it when parts still merge, lower it when they visibly pull apart. Simple knobs do not reach this value: separation rides the same gain as the expansion, so `Strength` already scales it. |
+| `Separation Contact Threshold` | `SeparationContactThreshold` | `1.5`, unitless, `>= 1.0`, UI maximum `3.0` | Shown for `Uniform` with `Separation Mode = Local Neighbor`. Two parts count as touching when their centers are closer than this multiple of their combined radii. |
+| `Separation Anchor Bone` | `SeparationAnchorBoneName` | `None` | Shown for `Uniform` with `Separation Mode = Anchored`. Bone the whole Region expands away from. `None` uses the Region motion sample bone. An unresolvable bone records one warning and disables separation only; the module keeps running. |
 | `Focus Bone` | `FocusBoneName` | `None` | Shown when `Distribution Mode != Uniform`. `None` uses the Region motion sample bone resolved from Bone Group. Effect does not run if specified or fallback bone cannot resolve to a control point. |
 | `Focal Radius Calibration Mode` | `FocalRadiusCalibrationMode` | `Character Relative` | Shown for `Focal`. Selects `Character Relative`, `Region Relative`, or `Absolute`, determining visibility of the next two radius fields. |
 | `Focal Radius` | `FocalRadius` | `30.0 cm`, `>= 0.1` | Shown for `Focal` unless calibration is `Region Relative`. `SimpleFocus` inverse ratio is always applied. |
@@ -162,6 +166,16 @@ Simple values do not modify Detailed fields. Runtime applies these knobs to auth
 | `TerminalTaper` | `Terminal Taper` | Profile increasing along skeleton chain toward focus bone. |
 | `Focal` | `Focal` | Component-space distance peak/falloff centered on focus bone; enables focal-radius properties. |
 
+### `EOverAnimMeshBulgeSeparationMode`
+
+`BlueprintType` enum for `SeparationMode`, selecting how Uniform compensates parts that expand into each other. Used only when `DistributionMode = Uniform`.
+
+| C++ value | Editor UI | Meaning |
+| --- | --- | --- |
+| `None` | `None` | No separation. Output is identical to the module before this option existed. |
+| `LocalNeighbor` | `Local Neighbor` | Each part translates away from the non-lineal parts within contact distance, by its own measured radius. Lineal pairs are excluded, so serial chains such as upper arm and forearm are never separated and only topologically branched parts such as fingers are corrected. |
+| `Anchored` | `Anchored` | Each part translates away from the anchor bone by its distance from it. Combined with the expansion this becomes a uniform radial scale of the whole Region around the anchor, so part size does not stay constant. |
+
 ### `EOverAnimMeshBulgeResponse`
 
 `UENUM` for `Response`, selecting final spatial response curve.
@@ -188,5 +202,10 @@ Signal requests require valid Mesh Component, positive finite resolved magnitude
 - `Signal Gated Motion` retains signal-gate motion history based on control-point count and pre-roll length. For automatic motion-phase sustained responses, pre-roll time is calculated from motion-phase tempo.
 - `Simulated Guide Motion` requires sequential geometry input; otherwise upstream procedural Shape input cannot be used consistently.
 - When `Distribution Mode != Uniform`, failure to resolve `Focus Bone` or fallback Region motion sample bone records a warning and deactivates the effect.
+- Separation applies only to `Distribution Mode = Uniform`. `Terminal Taper` and `Focal` ignore the separation properties, and the fields are hidden in Details.
+- Unlike `Focus Bone`, failure to resolve `Separation Anchor Bone` does not deactivate the effect. Separation is a corrective add-on, so the runtime records one warning and disables the correction alone while the module keeps bulging.
+- `Uniform` expands each control point around its scale center, the bind-pose centroid of the vertices that bone skins, rather than around the joint. Separation measures both part radius and part spacing from the same centers.
+- Part radius is a bind-pose RMS distance, so it underestimates the surface radius and is not updated when `Bone Scaler` or an upstream Shape module changes the part at runtime. `Separation Scale` absorbs the constant factor; lower `Separation Contact Threshold` if contact is detected too eagerly.
+- `Local Neighbor` costs `O(N²)` distance tests per control point group each render frame, which is negligible at the usual few dozen bones per group and worth revisiting above roughly 100. It cannot fully separate a symmetric interior part: three equally spaced parts cancel the middle one's direction, halving the correction there. Use `Anchored`, or raise `Separation Scale`, when full separation is required.
 - Collision trigger tests trigger-control-point motion dead zone and performs sphere overlap each fixed step. `Sphere Radius` and channel directly affect collision cost.
 - Runtime does not use `Bulge Scale` below `0`, `Focal Radius` below `0.1 cm`, `Focal Radius Ratio` below `0.01`, or `Distribution Exponent` below `0.1`.
