@@ -12,7 +12,7 @@
 | `Target Skeleton` | `TargetSkeleton` | `None` | 대상 Skeletal Mesh의 Skeleton과 같아야 합니다. 불일치하면 계약 검증과 설치가 실패합니다. |
 | `Applied Animations` | `AppliedAnimations` | 빈 배열 | 비어 있으면 모든 Animation이 허용됩니다. 항목이 있으면 지정 Animation에만 전체 길이 Activation Window가 주입됩니다. |
 | `Scope Activation Channel` | `ScopeActivationChannel` | `None` | `AppliedAnimations`가 만든 Window가 전달하는 선택적 채널입니다. Rule의 `Notify Activation Channel` 필터와만 연결됩니다. |
-| `Master Effect Intensity` | `MasterEffectIntensity` | `1.0`, `0+` · UI 최대 `3` | 에셋의 모든 Module authored strength에 곱해집니다. 모듈의 개별 safety limit은 유지됩니다. `0`이면 기본 스키닝만 실행되고 절차적 Module은 계산하지 않습니다. |
+| `Master Effect Intensity` | `MasterEffectIntensity` | `1.0`, `0+` · UI 최대 `3` | 에셋의 모든 Module authored strength에 곱해집니다. 모듈의 개별 safety limit은 유지됩니다. `0`이면 기본 스키닝만 렌더링합니다. Module 시뮬레이션은 CPU에서 계속 돌지만 그 결과는 그려지지 않습니다. |
 | C++ legacy tuning source | `TuningSource` | `Detailed` | 기존 asset 호환을 위해 남아 있는 직렬화 필드입니다. 현재 built-in module runtime은 이 값을 읽지 않으며, `Simple / Details` 레이아웃과 Simple knob 적용 여부를 제어하지 않습니다. Details/Blueprint에는 직접 노출되지 않습니다. |
 | `Simulation Settings` | `SimulationSettings` | 구조체 기본값 | Fixed update, substep, discontinuity/history reset을 제어합니다. [Motion · Simulation](motion-simulation.md)을 참조합니다. |
 | `Motion Signal Settings` | `MotionSignalSettings` | 구조체 기본값 | Automatic Six-Stage Motion의 분석·신호 설정입니다. [Motion · Simulation](motion-simulation.md)을 참조합니다. |
