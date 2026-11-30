@@ -29,7 +29,7 @@ Typical checks include:
 - Mismatches between `Allowed Animations` and the Asset's `Applied Animations`
 - A companion weight curve assigned without a Stage Curve
 - An unusable `Primary Chain`
-- `Incomplete Span` in Squash & Stretch and attachments outside the span
+- `Incomplete Bone Chain` in Squash & Stretch and attachments outside the span
 
 ## Validate
 

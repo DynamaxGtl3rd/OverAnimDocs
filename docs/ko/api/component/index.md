@@ -4,7 +4,7 @@
 
 - **헤더:** `OverAnimation/Runtime/OverAnimComponent.h`
 - **클래스:** `UOverAnimComponent`
-- **대상 버전:** OverAnim 0.1.0 Beta / UE 5.8
+- **대상 버전:** OverAnim 0.2.1 / UE 5.8
 
 ## API 구성
 
@@ -18,7 +18,7 @@
 
 ## 공통 호출 계약
 
-- `Apply OverAnim`이 성공하려면 유효한 Skeletal Mesh와 대상 Skeleton이 일치하는 `OverAnim Deformer Asset`, 그리고 해당 asset의 contract validation이 필요합니다.
+- `Apply Over Anim`이 성공하려면 유효한 Skeletal Mesh와 대상 Skeleton이 일치하는 `OverAnim Deformer Asset`, 그리고 해당 asset의 contract validation이 필요합니다.
 - Signal 함수의 `true`는 Component 또는 runtime instance가 요청을 **수락**했음을 뜻합니다. Response Rule이 실제로 효과를 만들려면 Signal route, Bone Group, Module, activation 및 Response 조건도 일치해야 합니다.
 - runtime instance가 아직 생성되지 않은 짧은 구간에 수락된 일반 Signal은 `Max Pending Signals` 한도 안에서 대기열에 보관될 수 있습니다. 한도를 넘으면 가장 오래된 대기 Signal이 제거됩니다.
 - 모든 좌표 입력은 `WS` 접미사처럼 world space를 사용합니다. pose snapshot만 component space transform을 사용합니다.

@@ -79,6 +79,7 @@ plugins:
             Introduction: 소개
             Requirements: 요구 사항
             Enable Plugin: 활성화
+            Sample Maps: 샘플 맵
             Asset Authoring: 에셋 저작
             Bone Group and Region: Bone Group과 Region
             Preview and Validation: Preview와 Validation
@@ -127,6 +128,7 @@ nav:
           - Introduction: getting-started/overview.md
           - Requirements: getting-started/requirements.md
           - Enable Plugin: getting-started/enable-plugin.md
+          - Sample Maps: getting-started/samples.md
       - Asset Authoring:
           - Asset Editor: authoring/asset-editor.md
           - Asset Setup: authoring/asset-setup.md

@@ -18,15 +18,15 @@ Details customization은 속성 위에 다음 저작 도구와 상태를 표시�
 
 | UI | 동작 |
 | --- | --- |
-| `Auto Configure` | 선택한 Bone Group의 명시적 `Affected Bones`에서 연결된 primary chain을 찾아 `Span Start`, `Span End`를 채우고, 두 endpoint에서 분기하는 기존 Region을 `Attachment Targets`에 추가합니다. 새 Bone Group을 만들거나 이름을 바꾸지 않습니다. 기존 span 또는 attachment가 있으면 덮어쓰기 전 확인합니다. |
-| `Shape Scope` | 두 endpoint가 모두 있으면 `Anatomical Span`, 하나만 있으면 `Incomplete Span`, 둘 다 없으면 `Local Region`을 표시합니다. |
+| `Auto Configure` | 선택한 Bone Group의 명시적 `Affected Bones`에서 연결된 primary chain을 찾아 `Span Start Bone`, `Span End Bone (Optional)`를 채우고, 두 endpoint에서 분기하는 기존 Region을 `Attachment Targets`에 추가합니다. 새 Bone Group을 만들거나 이름을 바꾸지 않습니다. 기존 span 또는 attachment가 있으면 덮어쓰기 전 확인합니다. |
+| `Shape Scope` | 두 endpoint가 모두 있으면 `Bone Chain + Connected Regions`, 하나만 있으면 `Incomplete Bone Chain`, 둘 다 없으면 `Local Region`을 표시합니다. |
 
 `Auto Configure`에는 `Target Skeleton`과 같은 parent-child chain에 연결된 명시적 `Affected Bones`가 최소 2개 필요합니다. 계층 확장으로만 포함된 bone은 primary span 후보가 아닙니다.
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 표시 조건·변경 영향 |
 | --- | --- | --- | --- |
-| `Span Start` | `SpanStartBone` | `None` | 해부학적 길이 구간의 첫 bone입니다. `Span End`와 함께 지정되어야 span propagation이 활성화됩니다. 두 값 중 하나만 있으면 Automatic Six-Stage Motion Response를 만들 수 없습니다. |
-| `Span End` | `SpanEndBone` | `None` | 길이 구간의 마지막 bone입니다. `Span Start`의 ancestor 또는 descendant이며 같은 Region 안에 있어야 합니다. runtime에서 두 endpoint control point를 찾지 못하면 effect가 생성되지 않습니다. |
+| `Span Start Bone` | `SpanStartBone` | `None` | 해부학적 길이 구간의 첫 bone입니다. `Span End Bone (Optional)`와 함께 지정되어야 span propagation이 활성화됩니다. 두 값 중 하나만 있으면 Automatic Six-Stage Motion Response를 만들 수 없습니다. |
+| `Span End Bone (Optional)` | `SpanEndBone` | `None` | 길이 구간의 마지막 bone입니다. `Span Start Bone`의 ancestor 또는 descendant이며 같은 Region 안에 있어야 합니다. runtime에서 두 endpoint control point를 찾지 못하면 effect가 생성되지 않습니다. |
 | `Anchor Policy` | `AnchorPolicy` | `Keep Start Fixed` | Span을 사용할 때 표시됩니다. `Keep Start Fixed`, `Keep End Fixed`, `Split From Center`, `Keep Contact Fixed`로 span pivot을 정합니다. `Keep Contact Fixed`는 Signal의 유효한 contact point를 요구합니다. |
 | `Silhouette Profile` | `SpanProfileMode` | `Smooth Silhouette (Recommended)` | Span을 사용할 때 표시됩니다. `Uniform Scale (Legacy)`, `Tapered Linear`, `Smooth Silhouette (Recommended)`, `Custom Silhouette` 중 span length와 단면의 전이 profile을 정합니다. |
 | `Profile Sharpness` | `SpanProfileExponent` | `1.0`, `0.1–8.0` | `Silhouette Profile = Custom Silhouette`일 때 표시됩니다. custom profile의 지수입니다. |
@@ -34,7 +34,7 @@ Details customization은 속성 위에 다음 저작 도구와 상태를 표시�
 | `Balance Strength` | `SilhouetteBalanceStrength` | `0.4`, `0–0.8` | `Silhouette Balance != Balanced`일 때 표시됩니다. Start/End 쪽의 profile 치우침량입니다. |
 | `Attachment Targets` | `AttachmentTargets` | 빈 배열 | Span을 사용할 때 표시됩니다. endpoint의 translation을 다른 Region으로 전파하는 참조 목록입니다. 이 목록은 source module의 shape mask에 target Region을 추가하지 않습니다. |
 
-두 endpoint 중 하나만 설정한 `Incomplete Span`은 validation error입니다. `Local Region`에서는 저장된 `Attachment Targets`가 비활성 상태라는 warning이 표시됩니다.
+두 endpoint 중 하나만 설정한 `Incomplete Bone Chain`은 validation error입니다. `Local Region`에서는 저장된 `Attachment Targets`가 비활성 상태라는 warning이 표시됩니다.
 
 `Attachment Targets` 배열의 각 `FOverAnimSquashAttachmentTarget` 항목은 다음 순서로 표시됩니다.
 
@@ -78,7 +78,7 @@ Details customization은 속성 위에 다음 저작 도구와 상태를 표시�
 | Phase | `Shape` |
 | Signal | 지원합니다. |
 | Response Mode | `Pulse`, `Sustained`를 지원합니다. `Sustained`는 해당 slot을 유지하는 Signal이 들어오는 동안 target magnitude와 polarity를 갱신합니다. |
-| Automatic Six-Stage Motion | 호환됩니다. module이 enabled이고 이름이 있으며, Span을 사용할 때 `Span Start`와 `Span End`가 모두 있거나 둘 다 비어 있어야 합니다. Span이 없고 `Pivot Mode`가 `Region Bone` 또는 `Skeleton Bone`이면 `Pivot Bone`이 필요합니다. `Contact Point`, `Contact Normal`, `Keep Contact Fixed`에 의존하는 설정은 contact data가 필요한 Response이므로 Automatic Six-Stage Motion으로 생성할 수 없습니다. |
+| Automatic Six-Stage Motion | 호환됩니다. module이 enabled이고 이름이 있으며, Span을 사용할 때 `Span Start Bone`와 `Span End Bone (Optional)`가 모두 있거나 둘 다 비어 있어야 합니다. Span이 없고 `Pivot Mode`가 `Region Bone` 또는 `Skeleton Bone`이면 `Pivot Bone`이 필요합니다. `Contact Point`, `Contact Normal`, `Keep Contact Fixed`에 의존하는 설정은 contact data가 필요한 Response이므로 Automatic Six-Stage Motion으로 생성할 수 없습니다. |
 
 ## **공개 Enum**
 

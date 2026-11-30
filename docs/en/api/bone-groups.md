@@ -1,6 +1,6 @@
 # Bone Group · Region
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Headers: `OverAnimation/Asset/OverAnimBoneGroupDesc.h`, `OverAnimation/Types/OverAnimRegionTypes.h`
 
 `FOverAnimBoneGroupDesc` represents one Region and that Region's Module Stack. `Bone Group` is the structure authored in Details; runtime Bone Group instances are not part of the public integration surface.

@@ -1,6 +1,6 @@
 # Bone Group · Region
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Asset/OverAnimBoneGroupDesc.h`, `OverAnimation/Types/OverAnimRegionTypes.h`
 
 `FOverAnimBoneGroupDesc`는 하나의 Region과 그 Region의 Module Stack을 나타냅니다. `Bone Group`은 Details에서 저작하는 구조체이며, 런타임 Bone Group instance는 공개 통합 대상이 아닙니다.

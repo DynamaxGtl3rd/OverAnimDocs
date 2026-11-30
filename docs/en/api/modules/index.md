@@ -1,6 +1,6 @@
 # Effect Modules
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Header: `OverAnimation/Asset/OverAnimModule.h`
 
 This index links to the public authoring contracts for the nine modules that can be added to the Module Stack. Each page follows the actual public C++ fields, `EditCondition`, runtime validation, and runtime interpretation of Simple knobs. Renderer proxy and shader state are excluded because they are not external authoring contracts.
@@ -75,7 +75,7 @@ Current built-in module runtime does not read `UOverAnimMeshDeformer::TuningSour
 
 `EOverAnimModulePhase` divides modules into execution sections. `PhaseOrder` applies only among modules with the same value; it is not a stage selector such as `Starting Pose` or `Action` in Automatic Six-Stage Motion.
 
-| Value · UI display name | Meaning | Built-in modules in OverAnim `0.1.0 Beta` |
+| Value · UI display name | Meaning | Built-in modules in OverAnim `0.2.1` |
 | --- | --- | --- |
 | `Dynamics` · `Dynamics` | Execution section for dynamic deformation of guide bones. | `Transform Spring`, `Follow Through`, `Bone Scaler` |
 | `Shape` · `Shape` | Execution section for changing surface/volume shape. | `Mesh Bulge`, `Squash & Stretch`, `Contact Dent + Ring Bulge`, `Joint Volume Corrective` |

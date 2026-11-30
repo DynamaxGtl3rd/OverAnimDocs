@@ -4,7 +4,7 @@ Large deformations, long Pose Histories, and many concurrent Signals can incur g
 
 ## Bounds and On-Screen Verification
 
-`UOverAnimComponent` calculates conservative render bounds required by active Regions and Modules and automatically adjusts the Target Mesh's `Bounds Scale`. Expansion is applied immediately, while shrinking is delayed by 3 frames to reduce flickering shadows and culling at boundaries. `Clear OverAnim` restores the previous or external baseline value when the current value is owned by OverAnim.
+`UOverAnimComponent` calculates conservative render bounds required by active Regions and Modules and automatically adjusts the Target Mesh's `Bounds Scale`. Expansion is applied immediately, while shrinking is delayed by 3 frames to reduce flickering shadows and culling at boundaries. `Clear Over Anim` restores the previous or external baseline value when the current value is owned by OverAnim.
 
 If Mesh bounds contain NaN or have an invalid extent, dynamic bounds are disabled and a warning is logged. Large deformations can then be clipped by culling or shadows, so inspect `Result`, `Split`, the actual gameplay camera, and the shadow pass together. Camera Safety Limit and Camera Readability Correction are on-screen deformation policies and are independent of render-bounds calculation.
 

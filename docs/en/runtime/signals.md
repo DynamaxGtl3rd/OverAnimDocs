@@ -6,12 +6,12 @@ A Signal is data that delivers a runtime event to a Response Rule. An effect beg
 
 | Node | When to Use |
 | --- | --- |
-| `Submit OverAnim Signal` | Submit a fully populated `FOverAnimSignal` struct directly. |
-| `Submit Named OverAnim Signal` | Send a general Pulse containing only a name, Magnitude, Direction, and Origin. |
-| `Submit Named OverAnim Signal From Owner` | Send a simple Signal in Owner-relative directions. |
-| `Submit OverAnim Impact Signal` | Send a collision Signal that directly includes Contact Point/Normal. |
+| `Submit Over Anim Signal` | Submit a fully populated `FOverAnimSignal` struct directly. |
+| `Submit Named Over Anim Signal` | Send a general Pulse containing only a name, Magnitude, Direction, and Origin. |
+| `Submit Named Over Anim Signal From Owner` | Send a simple Signal in Owner-relative directions. |
+| `Submit Over Anim Impact Signal` | Send a collision Signal that directly includes Contact Point/Normal. |
 
-`Submit OverAnim Signal` rejects an empty `Signal Name` and a negative or NaN `Magnitude`. Direction is normalized internally. `Submit Named OverAnim Signal From Owner` safely uses World Up when Owner Velocity is 0.
+`Submit Over Anim Signal` rejects an empty `Signal Name` and a negative or NaN `Magnitude`. Direction is normalized internally. `Submit Named Over Anim Signal From Owner` safely uses World Up when Owner Velocity is 0.
 
 ## Signal Source and Lifecycle
 
@@ -27,7 +27,7 @@ A Signal is data that delivers a runtime event to a Response Rule. An effect beg
 
 ## Queuing and Failure Handling
 
-If a Signal is sent before the Component is installed, it attempts `Apply OverAnim` when necessary. Until the Instance Manager is ready, no more than `Max Pending Signals` are queued; when the limit is exceeded, the oldest Signals are discarded first.
+If a Signal is sent before the Component is installed, it attempts `Apply Over Anim` when necessary. Until the Instance Manager is ready, no more than `Max Pending Signals` are queued; when the limit is exceeded, the oldest Signals are discarded first.
 
 Always check the Signal node's return value.
 

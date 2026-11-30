@@ -1,6 +1,6 @@
 # Motion · Simulation Types
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Headers: `OverAnimation/Runtime/OverAnimSimulationTypes.h`, `OverAnimation/Runtime/OverAnimMotionSignalProfile.h`, `OverAnimation/Runtime/OverAnimMotionPhaseAnalyzer.h`
 
 This page documents the `SimulationSettings` and `MotionSignalSettings` structures of `UOverAnimMeshDeformer` field by field. See [Signal · Impact Types](signal-types.md) for the output format of analyzer-generated Signals and [Response Types](response-types.md) for using response stages.

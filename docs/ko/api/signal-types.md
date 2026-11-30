@@ -1,6 +1,6 @@
 # Signal · Impact Types
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Runtime/OverAnimSignalTypes.h`
 
 Signal은 Response Rule이 해석하는 입력 계약입니다. `UOverAnimComponent`의 Signal 노드는 [Component Signal API](component/signals.md), Rule route는 [Response Types](response-types.md)를 참조합니다.

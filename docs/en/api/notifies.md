@@ -2,7 +2,7 @@
 
 > For the creation menu in the Editor Timeline and the Bone Group drag-and-drop connection procedure, see [Manual: Animation Notify](../runtime/animation-notifies.md).
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Headers: `OverAnimation/Runtime/AnimNotify_OverAnimSignal.h`, `OverAnimation/Runtime/AnimNotify_OverAnimMotionPhaseMarker.h`, `OverAnimation/Runtime/AnimNotifyState_OverAnimActivationWindow.h`, `OverAnimation/Runtime/AnimNotifyState_OverAnimBoneGroupControl.h`
 
 OverAnim exposes four Notify classes in the Animation Timeline. A Notify is delivered only to the Owner's OverAnim runtime whose target asset matches. The internal instance manager and editor preview helpers are outside the supported API scope.

@@ -1,6 +1,6 @@
 # Transform Spring
 
-`UOverAnimTransformSpringModule` is a Dynamics Phase module that applies delay, overshoot, and settle to Position, Rotation, and Scale of selected guide bones. Settings are declared in `OverAnimation/Asset/OverAnimModule.h`; this page covers OverAnim `0.1.0 Beta` / UE 5.8.
+`UOverAnimTransformSpringModule` is a Dynamics Phase module that applies delay, overshoot, and settle to Position, Rotation, and Scale of selected guide bones. Settings are declared in `OverAnimation/Asset/OverAnimModule.h`; this page covers OverAnim `0.2.1` / UE 5.8.
 
 ## **Purpose**
 

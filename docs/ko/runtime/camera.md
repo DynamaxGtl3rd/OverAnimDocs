@@ -21,7 +21,7 @@ Region별 `View Stylization`은 Bone Group의 `Camera Readability` 설정에서 
 
 ## Shot Override
 
-`Push Camera Readability Shot Override`는 새 Override와 `FOverAnimCameraReadabilityShotHandle`을 만들고, `Pop Camera Readability Shot Override`는 해당 Handle의 Override만 제거합니다. `Clear Camera Readability Shot Overrides`는 현재 Component의 모든 Override를 제거합니다.
+`Push Camera Readability Shot Override`는 새 Override를 만들고 그 `int32` Handle을 반환하며, `Pop Camera Readability Shot Override`는 해당 Handle의 Override만 제거합니다. `Clear Camera Readability Shot Overrides`는 현재 Component의 모든 Override를 제거합니다.
 
 ## Preview에서 확인
 

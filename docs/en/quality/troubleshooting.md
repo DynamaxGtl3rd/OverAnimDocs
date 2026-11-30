@@ -16,8 +16,8 @@ For faster diagnosis, isolate problems in this order: **asset contract**, then *
 
 | Symptom | Cause / Solution |
 | --- | --- |
-| `Apply OverAnim` returns false | Possible causes include a missing Target Mesh, Skeleton mismatch, asset contract errors, or another `UOverAnimComponent` already owning the same Mesh. Check `Validate` and the ownership-conflict log. |
-| `Is OverAnim Ready` returns false | The Deformer and Instance Manager are not connected to the Target Mesh. Check BeginPlay order and the Target Mesh. |
+| `Apply Over Anim` returns false | Possible causes include a missing Target Mesh, Skeleton mismatch, asset contract errors, or another `UOverAnimComponent` already owning the same Mesh. Check `Validate` and the ownership-conflict log. |
+| `Is Over Anim Ready` returns false | The Deformer and Instance Manager are not connected to the Target Mesh. Check BeginPlay order and the Target Mesh. |
 | The previous deformation disappears after clearing | Check the `Restore Previous Mesh Deformer` setting. |
 | Signals work only intermittently | Check Effects Enabled, the global switch, Slow Motion/Pause policies, and the Pending Signal budget. |
 

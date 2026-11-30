@@ -2,7 +2,7 @@
 
 > Editor Timeline에서의 생성 메뉴와 Bone Group drag-and-drop 연결 절차는 [Manual: Animation Notify](../runtime/animation-notifies.md)를 참조합니다.
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Runtime/AnimNotify_OverAnimSignal.h`, `OverAnimation/Runtime/AnimNotify_OverAnimMotionPhaseMarker.h`, `OverAnimation/Runtime/AnimNotifyState_OverAnimActivationWindow.h`, `OverAnimation/Runtime/AnimNotifyState_OverAnimBoneGroupControl.h`
 
 OverAnim은 Animation Timeline에서 네 가지 Notify class를 공개합니다. Notify는 target asset과 일치하는 Owner의 OverAnim runtime에만 전달됩니다. 내부 instance manager 및 editor preview helper는 지원 API 범위가 아닙니다.

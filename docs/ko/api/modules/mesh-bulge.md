@@ -79,13 +79,11 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. runtime은 현재 �
 
 | UI 이름 | C++ 속성 | 기본값·단위·범위 | 표시 조건·변경 영향 |
 | --- | --- | --- | --- |
-| `Enable Collision Trigger` | `bEnableCollisionTrigger` | `false` | motion-only일 때 표시됩니다. 켜면 motion target은 trigger 결과로 gate됩니다. `Trigger Bone`이 `None`이면 현재 구현은 gate를 열어 둡니다. |
-| `Trigger Bone` | `TriggerBoneName` | `None` | trigger가 켜진 motion-only 상태에서 표시됩니다. 이 Bone Group 내부 control point의 motion을 검사 대상으로 찾습니다. 못 찾으면 collision gate가 적용되지 않습니다. |
-| `Trace Length` | `TraceLength` | `200.0 cm`, `>= 0` | 같은 표시 조건입니다. 초기화 때 `Trigger Distance`의 상한으로 사용됩니다. 현재 `PerformMotionTriggerTrace()` 구현은 이 길이로 ray를 cast하지 않고 origin에서 sphere overlap을 수행하므로 overlap 결과 자체에는 반영되지 않습니다. |
-| `Trigger Distance` | `TriggerDistance` | `100.0 cm`, `>= 0` | 같은 표시 조건입니다. 초기화 때 `Trace Length` 이하로 clamp됩니다. 현재 sphere-overlap 구현에서는 hit 거리 판정에 사용되지 않습니다. |
-| `Sphere Radius` | `SphereRadius` | `10.0 cm`, `>= 0` | 같은 표시 조건입니다. 현재 runtime collision check가 `Trigger Collision Channel`로 수행하는 sphere overlap 반지름입니다. |
+| `Enable Collision Trigger` | `bEnableCollisionTrigger` | `false` | motion-only일 때 표시됩니다. 켜면 motion target은 trigger 결과로 gate됩니다. `Trigger Bone Name`이 `None`이면 현재 구현은 gate를 열어 둡니다. |
+| `Trigger Bone Name` | `TriggerBoneName` | `None` | trigger가 켜진 motion-only 상태에서 표시됩니다. 이 Bone Group 내부 control point의 motion을 검사 대상으로 찾습니다. 못 찾으면 collision gate가 적용되지 않습니다. |
+| `Sphere Radius` | `SphereRadius` | `10.0 cm`, `>= 0.1` | 같은 표시 조건입니다. 현재 runtime collision check가 `Trigger Collision Channel`로 수행하는 sphere overlap 반지름입니다. |
 | `Trigger Collision Channel` | `TriggerCollisionChannel` | `WorldStatic` | 같은 표시 조건입니다. sphere overlap의 collision channel입니다. |
-| `Draw Debug Trace` | `bDrawDebugTrace` | `false` | 같은 표시 조건입니다. debug build에서 현재 overlap sphere를 그립니다. |
+| `Draw Debug Overlap` | `bDrawDebugTrace` | `false` | 같은 표시 조건입니다. debug build에서 현재 overlap sphere를 그립니다. |
 
 ### `OverAnim` (상속)
 

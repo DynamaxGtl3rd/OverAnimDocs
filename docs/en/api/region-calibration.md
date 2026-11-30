@@ -1,6 +1,6 @@
 # Region · Calibration Types
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Headers: `OverAnimation/Runtime/OverAnimProportionCalibration.h`, `OverAnimation/Types/OverAnimRegionTypes.h`
 
 This page documents public types that interpret Region distances and motion features relative to character size. For Region masks themselves, see [Bone Group · Region](bone-groups.md).

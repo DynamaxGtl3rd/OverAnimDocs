@@ -4,7 +4,7 @@
 
 - **Header:** `OverAnimation/Runtime/OverAnimComponent.h`
 - **Class:** `UOverAnimComponent`
-- **Target version:** OverAnim 0.1.0 Beta / UE 5.8
+- **Target version:** OverAnim 0.2.1 / UE 5.8
 
 ## API Sections
 
@@ -18,7 +18,7 @@
 
 ## Shared Call Contract
 
-- For `Apply OverAnim` to succeed, a valid Skeletal Mesh, an `OverAnim Deformer Asset` whose target Skeleton matches, and successful contract validation for that asset are required.
+- For `Apply Over Anim` to succeed, a valid Skeletal Mesh, an `OverAnim Deformer Asset` whose target Skeleton matches, and successful contract validation for that asset are required.
 - A Signal function returning `true` means the Component or runtime instance **accepted** the request. For a Response Rule to produce an actual effect, its Signal route, Bone Group, Module, activation, and Response conditions must also match.
 - A generic Signal accepted during the short interval before the runtime instance is created may be retained in a queue up to `Max Pending Signals`. When the limit is exceeded, the oldest pending Signal is removed.
 - All coordinate inputs use world space, as indicated by the `WS` suffix. Only pose snapshots use component-space transforms.

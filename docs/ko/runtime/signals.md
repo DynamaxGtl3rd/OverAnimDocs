@@ -6,12 +6,12 @@ Signal(신호)은 런타임 이벤트를 Response Rule로 전달하는 데이터
 
 | 노드 | 사용할 때 |
 | --- | --- |
-| `Submit OverAnim Signal` | 완성된 `FOverAnimSignal` 구조체를 직접 제출할 때 |
-| `Submit Named OverAnim Signal` | 이름, Magnitude, Direction, Origin만 있는 일반 Pulse를 보낼 때 |
-| `Submit Named OverAnim Signal From Owner` | Owner 기준 방향으로 간단한 Signal을 보낼 때 |
-| `Submit OverAnim Impact Signal` | Contact Point/Normal을 직접 포함한 충돌 Signal을 보낼 때 |
+| `Submit Over Anim Signal` | 완성된 `FOverAnimSignal` 구조체를 직접 제출할 때 |
+| `Submit Named Over Anim Signal` | 이름, Magnitude, Direction, Origin만 있는 일반 Pulse를 보낼 때 |
+| `Submit Named Over Anim Signal From Owner` | Owner 기준 방향으로 간단한 Signal을 보낼 때 |
+| `Submit Over Anim Impact Signal` | Contact Point/Normal을 직접 포함한 충돌 Signal을 보낼 때 |
 
-`Submit OverAnim Signal`은 빈 `Signal Name`, 음수 또는 NaN `Magnitude`를 거부합니다. Direction은 내부에서 정규화됩니다. `Submit Named OverAnim Signal From Owner`는 Owner Velocity가 0일 때 안전하게 World Up을 사용합니다.
+`Submit Over Anim Signal`은 빈 `Signal Name`, 음수 또는 NaN `Magnitude`를 거부합니다. Direction은 내부에서 정규화됩니다. `Submit Named Over Anim Signal From Owner`는 Owner Velocity가 0일 때 안전하게 World Up을 사용합니다.
 
 ## Signal Source와 Lifecycle
 
@@ -27,7 +27,7 @@ Signal(신호)은 런타임 이벤트를 Response Rule로 전달하는 데이터
 
 ## 큐와 실패 처리
 
-Component가 아직 설치되지 않은 상태에서 Signal을 전송하면 필요 시 `Apply OverAnim`을 시도합니다. Instance Manager가 준비되기 전에는 최대 `Max Pending Signals`만 큐잉되고, 초과하면 오래된 Signal부터 버려집니다.
+Component가 아직 설치되지 않은 상태에서 Signal을 전송하면 필요 시 `Apply Over Anim`을 시도합니다. Instance Manager가 준비되기 전에는 최대 `Max Pending Signals`만 큐잉되고, 초과하면 오래된 Signal부터 버려집니다.
 
 따라서 Signal 노드의 반환값을 확인하세요.
 

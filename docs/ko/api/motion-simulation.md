@@ -1,6 +1,6 @@
 # Motion · Simulation Types
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Runtime/OverAnimSimulationTypes.h`, `OverAnimation/Runtime/OverAnimMotionSignalProfile.h`, `OverAnimation/Runtime/OverAnimMotionPhaseAnalyzer.h`
 
 이 페이지는 `UOverAnimMeshDeformer`의 `SimulationSettings`와 `MotionSignalSettings` 구조체를 필드 단위로 설명합니다. analyzer가 만든 Signal의 출력 형식은 [Signal · Impact Types](signal-types.md), response stage 사용법은 [Response Types](response-types.md)를 참조합니다.

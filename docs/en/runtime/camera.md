@@ -21,7 +21,7 @@ Per-Region `View Stylization` can be allowed and assigned an intensity separatel
 
 ## Shot Override
 
-`Push Camera Readability Shot Override` creates a new Override and an `FOverAnimCameraReadabilityShotHandle`. `Pop Camera Readability Shot Override` removes only the Override associated with that Handle. `Clear Camera Readability Shot Overrides` removes all Overrides from the current Component.
+`Push Camera Readability Shot Override` creates a new Override and returns its `int32` handle. `Pop Camera Readability Shot Override` removes only the Override associated with that Handle. `Clear Camera Readability Shot Overrides` removes all Overrides from the current Component.
 
 ## Checking in Preview
 

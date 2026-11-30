@@ -1,6 +1,6 @@
 # Follow Through
 
-`UOverAnimFollowThroughModule` is a Dynamics Phase module that applies pose-history delay to a parent-to-child bone chain from Anchor to Falloff. Settings are declared in `OverAnimation/Asset/OverAnimModule.h`; this page covers OverAnim `0.1.0 Beta` / UE 5.8.
+`UOverAnimFollowThroughModule` is a Dynamics Phase module that applies pose-history delay to a parent-to-child bone chain from Anchor to Falloff. Settings are declared in `OverAnimation/Asset/OverAnimModule.h`; this page covers OverAnim `0.2.1` / UE 5.8.
 
 ## **Purpose**
 

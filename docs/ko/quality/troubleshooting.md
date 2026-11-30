@@ -16,8 +16,8 @@
 
 | 증상 | 원인 / 해결 |
 | --- | --- |
-| `Apply OverAnim`이 false | Target Mesh 부재, Skeleton 불일치, 에셋 계약 오류 또는 같은 Mesh를 이미 소유한 다른 `UOverAnimComponent`가 원인일 수 있습니다. `Validate`와 ownership conflict log를 확인합니다. |
-| `Is OverAnim Ready`가 false | Deformer와 Instance Manager가 Target Mesh에 연결되지 않았습니다. BeginPlay 순서와 Target Mesh를 확인합니다. |
+| `Apply Over Anim`이 false | Target Mesh 부재, Skeleton 불일치, 에셋 계약 오류 또는 같은 Mesh를 이미 소유한 다른 `UOverAnimComponent`가 원인일 수 있습니다. `Validate`와 ownership conflict log를 확인합니다. |
+| `Is Over Anim Ready`가 false | Deformer와 Instance Manager가 Target Mesh에 연결되지 않았습니다. BeginPlay 순서와 Target Mesh를 확인합니다. |
 | 해제 뒤 이전 변형이 사라짐 | `Restore Previous Mesh Deformer` 설정을 확인합니다. |
 | Signal이 가끔만 작동 | Effects Enabled, 전역 스위치, Slow Motion/Pause 정책, Pending Signal 예산을 확인합니다. |
 

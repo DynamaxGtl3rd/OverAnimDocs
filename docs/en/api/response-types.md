@@ -1,6 +1,6 @@
 # Response Types
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Header: `OverAnimation/Runtime/OverAnimResponseTypes.h`
 
 A Response is the contract that converts a Signal into a visual result for a specific Bone Group and Module. All route names resolve within the same `UOverAnimMeshDeformer`.

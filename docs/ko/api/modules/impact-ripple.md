@@ -71,7 +71,7 @@ Simple 값은 Detailed 필드를 수정하지 않습니다. runtime은 현재 �
 | Automatic Six-Stage Motion | 지원하지 않습니다. 이 모듈은 gameplay contact point와 normal이 필요합니다. |
 | 필수 Signal 데이터 | `bHasContactPoint`, `bHasContactNormal`, 유효한 contact point·0이 아닌 normal. `Contact Bone Name`은 선택 사항이지만 유효하면 파동을 bone에 고정합니다. |
 
-`Submit OverAnim Impact Signal`, Hit Result, Collision, Trace/Point/Radial Damage 계열이 contact 데이터를 포함하는 Signal 경로입니다. `Pulse` 이외의 Response Mode는 모듈에서 거부됩니다.
+`Submit Over Anim Impact Signal`, Hit Result, Collision, Trace/Point/Radial Damage 계열이 contact 데이터를 포함하는 Signal 경로입니다. `Pulse` 이외의 Response Mode는 모듈에서 거부됩니다.
 
 ## **Response Rule 파라미터와 Signal 조건**
 

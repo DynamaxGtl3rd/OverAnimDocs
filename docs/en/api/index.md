@@ -1,6 +1,6 @@
 # Blueprint / C++ API Reference
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Public header root: `OverAnimation/`
 
 This section is a reference organized around identifiers, properties, functions, and enums. For authoring workflows and the meaning of editor screens, see the [Manual](../index.md). Actual Unreal Editor UI labels, class names, Blueprint node names, and C++ property names remain in English.

@@ -2,7 +2,8 @@
 
 ## Supported baseline
 
-- OverAnim plugin version: `0.1.0 Beta`
+- OverAnim plugin version: `0.2.1`
+- Plugins enabled with OverAnim: `Enhanced Input`, `StateTree`, `Gameplay StateTree` (used by the Combat sample)
 - Documentation validation environment: Unreal Engine `5.8`
 - Target: a Skeletal Mesh and its Skeleton
 
@@ -21,7 +22,7 @@ Preview state is Editor-only. `Validate` requires a Preview Mesh to run the comp
 
 ## Runtime application requirements
 
-`Apply OverAnim` succeeds only when:
+`Apply Over Anim` succeeds only when:
 
 1. `Over Anim Component` can resolve a valid Skeletal Mesh.
 2. The `Deformer Asset` `Target Skeleton` matches the target Mesh Skeleton.

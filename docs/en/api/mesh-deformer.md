@@ -1,6 +1,6 @@
 # UOverAnimMeshDeformer
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Header: `OverAnimation/Asset/OverAnimMeshDeformer.h`
 
 `UOverAnimMeshDeformer` is a per-Skeleton OverAnim authoring asset. It stores Regions, Module Stacks, Response Rules, and motion, simulation, and protocol settings, and is installed at runtime by `UOverAnimComponent`.
@@ -12,7 +12,7 @@
 | `Target Skeleton` | `TargetSkeleton` | `None` | Must match the target Skeletal Mesh's Skeleton. A mismatch fails contract validation and installation. |
 | `Applied Animations` | `AppliedAnimations` | Empty array | If empty, all Animations are allowed. Otherwise, a full-length Activation Window is injected only into the specified Animations. |
 | `Scope Activation Channel` | `ScopeActivationChannel` | `None` | Optional channel delivered by the Window created by `AppliedAnimations`. It connects only to a Rule's `Notify Activation Channel` filter. |
-| `Master Effect Intensity` | `MasterEffectIntensity` | `1.0`, `0+` · UI maximum `3` | Multiplied into the authored strength of every Module in the asset. Per-module safety limits remain in effect. |
+| `Master Effect Intensity` | `MasterEffectIntensity` | `1.0`, `0+` · UI maximum `3` | Multiplied into the authored strength of every Module in the asset. Per-module safety limits remain in effect. At `0`, only base skinning runs; no procedural module is evaluated. |
 | C++ legacy tuning source | `TuningSource` | `Detailed` | Serialized field retained for compatibility with existing assets. Current built-in module runtime does not read it, and it does not control the `Simple / Details` layout or whether Simple knobs are applied. It is not exposed directly in Details/Blueprint. |
 | `Simulation Settings` | `SimulationSettings` | Structure defaults | Controls fixed updates, substeps, and discontinuity/history resets. See [Motion · Simulation](motion-simulation.md). |
 | `Motion Signal Settings` | `MotionSignalSettings` | Structure defaults | Analysis and Signal settings for Automatic Six-Stage Motion. See [Motion · Simulation](motion-simulation.md). |
@@ -59,7 +59,7 @@ These are not Blueprint nodes. They form the supported boundary for asset-author
 | --- | --- | --- |
 | `Parameters` | Members are unchanged, but values such as names, mask policy, LOD policy, view stylization, or module parameters changed. | Parameter setters and ordinary module Details changes broadcast this category. |
 | `Structure` | Installation or composition structure changed, such as the Target Skeleton or Bone Group/Module addition, removal, order, or activation. | Skeleton assignment, Group/Module structural editing, Undo, and structural module-property changes broadcast this category. |
-| `PreviewOnly` | Public enum value for distinguishing preview-only changes. | Built-in authoring paths in OverAnim `0.1.0 Beta` do not call `NotifyAssetChanged()` with this value. External integrations may provide it. |
+| `PreviewOnly` | Public enum value for distinguishing preview-only changes. | Built-in authoring paths in OverAnim `0.2.1` do not call `NotifyAssetChanged()` with this value. External integrations may provide it. |
 
 ### Bone Group Authoring
 

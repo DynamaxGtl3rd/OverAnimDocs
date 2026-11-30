@@ -13,7 +13,7 @@
 | Motion Source Actor Override | `MotionSourceActorOverride` | `nullptr` | 이동 속도·grounded 상태를 읽을 Actor입니다. 비어 있으면 attached Character 또는 movement-interface Actor를 탐색합니다. |
 | OverAnim Deformer Asset | `DeformerAsset` | 비어 있음 | 적용할 `UOverAnimMeshDeformer` soft reference입니다. 대상 mesh의 Skeleton과 asset의 `Target Skeleton`이 같아야 합니다. |
 | Apply on Begin Play | `bApplyOnBeginPlay` | `true` | `BeginPlay`에서 `ApplyOverAnim()`을 호출합니다. 실패하면 error log를 남깁니다. |
-| Restore Previous Deformer on Clear | `bRestorePreviousMeshDeformer` | `true` | Component가 직접 mesh deformer를 교체했다면 `Clear OverAnim`/종료 시 이전 deformer를 복원합니다. 이전 deformer가 없거나 이 값을 끄면 mesh deformer를 해제합니다. |
+| Restore Previous Deformer on Clear | `bRestorePreviousMeshDeformer` | `true` | Component가 직접 mesh deformer를 교체했다면 `Clear Over Anim`/종료 시 이전 deformer를 복원합니다. 이전 deformer가 없거나 이 값을 끄면 mesh deformer를 해제합니다. |
 
 ### Runtime master switch
 

@@ -3,7 +3,7 @@
 OverAnim은 Skeletal Mesh에 **저작 가능한 과장 변형**을 추가하는 Unreal Engine 플러그인입니다. 캐릭터의 Bone Group(본 그룹)을 기준으로 효과 모듈을 쌓고, 애니메이션 모션·Notify·게임플레이 Signal(신호)에 반응하도록 구성합니다.
 
 !!! warning "Beta 문서"
-    이 문서는 OverAnim `0.1.0 Beta`와 UE `5.8` 테스트 환경을 기준으로 합니다. 플러그인의 Editor UI, 클래스명, Blueprint 노드, 속성명은 영문 표기를 그대로 사용합니다.
+    이 문서는 OverAnim `0.2.1`와 UE `5.8` 테스트 환경을 기준으로 합니다. 플러그인의 Editor UI, 클래스명, Blueprint 노드, 속성명은 영문 표기를 그대로 사용합니다.
 
 ## 빠른 흐름
 
@@ -11,7 +11,7 @@ OverAnim은 Skeletal Mesh에 **저작 가능한 과장 변형**을 추가하는 
 2. `Bone Groups`에서 변형 범위인 Region(리전)을 정하고 본 마스크를 구성합니다.
 3. `Module Stack`에 효과를 추가하고 `Response Rules`로 Signal 또는 모션 단계와 연결합니다.
 4. Actor에 `Over Anim Component`를 추가하고 `Deformer Asset`을 지정합니다.
-5. `Apply OverAnim` 후 Blueprint, Animation Notify, Hit/Collision/Damage 입력으로 Signal을 보냅니다.
+5. `Apply Over Anim` 후 Blueprint, Animation Notify, Hit/Collision/Damage 입력으로 Signal을 보냅니다.
 
 ## 문서 범위
 
