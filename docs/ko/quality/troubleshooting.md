@@ -35,6 +35,7 @@
 | 특정 Animation에서만 Six-Stage Motion이 안 나옴 | Region의 `Analyze Animations`, `Allowed Animations`와 Asset의 `Applied Animations`를 비교합니다. selected 항목은 두 목록에 모두 있어야 합니다. |
 | Stage Curve가 무시됨 | `Authored Stage Curve` 이름과 animation curve를 확인합니다. companion weight curve만 설정할 수 없으며, valid Stage Curve는 Marker와 automatic analysis보다 우선합니다. |
 | Joint Volume Corrective를 Rule에 연결함 | 이 Module은 Signal/Response Rule 대상으로 쓰지 않습니다. |
+| Output Log에 `OverAnim motion phase sample/dispatch/release` 줄이 계속 나옴 | 에셋 Motion Signal 설정의 `Log Generated Signals`가 켜져 있습니다. 진단용 옵션이므로 끄세요. 0.2.0 샘플은 켜진 채로 들어 있었습니다. |
 
 ## 계약 제한
 

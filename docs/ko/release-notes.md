@@ -13,6 +13,7 @@
 - **반복 애니메이션에서 효과가 멈춤.** 반복 재생되는 Animation Sequence가 되감기거나 Montage Section이 자기 자신으로 반복될 때마다 자동 반응이 다시 시작됩니다. 새 설정 `Treat Animation Loops as New Actions`로 제어하며, 기본값은 켜짐입니다. [Motion Analyzer](authoring/motion-analyzer.md)를 참고하세요.
 - **잘못된 검증 경고.** 자동 동작 단계를 쓰지 않는 레시피의 에셋에서 stage response 누락 경고가 나오지 않습니다.
 - **에디터 아이콘 누락.** UE 5.8에서 Reset과 옵션 버튼의 아이콘이 보입니다.
+- **샘플 실행 시 로그 폭주.** 샘플 에셋 6개가 `Log Generated Signals`가 켜진 채 저장돼 있어, PIE 중 Output Log가 `LogOverAnimComponent`·`LogOverAnimRuntime` 줄로 가득 찼습니다. 이제 모든 샘플에서 기본값대로 꺼져 있습니다.
 
 ### 샘플
 

@@ -13,6 +13,7 @@
 - **Effects stopped on looping animations.** Automatic responses restart each time a looping Animation Sequence repeats or a Montage Section loops to itself. The new `Treat Animation Loops as New Actions` setting controls this and is on by default. See [Motion Analyzer](authoring/motion-analyzer.md).
 - **False validation warning.** Assets whose recipes use no automatic motion stage no longer warn about missing stage responses.
 - **Missing editor icons.** The Reset and options buttons show their icons in UE 5.8.
+- **Log spam from the samples.** Six sample assets were saved with `Log Generated Signals` on, so PIE filled the Output Log with `LogOverAnimComponent` and `LogOverAnimRuntime` lines. It is now off in all samples, matching the default.
 
 ### Samples
 

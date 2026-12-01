@@ -35,6 +35,7 @@ For faster diagnosis, isolate problems in this order: **asset contract**, then *
 | Six-Stage Motion fails only for a specific Animation | Compare the Region's `Analyze Animations` and `Allowed Animations` with the Asset's `Applied Animations`. Selected entries must appear in both lists. |
 | A Stage Curve is ignored | Check the `Authored Stage Curve` name and the animation curve. A companion weight curve cannot be configured alone, and a valid Stage Curve takes priority over Markers and automatic analysis. |
 | Joint Volume Corrective is connected to a Rule | This Module cannot be targeted by a Signal/Response Rule. |
+| The Output Log fills with `OverAnim motion phase sample/dispatch/release` lines | `Log Generated Signals` is on in the asset's Motion Signal settings. It is a diagnostic option; turn it off. Samples from 0.2.0 had it on. |
 
 ## Contract Limitations
 
