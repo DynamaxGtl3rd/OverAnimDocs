@@ -6,8 +6,12 @@ OverAnim에는 샘플 맵이 두 개 들어 있습니다. 맵의 캐릭터는 �
 
 ## 맵 찾기
 
-1. 콘텐츠 브라우저에서 **Settings**를 열고 **Show Plugin Content**를 켭니다.
-2. `Plugins > OverAnim Content > Content > Samples`로 이동합니다.
+레벨 에디터에서 **Tools > OverAnim** 메뉴를 엽니다.
+
+- **Open Overview Sample Map**, **Open Combat Sample Map**: 맵을 바로 엽니다. 현재 레벨에 저장하지 않은 변경이 있으면 먼저 저장할지 묻습니다.
+- **Show Samples in Content Browser**: **Show Plugin Content**를 켜고 샘플 폴더로 이동합니다.
+
+직접 찾으려면 콘텐츠 브라우저의 **Settings**에서 **Show Plugin Content**를 켜고 `Plugins > OverAnim Content > Content > Samples`로 이동합니다.
 
 | 맵 | 경로 |
 | --- | --- |

@@ -6,8 +6,12 @@ The maps work in any project after you enable the plugin. They do not need proje
 
 ## Find the maps
 
-1. In the Content Browser, open **Settings** and enable **Show Plugin Content**.
-2. Open `Plugins > OverAnim Content > Content > Samples`.
+In the Level Editor, open **Tools > OverAnim**:
+
+- **Open Overview Sample Map** and **Open Combat Sample Map** open a map directly. If the current level has unsaved changes, the editor asks you to save them first.
+- **Show Samples in Content Browser** turns on **Show Plugin Content** and goes to the samples folder.
+
+To find them by hand, open **Settings** in the Content Browser, enable **Show Plugin Content**, and open `Plugins > OverAnim Content > Content > Samples`.
 
 | Map | Path |
 | --- | --- |
