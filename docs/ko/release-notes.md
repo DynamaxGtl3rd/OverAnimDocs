@@ -28,4 +28,4 @@
 
 ### 설치
 
-- 플러그인을 `Plugins` 폴더에 둔 블루프린트 전용 프로젝트를 패키징하려면 먼저 프로젝트에 C++ 클래스를 하나 추가합니다. [대표 오류와 제한 사항](quality/troubleshooting.md)을 참고하세요.
+- 0.2.1 소스 다운로드를 `Plugins` 폴더에 둔 블루프린트 전용 프로젝트는 **Edit > Plugins**에서 플러그인을 켜면 패키징됩니다. BuildPlugin 패키지처럼 `OverAnim.uplugin`에 `"EnabledByDefault": false`가 없는 복사본은 여전히 프로젝트에 C++ 클래스가 필요합니다. [대표 오류와 제한 사항](quality/troubleshooting.md)을 참고하세요.

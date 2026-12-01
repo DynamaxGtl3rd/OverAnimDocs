@@ -28,4 +28,4 @@
 
 ### Installation
 
-- To package a Blueprint-only project that has the plugin in its `Plugins` folder, add a C++ class to the project first. See [Common Errors and Limitations](quality/troubleshooting.md).
+- A Blueprint-only project with the 0.2.1 source download in its `Plugins` folder packages once the plugin is enabled in **Edit > Plugins**. A copy without `"EnabledByDefault": false` in `OverAnim.uplugin`, such as a BuildPlugin package, still needs a C++ class in the project. See [Common Errors and Limitations](quality/troubleshooting.md).
