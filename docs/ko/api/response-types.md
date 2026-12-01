@@ -1,6 +1,6 @@
 # Response Types
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Runtime/OverAnimResponseTypes.h`
 
 Response는 Signal을 특정 Bone Group과 Module의 시각적 결과로 바꾸는 계약입니다. 모든 route 이름은 같은 `UOverAnimMeshDeformer` 안에서 해석됩니다.

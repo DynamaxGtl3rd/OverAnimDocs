@@ -83,13 +83,11 @@ Simple values do not modify Detailed fields. Runtime applies these knobs to auth
 
 | UI name | C++ property | Default · unit · range | Visibility · effect |
 | --- | --- | --- | --- |
-| `Enable Collision Trigger` | `bEnableCollisionTrigger` | `false` | Shown with motion. Gates motion target by trigger result. If `Trigger Bone` is `None`, current implementation leaves gate open. |
-| `Trigger Bone` | `TriggerBoneName` | `None` | Shown when trigger is enabled with motion. Finds a control point in this Bone Group whose motion is tested. If not found, collision gate is not applied. |
-| `Trace Length` | `TraceLength` | `200.0 cm`, `>= 0` | Same condition. Upper bound for `Trigger Distance` during initialization. Current `PerformMotionTriggerTrace()` uses sphere overlap at origin rather than casting a ray of this length, so overlap result ignores it. |
-| `Trigger Distance` | `TriggerDistance` | `100.0 cm`, `>= 0` | Same condition. Clamped to `Trace Length` during initialization. Current sphere-overlap implementation does not use it for hit-distance testing. |
-| `Sphere Radius` | `SphereRadius` | `10.0 cm`, `>= 0` | Same condition. Radius of current runtime sphere overlap using `Trigger Collision Channel`. |
+| `Enable Collision Trigger` | `bEnableCollisionTrigger` | `false` | Shown with motion. Gates motion target by trigger result. If `Trigger Bone Name` is `None`, current implementation leaves gate open. |
+| `Trigger Bone Name` | `TriggerBoneName` | `None` | Shown when trigger is enabled with motion. Finds a control point in this Bone Group whose motion is tested. If not found, collision gate is not applied. |
+| `Sphere Radius` | `SphereRadius` | `10.0 cm`, `>= 0.1` | Same condition. Radius of current runtime sphere overlap using `Trigger Collision Channel`. |
 | `Trigger Collision Channel` | `TriggerCollisionChannel` | `WorldStatic` | Same condition. Collision channel for sphere overlap. |
-| `Draw Debug Trace` | `bDrawDebugTrace` | `false` | Same condition. Draws current overlap sphere in debug builds. |
+| `Draw Debug Overlap` | `bDrawDebugTrace` | `false` | Same condition. Draws current overlap sphere in debug builds. |
 
 ### `OverAnim` (inherited)
 

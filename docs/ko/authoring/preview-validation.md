@@ -29,7 +29,7 @@ Viewport Show 메뉴에서는 `Selected Squash Span`, `Bone Stats`, `Camera Read
 - `Allowed Animations`와 Asset의 `Applied Animations` 불일치
 - Stage Curve 없이 companion weight curve만 지정한 상태
 - 사용할 수 없는 `Primary Chain`
-- Squash & Stretch의 `Incomplete Span`과 span 밖 attachment
+- Squash & Stretch의 `Incomplete Bone Chain`과 span 밖 attachment
 
 ## Validate
 

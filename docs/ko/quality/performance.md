@@ -4,7 +4,7 @@
 
 ## Bounds와 화면 확인
 
-`UOverAnimComponent`는 활성 Region과 Module에서 필요한 보수적 render bounds를 계산해 Target Mesh의 `Bounds Scale`을 자동 조정합니다. 확장은 즉시 적용하고 축소는 3 frame 지연하여 경계에서 shadow와 culling이 깜빡이는 것을 줄입니다. `Clear OverAnim`은 OverAnim이 소유한 값일 때 이전 또는 외부 기준값을 복원합니다.
+`UOverAnimComponent`는 활성 Region과 Module에서 필요한 보수적 render bounds를 계산해 Target Mesh의 `Bounds Scale`을 자동 조정합니다. 확장은 즉시 적용하고 축소는 3 frame 지연하여 경계에서 shadow와 culling이 깜빡이는 것을 줄입니다. `Clear Over Anim`은 OverAnim이 소유한 값일 때 이전 또는 외부 기준값을 복원합니다.
 
 Mesh bounds가 NaN이거나 extent가 유효하지 않으면 dynamic bounds가 비활성화되고 warning이 기록됩니다. 이때 큰 변형은 culling 또는 shadow에서 잘릴 수 있으므로 `Result`, `Split`, 실제 gameplay camera와 shadow pass를 함께 확인합니다. Camera Safety Limit과 Camera Readability Correction은 화면상 변형 정책이며 render bounds 계산과는 별개입니다.
 

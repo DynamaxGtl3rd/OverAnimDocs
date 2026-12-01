@@ -3,7 +3,7 @@
 OverAnim is an Unreal Engine plugin that adds **authorable exaggerated deformation** to Skeletal Meshes. Effects are stacked per Bone Group and can respond to animation motion, Notifies, and gameplay Signals.
 
 !!! warning "Beta documentation"
-    This documentation targets OverAnim `0.1.0 Beta` and the UE `5.8` test environment. Editor UI labels, class names, Blueprint nodes, and property names are preserved in English.
+    This documentation targets OverAnim `0.2.1` and the UE `5.8` test environment. Editor UI labels, class names, Blueprint nodes, and property names are preserved in English.
 
 ## Quick workflow
 
@@ -11,7 +11,7 @@ OverAnim is an Unreal Engine plugin that adds **authorable exaggerated deformati
 2. Define deformation Regions and bone masks in `Bone Groups`.
 3. Add effects to the `Module Stack` and connect them to Signals or motion stages through `Response Rules`.
 4. Add an `Over Anim Component` to the Actor and assign its `Deformer Asset`.
-5. Call `Apply OverAnim`, then submit Signals through Blueprint, Animation Notifies, or Hit/Collision/Damage input.
+5. Call `Apply Over Anim`, then submit Signals through Blueprint, Animation Notifies, or Hit/Collision/Damage input.
 
 ## Documentation scope
 

@@ -1,6 +1,6 @@
 # Effect Modules
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Asset/OverAnimModule.h`
 
 이 인덱스는 Module Stack에 추가할 9개 module의 공개 저작 계약으로 연결됩니다. 각 페이지는 실제 C++ 공개 필드, `EditCondition`, runtime validation과 Simple knob의 런타임 해석을 기준으로 작성되었습니다. renderer proxy와 shader state는 외부 저작 계약이 아니므로 제외합니다.
@@ -75,7 +75,7 @@ Asset Editor의 `Simple`과 `Details`는 같은 runtime parameter를 서로 다�
 
 `EOverAnimModulePhase`는 module을 실행 구획으로 나눕니다. `PhaseOrder`는 같은 값의 module끼리만 적용되며, Automatic Six-Stage Motion의 `Starting Pose`·`Action` 등의 단계 선택값이 아닙니다.
 
-| 값 · UI 표시명 | 의미 | OverAnim `0.1.0 Beta` 내장 module |
+| 값 · UI 표시명 | 의미 | OverAnim `0.2.1` 내장 module |
 | --- | --- | --- |
 | `Dynamics` · `Dynamics` | guide bone의 동적 변형을 담당하는 실행 구획입니다. | `Transform Spring`, `Follow Through`, `Bone Scaler` |
 | `Shape` · `Shape` | surface/volume 형태를 바꾸는 실행 구획입니다. | `Mesh Bulge`, `Squash & Stretch`, `Contact Dent + Ring Bulge`, `Joint Volume Corrective` |

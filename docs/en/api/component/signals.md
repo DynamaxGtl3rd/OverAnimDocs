@@ -14,7 +14,7 @@ Generic Signal types and Response-route fields follow [Signal · Impact Types](.
 
 ### `EOverAnimSignalDirectionSource`
 
-Direction source for `Submit Named OverAnim Signal From Owner`.
+Direction source for `Submit Named Over Anim Signal From Owner`.
 
 | Value | UI name | Resolved direction |
 | --- | --- | --- |

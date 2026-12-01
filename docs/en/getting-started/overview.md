@@ -12,7 +12,7 @@ The central OverAnim concept is that **Regions, Modules, and Responses are store
 
 ## Terminology
 
-This documentation uses the exact UI and API names shown in Unreal Editor. Labels such as `Target Skeleton`, `Response Rules`, and `Submit OverAnim Signal` are not renamed.
+This documentation uses the exact UI and API names shown in Unreal Editor. Labels such as `Target Skeleton`, `Response Rules`, and `Submit Over Anim Signal` are not renamed.
 
 Contact Dent + Ring Bulge and Impact Ripple accept only Pulse Signals with a valid contact point and normal. The API Reference documents the Signal, Region, Module, and Response Rule contracts individually.
 

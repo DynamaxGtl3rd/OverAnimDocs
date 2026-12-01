@@ -1,6 +1,6 @@
 # Motion · Simulation Types
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Runtime/OverAnimSimulationTypes.h`, `OverAnimation/Runtime/OverAnimMotionSignalProfile.h`, `OverAnimation/Runtime/OverAnimMotionPhaseAnalyzer.h`
 
 이 페이지는 `UOverAnimMeshDeformer`의 `SimulationSettings`와 `MotionSignalSettings` 구조체를 필드 단위로 설명합니다. analyzer가 만든 Signal의 출력 형식은 [Signal · Impact Types](signal-types.md), response stage 사용법은 [Response Types](response-types.md)를 참조합니다.
@@ -90,6 +90,7 @@
 | Analyze Automatic Stages | `ActivationScope` | `ContinuousAnimation` | automatic analyzer를 항상 실행할지 Montage/explicit action window 안에서만 실행할지 선택합니다. Gameplay, Notify와 다른 motion Signal을 억제하지 않습니다. |
 | Use Montage Action Boundaries | `bUseMontageActionBoundaries` | `true` | Montage 시작에 새 action cycle을 엽니다. 중단된 Montage는 blend-out에서 닫지만 정상 blend-out은 Montage 종료까지 분석하여 Recoil/Settle을 보존합니다. |
 | Treat Montage Parts as Separate Actions | `bTreatMontageSectionsAsSeparateActions` | `false` | 이전 bool이 true일 때 표시됩니다. Section 또는 embedded Animation Sequence 전환을 새 action cycle로 취급합니다. |
+| Treat Animation Loops as New Actions | `bTreatAnimationLoopsAsNewActions` | `true` | 가장 큰 비중으로 반복 재생되는 Animation Sequence(Anim Blueprint 시퀀스 플레이어 또는 Single Node)가 다시 시작되거나, Montage가 통째로 반복될 때(Section이 자기 자신으로 반복되거나 앞 Section으로 돌아갈 때)마다 새 action cycle을 시작합니다. `Treat Montage Parts as Separate Actions`가 켜져 있으면 자기 자신으로 반복되는 Section(예: Charge)은 유지 동작으로 보고 다시 시작하지 않습니다. 블렌드 비중이 절반 이상인 플레이어만 보므로 크로스페이드 도중과 Blend Space 반복은 다시 시작하지 않습니다. 반복 전체를 하나의 연속 동작으로 다룰 때는 끕니다. 0.2.1에서 추가되었습니다. |
 | Rebase On Anim State Transitions | `bRebaseOnAnimStateTransitions` | `true` | Anim Blueprint state crossfade가 갑작스러운 Region motion으로 검출되지 않도록 derivative를 전환 중과 종료 시 재기준화합니다. 다른 Signal과 deformation simulation은 reset하지 않습니다. |
 | Stage Timing | `TimeBasis` | `ActionTempoRelative` | detected tempo와 fixed seconds 중 timing basis를 선택합니다. |
 | Detection Sensitivity | `Sensitivity` | `Balanced` | built-in threshold preset 또는 `Custom` 상태입니다. |

@@ -1,6 +1,6 @@
 # Signal · Impact Types
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Header: `OverAnimation/Runtime/OverAnimSignalTypes.h`
 
 A Signal is the input contract interpreted by Response Rules. For Signal nodes on `UOverAnimComponent`, see [Component Signal API](component/signals.md); for Rule routes, see [Response Types](response-types.md).

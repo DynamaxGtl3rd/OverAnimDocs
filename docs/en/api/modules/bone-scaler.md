@@ -1,6 +1,6 @@
 # Bone Scaler
 
-`UOverAnimBoneScalerModule` is an advanced Dynamics Phase module that changes skeletal transform scale using bone velocity. It can propagate the effect to descendants of the target bone and to socket and attachment positions. Its settings are declared in `OverAnimation/Asset/OverAnimModule.h`; this page covers OverAnim `0.1.0 Beta` / UE 5.8.
+`UOverAnimBoneScalerModule` is an advanced Dynamics Phase module that changes skeletal transform scale using bone velocity. It can propagate the effect to descendants of the target bone and to socket and attachment positions. Its settings are declared in `OverAnimation/Asset/OverAnimModule.h`; this page covers OverAnim `0.2.1` / UE 5.8.
 
 ## **Purpose**
 

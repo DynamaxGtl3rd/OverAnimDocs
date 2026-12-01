@@ -1,6 +1,6 @@
 # Transform Spring
 
-`UOverAnimTransformSpringModule`은 선택한 guide bone의 Position, Rotation, Scale에 지연·overshoot·settle을 적용하는 Dynamics Phase 모듈입니다. 설정은 `OverAnimation/Asset/OverAnimModule.h`에 선언되어 있으며, 이 페이지는 OverAnim `0.1.0 Beta` / UE 5.8 기준입니다.
+`UOverAnimTransformSpringModule`은 선택한 guide bone의 Position, Rotation, Scale에 지연·overshoot·settle을 적용하는 Dynamics Phase 모듈입니다. 설정은 `OverAnimation/Asset/OverAnimModule.h`에 선언되어 있으며, 이 페이지는 OverAnim `0.2.1` / UE 5.8 기준입니다.
 
 ## **목적**
 

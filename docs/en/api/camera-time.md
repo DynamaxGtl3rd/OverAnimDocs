@@ -1,6 +1,6 @@
 # Camera · Time Types
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Header: `OverAnimation/Runtime/OverAnimComponent.h`
 
 This page documents the public enums and settings structures for Camera Safety, Camera Readability, slow motion, and pause used by `UOverAnimComponent`. See [UOverAnimComponent](component/index.md) for Blueprint node inputs, returns, and state changes.
@@ -19,7 +19,7 @@ This page documents the public enums and settings structures for Camera Safety, 
 |  | `FinishExistingEffectsInRealTime` | Stops new responses but completes active envelopes/springs/releases in real time. |
 | `EOverAnimScreenSpaceSilhouettePolicy` | `AbsolutePixelSafety` | Applies one global pixel cap to all composed points. |
 |  | `RegionRelativeReadability` | Applies a cap based on a Region's projected diameter, followed by the global cap. |
-| `EOverAnimSignalDirectionSource` | `WorldUp`, `WorldDown`, `OwnerUp`, `OwnerDown`, `OwnerForward`, `OwnerRight`, `OwnerVelocity` | Sources used by `Submit Named OverAnim Signal From Owner` and Notifies to create a world-space Signal direction. Zero Owner velocity may fail to provide a usable direction. |
+| `EOverAnimSignalDirectionSource` | `WorldUp`, `WorldDown`, `OwnerUp`, `OwnerDown`, `OwnerForward`, `OwnerRight`, `OwnerVelocity` | Sources used by `Submit Named Over Anim Signal From Owner` and Notifies to create a world-space Signal direction. Zero Owner velocity may fail to provide a usable direction. |
 
 ## FOverAnimViewDependentStylizationSettings
 

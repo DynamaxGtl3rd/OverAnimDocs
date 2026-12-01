@@ -2,7 +2,8 @@
 
 ## 지원 기준
 
-- OverAnim 플러그인 버전: `0.1.0 Beta`
+- OverAnim 플러그인 버전: `0.2.1`
+- OverAnim과 함께 켜지는 플러그인: `Enhanced Input`, `StateTree`, `Gameplay StateTree` (Combat 샘플에서 사용)
 - 문서 검증 환경: Unreal Engine `5.8`
 - 대상: Skeletal Mesh와 해당 Mesh의 Skeleton
 
@@ -21,7 +22,7 @@ Preview는 Editor 전용 상태입니다. `Validate`는 Preview Mesh가 있어�
 
 ## 런타임 적용 조건
 
-`Apply OverAnim`이 성공하려면 다음 조건이 필요합니다.
+`Apply Over Anim`이 성공하려면 다음 조건이 필요합니다.
 
 1. `Over Anim Component`가 유효한 Skeletal Mesh를 찾을 수 있어야 합니다.
 2. `Deformer Asset`의 `Target Skeleton`과 대상 Mesh Skeleton이 일치해야 합니다.

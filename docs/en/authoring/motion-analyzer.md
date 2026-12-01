@@ -37,6 +37,8 @@ When CharacterMovement is present, it is preferred for Grounded detection. Other
 
 When `Use Montage Action Boundaries` is enabled, Montage start opens a new cycle. An interrupted Montage closes immediately at blend-out, while a normal blend-out continues analysis through Montage completion to preserve `Recoil` and `Settle` motion. `Treat Montage Parts as Separate Actions` opens a new action not only when the Section changes, but also when the embedded Animation Sequence changes within the Montage.
 
+With `Treat Animation Loops as New Actions` (on by default), a looping Animation Sequence or a Montage that repeats as a whole (a Section loops to itself or returns to an earlier Section) also opens a new cycle each time it repeats, so repeated attacks keep reacting. When `Treat Montage Parts as Separate Actions` is on, a self-looping Section such as Charge is a held part and keeps its cycle.
+
 `Rebase On Anim State Transitions` is enabled by default. It automatically rebases pose derivatives during Anim Blueprint state crossfades, so you do not need to call `Start New Automatic Motion Action` for every ordinary State Machine transition. Use this Blueprint/C++ function when gameplay must explicitly open a new action boundary. Use `Cancel Automatic Motion Action` to close and re-arm the current action.
 
 `Starting Pose Return Tolerance` requires root-relative Region motion to return near the starting pose before closing the cycle. A value of `1` effectively disables the positional-return guard.

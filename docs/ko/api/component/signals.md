@@ -14,7 +14,7 @@
 
 ### `EOverAnimSignalDirectionSource`
 
-`Submit Named OverAnim Signal From Owner`의 방향 원본입니다.
+`Submit Named Over Anim Signal From Owner`의 방향 원본입니다.
 
 | 값 | UI 이름 | 해석하는 direction |
 | --- | --- | --- |

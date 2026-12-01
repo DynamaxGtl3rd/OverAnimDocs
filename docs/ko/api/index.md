@@ -1,6 +1,6 @@
 # Blueprint / C++ API Reference
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 공개 헤더 루트: `OverAnimation/`
 
 이 영역은 식별자, 속성, 함수, Enum을 기준으로 찾는 레퍼런스입니다. 저작 흐름과 편집 화면의 의미는 [Manual](../index.md)에서 다룹니다. 실제 Unreal Editor UI, 클래스명, Blueprint 노드명, C++ 속성명은 영문 표기를 유지합니다.

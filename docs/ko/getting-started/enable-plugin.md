@@ -12,7 +12,7 @@
 
 3. 플러그인을 활성화하고 Editor를 재시작합니다.
 
-프로젝트에 플러그인을 직접 포함하는 경우에는 `Plugins/OverAnim/OverAnim.uplugin`이 프로젝트의 플러그인 검색 경로 아래에 있어야 합니다.
+프로젝트에 플러그인을 직접 포함하는 경우에는 `Plugins/OverAnim/OverAnim.uplugin`이 프로젝트의 플러그인 검색 경로 아래에 있어야 합니다. 플러그인을 `Plugins` 폴더에 둔 블루프린트 전용 프로젝트를 패키징하려면, 먼저 프로젝트에 C++ 클래스를 하나 추가합니다(**Tools > New C++ Class**). 그렇지 않으면 패키징한 게임이 시작하자마자 종료됩니다. [대표 오류와 제한 사항](../quality/troubleshooting.md)을 참고하세요.
 
 ## 활성화 확인
 

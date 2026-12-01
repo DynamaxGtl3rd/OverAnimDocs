@@ -1,6 +1,6 @@
 # Camera · Time Types
 
-> 기준: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> 기준: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > 헤더: `OverAnimation/Runtime/OverAnimComponent.h`
 
 이 페이지는 `UOverAnimComponent`가 사용하는 Camera Safety, Camera Readability, slow-motion, pause의 공개 Enum과 설정 구조체입니다. Blueprint 노드의 입력·반환·상태 변화는 [UOverAnimComponent](component/index.md)에서 확인합니다.
@@ -19,7 +19,7 @@
 |  | `FinishExistingEffectsInRealTime` | 새 response를 중지하지만 active envelope/spring/release는 real time으로 완료합니다. |
 | `EOverAnimScreenSpaceSilhouettePolicy` | `AbsolutePixelSafety` | 모든 composed point에 하나의 global pixel cap을 적용합니다. |
 |  | `RegionRelativeReadability` | Region projected diameter 비율 cap을 먼저 적용한 뒤 global cap을 적용합니다. |
-| `EOverAnimSignalDirectionSource` | `WorldUp`, `WorldDown`, `OwnerUp`, `OwnerDown`, `OwnerForward`, `OwnerRight`, `OwnerVelocity` | `Submit Named OverAnim Signal From Owner`와 Notify가 world-space Signal direction을 만들 때 사용하는 출처입니다. Owner velocity가 0이면 usable direction을 만들지 못할 수 있습니다. |
+| `EOverAnimSignalDirectionSource` | `WorldUp`, `WorldDown`, `OwnerUp`, `OwnerDown`, `OwnerForward`, `OwnerRight`, `OwnerVelocity` | `Submit Named Over Anim Signal From Owner`와 Notify가 world-space Signal direction을 만들 때 사용하는 출처입니다. Owner velocity가 0이면 usable direction을 만들지 못할 수 있습니다. |
 
 ## FOverAnimViewDependentStylizationSettings
 

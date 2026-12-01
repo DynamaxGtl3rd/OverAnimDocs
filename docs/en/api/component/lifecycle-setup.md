@@ -13,7 +13,7 @@
 | Motion Source Actor Override | `MotionSourceActorOverride` | `nullptr` | Actor from which movement speed and grounded state are read. If empty, searches for the attached Character or an Actor implementing the movement interface. |
 | OverAnim Deformer Asset | `DeformerAsset` | empty | Soft reference to the `UOverAnimMeshDeformer` to apply. The target mesh's Skeleton must match the asset's `Target Skeleton`. |
 | Apply on Begin Play | `bApplyOnBeginPlay` | `true` | Calls `ApplyOverAnim()` from `BeginPlay`. Writes an error log on failure. |
-| Restore Previous Deformer on Clear | `bRestorePreviousMeshDeformer` | `true` | If the Component directly replaced the mesh deformer, restores the previous deformer on `Clear OverAnim`/shutdown. If there was no previous deformer or this is disabled, clears the mesh deformer. |
+| Restore Previous Deformer on Clear | `bRestorePreviousMeshDeformer` | `true` | If the Component directly replaced the mesh deformer, restores the previous deformer on `Clear Over Anim`/shutdown. If there was no previous deformer or this is disabled, clears the mesh deformer. |
 
 ### Runtime Master Switch
 

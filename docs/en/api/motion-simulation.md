@@ -1,6 +1,6 @@
 # Motion · Simulation Types
 
-> Baseline: OverAnim `0.1.0 Beta` · Unreal Engine `5.8`  
+> Baseline: OverAnim `0.2.1` · Unreal Engine `5.8`  
 > Headers: `OverAnimation/Runtime/OverAnimSimulationTypes.h`, `OverAnimation/Runtime/OverAnimMotionSignalProfile.h`, `OverAnimation/Runtime/OverAnimMotionPhaseAnalyzer.h`
 
 This page documents the `SimulationSettings` and `MotionSignalSettings` structures of `UOverAnimMeshDeformer` field by field. See [Signal · Impact Types](signal-types.md) for the output format of analyzer-generated Signals and [Response Types](response-types.md) for using response stages.
@@ -90,6 +90,7 @@ The following `FOverAnimSimulationSettings` helpers are C++ functions, not Bluep
 | Analyze Automatic Stages | `ActivationScope` | `ContinuousAnimation` | Selects whether the automatic analyzer always runs or only within Montage/explicit action windows. Does not suppress Gameplay, Notify, or other motion Signals. |
 | Use Montage Action Boundaries | `bUseMontageActionBoundaries` | `true` | Opens a new action cycle at Montage start. Interrupted Montages close at blend-out, while normal blend-out is analyzed through Montage completion to preserve Recoil/Settle. |
 | Treat Montage Parts as Separate Actions | `bTreatMontageSectionsAsSeparateActions` | `false` | Displayed when the previous boolean is true. Treats Section or embedded Animation Sequence transitions as new action cycles. |
+| Treat Animation Loops as New Actions | `bTreatAnimationLoopsAsNewActions` | `true` | Starts a new action cycle each time the dominant looping Animation Sequence repeats (Anim Blueprint sequence player or Single Node) or a Montage repeats as a whole: a Section loops to itself or returns to an earlier Section. With `Treat Montage Parts as Separate Actions` on, a self-looping Section (for example Charge) is held and does not restart. A player needs at least half the blend weight, so mid-crossfade and Blend Space loops do not restart. Turn off when a loop is one continuous motion. Added in 0.2.1. |
 | Rebase On Anim State Transitions | `bRebaseOnAnimStateTransitions` | `true` | Rebases derivatives during and after Anim Blueprint state crossfades so they are not detected as sudden Region motion. Does not reset other Signals or deformation simulation. |
 | Stage Timing | `TimeBasis` | `ActionTempoRelative` | Selects detected-tempo or fixed-seconds timing basis. |
 | Detection Sensitivity | `Sensitivity` | `Balanced` | Built-in threshold preset or `Custom` state. |

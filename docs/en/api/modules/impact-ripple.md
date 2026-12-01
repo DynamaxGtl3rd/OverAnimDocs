@@ -71,7 +71,7 @@ Simple values do not modify Detailed fields. Runtime resolves the following valu
 | Automatic Six-Stage Motion | Not supported. This module requires a gameplay contact point and normal. |
 | Required Signal data | `bHasContactPoint`, `bHasContactNormal`, a valid contact point, and a nonzero normal. `Contact Bone Name` is optional, but pins the wave to the bone when valid. |
 
-`Submit OverAnim Impact Signal`, Hit Result, Collision, and Trace/Point/Radial Damage families are Signal paths that include contact data. The module rejects Response Modes other than `Pulse`.
+`Submit Over Anim Impact Signal`, Hit Result, Collision, and Trace/Point/Radial Damage families are Signal paths that include contact data. The module rejects Response Modes other than `Pulse`.
 
 ## **Response Rule parameters and Signal conditions**
 
