@@ -37,7 +37,7 @@ CharacterMovement가 있으면 Grounded 판정에 우선 사용됩니다. 없으
 
 `Use Montage Action Boundaries`가 켜지면 Montage 시작이 새 cycle을 엽니다. 중단된 Montage는 blend-out에서 즉시 닫히지만 정상 blend-out은 Montage 종료까지 분석되어 `Recoil`과 `Settle` motion을 보존합니다. `Treat Montage Parts as Separate Actions`는 Section뿐 아니라 Montage 안의 embedded Animation Sequence가 바뀔 때도 새 action을 엽니다.
 
-`Treat Animation Loops as New Actions`(기본값 켜짐)를 쓰면 반복 재생되는 Animation Sequence나 자기 자신으로 반복되는 Montage Section도 반복될 때마다 새 cycle을 엽니다. 그래서 같은 공격을 반복해도 반응이 계속 나옵니다.
+`Treat Animation Loops as New Actions`(기본값 켜짐)를 쓰면 반복 재생되는 Animation Sequence나 통째로 반복되는 Montage(Section이 자기 자신으로 반복되거나 앞 Section으로 돌아감)도 반복될 때마다 새 cycle을 엽니다. 그래서 같은 공격을 반복해도 반응이 계속 나옵니다. `Treat Montage Parts as Separate Actions`가 켜져 있으면 Charge처럼 자기 자신으로 반복되는 Section은 유지 동작이라 cycle을 이어 갑니다.
 
 `Rebase On Anim State Transitions`의 기본값은 켜짐입니다. Anim Blueprint state crossfade 동안 pose derivative를 자동으로 재기준화하므로, 일반 State Machine 전환마다 `Start New Automatic Motion Action`을 호출할 필요가 없습니다. 이 Blueprint/C++ 함수는 게임플레이가 명시적으로 새 action boundary를 열어야 할 때 사용합니다. 현재 action을 닫고 재무장하려면 `Cancel Automatic Motion Action`을 사용합니다.
 

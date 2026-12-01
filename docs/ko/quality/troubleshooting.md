@@ -31,7 +31,7 @@
 | Contact 효과가 없음 | Contact Point와 Contact Normal이 모두 있는 Pulse Signal인지 확인합니다. 일반 Named Signal은 부족할 수 있습니다. |
 | Notify 창에서만 효과가 안 보임 | Rule이 `Notify Activation Channel`을 요구하는지와 Notify의 채널 이름을 비교합니다. |
 | Six-Stage Motion이 안 나옴 | Motion Signal 설정과 Rule Timing Driver, 해당 Module Driver Mode를 모두 확인합니다. |
-| 반복 애니메이션에서 Six-Stage Motion이 첫 회차에만 나옴 | Motion Signal 설정의 `Treat Animation Loops as New Actions`를 확인합니다. 반복 재생되는 Animation Sequence와 자기 자신으로 반복되는 Montage Section이 대상입니다. Blend Space 반복은 새 동작으로 보지 않으므로, 새 동작이 시작되는 지점에서 `Start New Automatic Motion Action`을 호출합니다. |
+| 반복 애니메이션에서 Six-Stage Motion이 첫 회차에만 나옴 | Motion Signal 설정의 `Treat Animation Loops as New Actions`를 확인합니다. 반복 재생되는 Animation Sequence와 통째로 반복되는 Montage가 대상입니다. `Treat Montage Parts as Separate Actions`가 켜져 있으면 자기 자신으로 반복되는 Section은 유지 동작이라 다시 시작하지 않습니다. Blend Space 반복은 새 동작으로 보지 않으므로, 새 동작이 시작되는 지점에서 `Start New Automatic Motion Action`을 호출합니다. |
 | 특정 Animation에서만 Six-Stage Motion이 안 나옴 | Region의 `Analyze Animations`, `Allowed Animations`와 Asset의 `Applied Animations`를 비교합니다. selected 항목은 두 목록에 모두 있어야 합니다. |
 | Stage Curve가 무시됨 | `Authored Stage Curve` 이름과 animation curve를 확인합니다. companion weight curve만 설정할 수 없으며, valid Stage Curve는 Marker와 automatic analysis보다 우선합니다. |
 | Joint Volume Corrective를 Rule에 연결함 | 이 Module은 Signal/Response Rule 대상으로 쓰지 않습니다. |

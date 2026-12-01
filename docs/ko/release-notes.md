@@ -10,7 +10,7 @@
 - **Region이 꺼지면 진행 중인 반응이 끊김.** 이미 시작된 반응은 Region이 Always Active가 아니어도 release까지 끝납니다.
 - **Transform Spring 잔류.** 반응으로만 트리거된 스프링이 기본 포즈로 돌아갑니다. 첫 프레임에 들어온 pulse도 빠지지 않습니다.
 - **Master Effect Intensity 0.** 0에서는 기본 스키닝만 렌더링합니다. 시뮬레이션은 계속되므로 값을 다시 올리면 현재 상태에서 이어집니다.
-- **반복 애니메이션에서 효과가 멈춤.** 반복 재생되는 Animation Sequence가 되감기거나 Montage Section이 자기 자신으로 반복될 때마다 자동 반응이 다시 시작됩니다. 새 설정 `Treat Animation Loops as New Actions`로 제어하며, 기본값은 켜짐입니다. [Motion Analyzer](authoring/motion-analyzer.md)를 참고하세요.
+- **반복 애니메이션에서 효과가 멈춤.** 반복 재생되는 Animation Sequence가 되감기거나 Montage가 통째로 반복될 때마다 자동 반응이 다시 시작됩니다. Montage 부분을 별도 동작으로 나눈 경우 자기 자신으로 반복되는 Section(Charge)은 하나의 유지 동작으로 남습니다. 새 설정 `Treat Animation Loops as New Actions`로 제어하며, 기본값은 켜짐입니다. [Motion Analyzer](authoring/motion-analyzer.md)를 참고하세요.
 - **잘못된 검증 경고.** 자동 동작 단계를 쓰지 않는 레시피의 에셋에서 stage response 누락 경고가 나오지 않습니다.
 - **에디터 아이콘 누락.** UE 5.8에서 Reset과 옵션 버튼의 아이콘이 보입니다.
 - **샘플 실행 시 로그 폭주.** 샘플 에셋 6개가 `Log Generated Signals`가 켜진 채 저장돼 있어, PIE 중 Output Log가 `LogOverAnimComponent`·`LogOverAnimRuntime` 줄로 가득 찼습니다. 이제 모든 샘플에서 기본값대로 꺼져 있습니다.

@@ -10,7 +10,7 @@
 - **Responses cut off when a Region is disabled.** A response that is already running finishes its release, even when its Region is not set to Always Active.
 - **Transform Spring residue.** A spring triggered only by a response settles back to the rest pose. A pulse on the first frame is no longer dropped.
 - **Master Effect Intensity 0.** At 0, only base skinning is rendered. Simulation continues, so raising the intensity again resumes from the current state.
-- **Effects stopped on looping animations.** Automatic responses restart each time a looping Animation Sequence repeats or a Montage Section loops to itself. The new `Treat Animation Loops as New Actions` setting controls this and is on by default. See [Motion Analyzer](authoring/motion-analyzer.md).
+- **Effects stopped on looping animations.** Automatic responses restart each time a looping Animation Sequence repeats or a Montage loops as a whole. A self-looping Section stays one held action when Montage parts are separate actions (Charge). The new `Treat Animation Loops as New Actions` setting controls this and is on by default. See [Motion Analyzer](authoring/motion-analyzer.md).
 - **False validation warning.** Assets whose recipes use no automatic motion stage no longer warn about missing stage responses.
 - **Missing editor icons.** The Reset and options buttons show their icons in UE 5.8.
 - **Log spam from the samples.** Six sample assets were saved with `Log Generated Signals` on, so PIE filled the Output Log with `LogOverAnimComponent` and `LogOverAnimRuntime` lines. It is now off in all samples, matching the default.
