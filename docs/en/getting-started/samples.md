@@ -42,6 +42,11 @@ Press **Play**. Every station loops its animation, so you can watch each one wit
 
 Slow motion is useful here: the stages of each response are easier to follow at a lower time scale.
 
+### How the stations loop
+
+- Most characters play a looping Animation Sequence in Single Node mode. With `Treat Animation Loops as New Actions` on (the default), each repeat starts a new action, so the effects play on every cycle.
+- The combo characters use the `OverAnim Demo Montage Loop` component. It plays the combo Montage and links its sections in a loop, so each attack is a Montage Section change and starts a new action. Select a combo character and check the component to see which Montage it plays.
+
 ## Lvl_Combat
 
 A small arena based on the Third Person template's Combat variant. The player character, the enemy and the dummies use OverAnim, so hits, combos and reactions show the effects in gameplay.

@@ -1,0 +1,27 @@
+# Release Notes
+
+## 0.2.1
+
+0.2.1 is a bug-fix update for 0.2.0. Existing assets open without conversion. Install over 0.2.0; no asset migration is needed.
+
+### Fixes
+
+- **Wrong bones on some meshes.** Deformation passes apply the engine's bone buffer offset. Meshes that share the scene bone buffer no longer read another section's bones.
+- **Responses cut off when a Region is disabled.** A response that is already running finishes its release, even when its Region is not set to Always Active.
+- **Transform Spring residue.** A spring triggered only by a response settles back to the rest pose. A pulse on the first frame is no longer dropped.
+- **Master Effect Intensity 0.** At 0, only base skinning is rendered. Simulation continues, so raising the intensity again resumes from the current state.
+- **Effects stopped on looping animations.** Automatic responses restart each time a looping Animation Sequence repeats or a Montage Section loops to itself. The new `Treat Animation Loops as New Actions` setting controls this and is on by default. See [Motion Analyzer](authoring/motion-analyzer.md).
+- **False validation warning.** Assets whose recipes use no automatic motion stage no longer warn about missing stage responses.
+- **Missing editor icons.** The Reset and options buttons show their icons in UE 5.8.
+
+### Samples
+
+- The sample maps work in any project. **Tools > OverAnim** in the Level Editor opens them. See [Sample Maps](getting-started/samples.md).
+- Overview_Map characters loop their demo animations, and each station has a caption.
+- The Overview player pawn defines its own input (WASD, mouse, Space).
+- Lvl_Combat is a small playable arena. Its classes are part of the plugin as `OverAnimCombat*`.
+- The plugin enables `Enhanced Input`, `StateTree` and `Gameplay StateTree`, which the Combat sample needs.
+
+### Installation
+
+- A plugin copied into a project's `Plugins` folder is no longer enabled automatically. Enable it in **Edit > Plugins**. This lets a packaged Blueprint-only project build the plugin's code into the game. See [Enable the Plugin](getting-started/enable-plugin.md).

@@ -42,6 +42,11 @@ OverAnim에는 샘플 맵이 두 개 들어 있습니다. 맵의 캐릭터는 �
 
 슬로 모션을 쓰면 반응이 단계별로 어떻게 진행되는지 보기 쉽습니다.
 
+### 구역이 반복되는 방식
+
+- 대부분의 캐릭터는 Single Node 모드로 Animation Sequence를 반복 재생합니다. `Treat Animation Loops as New Actions`가 켜져 있으면(기본값) 반복될 때마다 새 동작이 시작되므로 매 회차 효과가 나옵니다.
+- 콤보 캐릭터는 `OverAnim Demo Montage Loop` 컴포넌트를 씁니다. 이 컴포넌트는 콤보 Montage를 재생하면서 섹션을 순환하도록 연결합니다. 그래서 공격마다 Montage Section이 바뀌고 새 동작이 시작됩니다. 콤보 캐릭터를 선택해 컴포넌트를 보면 어떤 Montage를 재생하는지 알 수 있습니다.
+
 ## Lvl_Combat
 
 Third Person 템플릿의 Combat 변형을 바탕으로 한 작은 아레나입니다. 플레이어 캐릭터, 적, 더미에 OverAnim이 적용되어 있어 피격, 콤보, 반응에서 효과를 볼 수 있습니다.

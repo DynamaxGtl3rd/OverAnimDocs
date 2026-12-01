@@ -20,6 +20,8 @@ For faster diagnosis, isolate problems in this order: **asset contract**, then *
 | `Is Over Anim Ready` returns false | The Deformer and Instance Manager are not connected to the Target Mesh. Check BeginPlay order and the Target Mesh. |
 | The previous deformation disappears after clearing | Check the `Restore Previous Mesh Deformer` setting. |
 | Signals work only intermittently | Check Effects Enabled, the global switch, Slow Motion/Pause policies, and the Pending Signal budget. |
+| A packaged Blueprint-only game closes at startup with `OverAnim -> GameplayStateTree` missing | The plugin was copied into the project's `Plugins` folder without being listed in the `.uproject`, so its code was not built into the game. Enable OverAnim in **Edit > Plugins** and package again. Installs from Fab are not affected. |
+| The sample maps are not in the Content Browser | Plugin content is hidden by default. Use **Tools > OverAnim** in the Level Editor, or enable **Show Plugin Content** in the Content Browser settings. See [Sample Maps](../getting-started/samples.md). |
 
 ## Signals and Responses
 
@@ -29,6 +31,7 @@ For faster diagnosis, isolate problems in this order: **asset contract**, then *
 | No Contact effect | Verify that the input is a Pulse Signal with both Contact Point and Contact Normal. A general Named Signal may not be sufficient. |
 | The effect is invisible only inside a Notify window | Check whether the Rule requires `Notify Activation Channel` and compare it with the Notify's channel name. |
 | Six-Stage Motion does not occur | Check Motion Signal settings, the Rule Timing Driver, and the target Module Driver Mode. |
+| Six-Stage Motion plays only on the first cycle of a looping animation | Check `Treat Animation Loops as New Actions` in the Motion Signal settings. It covers a looping Animation Sequence and a Montage Section that loops to itself. A Blend Space loop does not start a new action; call `Start New Automatic Motion Action` where a new action begins. |
 | Six-Stage Motion fails only for a specific Animation | Compare the Region's `Analyze Animations` and `Allowed Animations` with the Asset's `Applied Animations`. Selected entries must appear in both lists. |
 | A Stage Curve is ignored | Check the `Authored Stage Curve` name and the animation curve. A companion weight curve cannot be configured alone, and a valid Stage Curve takes priority over Markers and automatic analysis. |
 | Joint Volume Corrective is connected to a Rule | This Module cannot be targeted by a Signal/Response Rule. |

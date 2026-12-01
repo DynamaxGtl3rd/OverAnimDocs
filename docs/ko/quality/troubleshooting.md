@@ -20,6 +20,8 @@
 | `Is Over Anim Ready`가 false | Deformer와 Instance Manager가 Target Mesh에 연결되지 않았습니다. BeginPlay 순서와 Target Mesh를 확인합니다. |
 | 해제 뒤 이전 변형이 사라짐 | `Restore Previous Mesh Deformer` 설정을 확인합니다. |
 | Signal이 가끔만 작동 | Effects Enabled, 전역 스위치, Slow Motion/Pause 정책, Pending Signal 예산을 확인합니다. |
+| 패키징한 블루프린트 전용 게임이 시작하자마자 종료되고 `OverAnim -> GameplayStateTree`가 없다는 오류가 남 | 플러그인을 프로젝트 `Plugins` 폴더에 복사만 하고 `.uproject`에 등록하지 않아, 플러그인 코드가 게임에 빌드되지 않았습니다. **Edit > Plugins**에서 OverAnim을 켜고 다시 패키징합니다. Fab으로 설치한 경우에는 해당하지 않습니다. |
+| 콘텐츠 브라우저에 샘플 맵이 안 보임 | 플러그인 콘텐츠는 기본적으로 숨겨져 있습니다. 레벨 에디터의 **Tools > OverAnim** 메뉴를 쓰거나, 콘텐츠 브라우저 설정에서 **Show Plugin Content**를 켭니다. [샘플 맵](../getting-started/samples.md)을 참고하세요. |
 
 ## Signal과 Response
 
@@ -29,6 +31,7 @@
 | Contact 효과가 없음 | Contact Point와 Contact Normal이 모두 있는 Pulse Signal인지 확인합니다. 일반 Named Signal은 부족할 수 있습니다. |
 | Notify 창에서만 효과가 안 보임 | Rule이 `Notify Activation Channel`을 요구하는지와 Notify의 채널 이름을 비교합니다. |
 | Six-Stage Motion이 안 나옴 | Motion Signal 설정과 Rule Timing Driver, 해당 Module Driver Mode를 모두 확인합니다. |
+| 반복 애니메이션에서 Six-Stage Motion이 첫 회차에만 나옴 | Motion Signal 설정의 `Treat Animation Loops as New Actions`를 확인합니다. 반복 재생되는 Animation Sequence와 자기 자신으로 반복되는 Montage Section이 대상입니다. Blend Space 반복은 새 동작으로 보지 않으므로, 새 동작이 시작되는 지점에서 `Start New Automatic Motion Action`을 호출합니다. |
 | 특정 Animation에서만 Six-Stage Motion이 안 나옴 | Region의 `Analyze Animations`, `Allowed Animations`와 Asset의 `Applied Animations`를 비교합니다. selected 항목은 두 목록에 모두 있어야 합니다. |
 | Stage Curve가 무시됨 | `Authored Stage Curve` 이름과 animation curve를 확인합니다. companion weight curve만 설정할 수 없으며, valid Stage Curve는 Marker와 automatic analysis보다 우선합니다. |
 | Joint Volume Corrective를 Rule에 연결함 | 이 Module은 Signal/Response Rule 대상으로 쓰지 않습니다. |
