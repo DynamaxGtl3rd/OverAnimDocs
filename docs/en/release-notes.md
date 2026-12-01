@@ -16,6 +16,7 @@
 - **Log spam from the samples.** Six sample assets were saved with `Log Generated Signals` on, so PIE filled the Output Log with `LogOverAnimComponent` and `LogOverAnimRuntime` lines. It is now off in all samples, matching the default.
 - **Startup warnings for unused signals.** At game start, OverAnim warned `signal ... was generated, but no Response Rule accepted it` once per character, Region and signal, even for signals no rule uses (about 90 lines on Overview_Map). The warning now appears only when a rule listens for that signal but is disabled or filtered out. Unused signals log at Verbose.
 - **Sample warnings at startup.** The sample assets no longer warn at startup about disabled modules, ignored Allowed Animations, Automatic Six-Stage Motion with no listening rule, or a Trail notify with no particle system. The samples look and behave the same. A Rule whose mapping turns a small input into zero now logs at Verbose, because staying below the threshold is expected.
+- **Pose snapshot warning on the first frame.** `OverAnim requires an external pose snapshot` no longer appears on the first frame, before the first pose arrives. It now appears only when no pose arrives for 30 samples in a row.
 
 ### Samples
 
