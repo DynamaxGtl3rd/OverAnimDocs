@@ -25,4 +25,4 @@
 
 ### Installation
 
-- A plugin copied into a project's `Plugins` folder is no longer enabled automatically. Enable it in **Edit > Plugins**. This lets a packaged Blueprint-only project build the plugin's code into the game. See [Enable the Plugin](getting-started/enable-plugin.md).
+- To package a Blueprint-only project that has the plugin in its `Plugins` folder, add a C++ class to the project first. See [Common Errors and Limitations](quality/troubleshooting.md).

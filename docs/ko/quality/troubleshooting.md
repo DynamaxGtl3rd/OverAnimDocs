@@ -20,7 +20,7 @@
 | `Is Over Anim Ready`가 false | Deformer와 Instance Manager가 Target Mesh에 연결되지 않았습니다. BeginPlay 순서와 Target Mesh를 확인합니다. |
 | 해제 뒤 이전 변형이 사라짐 | `Restore Previous Mesh Deformer` 설정을 확인합니다. |
 | Signal이 가끔만 작동 | Effects Enabled, 전역 스위치, Slow Motion/Pause 정책, Pending Signal 예산을 확인합니다. |
-| 패키징한 블루프린트 전용 게임이 시작하자마자 종료되고 `OverAnim -> GameplayStateTree`가 없다는 오류가 남 | 플러그인을 프로젝트 `Plugins` 폴더에 복사만 하고 `.uproject`에 등록하지 않아, 플러그인 코드가 게임에 빌드되지 않았습니다. **Edit > Plugins**에서 OverAnim을 켜고 다시 패키징합니다. Fab으로 설치한 경우에는 해당하지 않습니다. |
+| 패키징한 블루프린트 전용 게임이 시작하자마자 종료되고 `OverAnim -> GameplayStateTree`가 없다는 오류가 남 | 플러그인이 프로젝트 `Plugins` 폴더에 있고, 블루프린트 전용 프로젝트는 엔진에 미리 빌드된 게임 실행 파일로 패키징되는데 여기에는 플러그인 코드가 없습니다. 프로젝트에 C++ 클래스를 하나 추가하고(**Tools > New C++ Class**) 다시 패키징합니다. |
 | 콘텐츠 브라우저에 샘플 맵이 안 보임 | 플러그인 콘텐츠는 기본적으로 숨겨져 있습니다. 레벨 에디터의 **Tools > OverAnim** 메뉴를 쓰거나, 콘텐츠 브라우저 설정에서 **Show Plugin Content**를 켭니다. [샘플 맵](../getting-started/samples.md)을 참고하세요. |
 
 ## Signal과 Response

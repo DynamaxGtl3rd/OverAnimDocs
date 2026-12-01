@@ -20,7 +20,7 @@ For faster diagnosis, isolate problems in this order: **asset contract**, then *
 | `Is Over Anim Ready` returns false | The Deformer and Instance Manager are not connected to the Target Mesh. Check BeginPlay order and the Target Mesh. |
 | The previous deformation disappears after clearing | Check the `Restore Previous Mesh Deformer` setting. |
 | Signals work only intermittently | Check Effects Enabled, the global switch, Slow Motion/Pause policies, and the Pending Signal budget. |
-| A packaged Blueprint-only game closes at startup with `OverAnim -> GameplayStateTree` missing | The plugin was copied into the project's `Plugins` folder without being listed in the `.uproject`, so its code was not built into the game. Enable OverAnim in **Edit > Plugins** and package again. Installs from Fab are not affected. |
+| A packaged Blueprint-only game closes at startup with `OverAnim -> GameplayStateTree` missing | The plugin is in the project's `Plugins` folder, and a Blueprint-only project packages with the engine's prebuilt game executable, which does not contain the plugin's code. Add a C++ class to the project (**Tools > New C++ Class**) and package again. |
 | The sample maps are not in the Content Browser | Plugin content is hidden by default. Use **Tools > OverAnim** in the Level Editor, or enable **Show Plugin Content** in the Content Browser settings. See [Sample Maps](../getting-started/samples.md). |
 
 ## Signals and Responses

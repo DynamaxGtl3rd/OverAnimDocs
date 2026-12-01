@@ -12,7 +12,7 @@
 
 3. Enable the plugin and restart the Editor.
 
-When including the plugin directly in a project, `Plugins/OverAnim/OverAnim.uplugin` must be below a plugin search path for that project. Since 0.2.1 a copied plugin is not enabled automatically, so enable it in **Edit > Plugins** as above. This lets a packaged Blueprint-only project build the plugin's code into the game.
+When including the plugin directly in a project, `Plugins/OverAnim/OverAnim.uplugin` must be below a plugin search path for that project. To package a Blueprint-only project with the plugin in its `Plugins` folder, first add a C++ class to the project (**Tools > New C++ Class**). Otherwise the packaged game closes at startup. See [Common Errors and Limitations](../quality/troubleshooting.md).
 
 ## Verify activation
 
