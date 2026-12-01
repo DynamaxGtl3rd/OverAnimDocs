@@ -14,6 +14,7 @@
 - **False validation warning.** Assets whose recipes use no automatic motion stage no longer warn about missing stage responses.
 - **Missing editor icons.** The Reset and options buttons show their icons in UE 5.8.
 - **Log spam from the samples.** Six sample assets were saved with `Log Generated Signals` on, so PIE filled the Output Log with `LogOverAnimComponent` and `LogOverAnimRuntime` lines. It is now off in all samples, matching the default.
+- **Startup warnings for unused signals.** At game start, OverAnim warned `signal ... was generated, but no Response Rule accepted it` once per character, Region and signal, even for signals no rule uses (about 90 lines on Overview_Map). The warning now appears only when a rule listens for that signal but is disabled or filtered out. Unused signals log at Verbose.
 
 ### Samples
 
